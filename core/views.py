@@ -2295,8 +2295,17 @@ def student_dashboard_data(request: HttpRequest):
             }
         )
 
-    from .exam_views import build_student_exam_chart
-    exam_chart = build_student_exam_chart(student)
+    from .exam_views import _expire_if_needed, build_student_exam_chart, build_student_exam_history
+    from .models import ExamAttempt
+    from .student_plan import build_student_plan
+    # Attempts are closed lazily; close the timed-out ones so they show up in results.
+    for attempt in ExamAttempt.objects.select_related("exam").filter(
+        student=student, status=ExamAttempt.Status.IN_PROGRESS, expires_at__lte=timezone.now()
+    ):
+        _expire_if_needed(attempt)
+    exam_history = build_student_exam_history(student)
+    exam_chart = build_student_exam_chart(student, history=exam_history)
+    plan = build_student_plan(student, sessions=sessions, ss_map=ss_map, exam_history=exam_history)
 
     return JsonResponse(
         {
@@ -2317,6 +2326,7 @@ def student_dashboard_data(request: HttpRequest):
                 "total_attempts": chart_total_attempts,
             },
             "exam_chart": exam_chart,
+            "plan": plan,
             "last_attempts": attempts_out,
         }
     )

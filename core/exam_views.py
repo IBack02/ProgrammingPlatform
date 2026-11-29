@@ -782,8 +782,8 @@ def build_student_exam_history(student, teacher=None):
     return rows
 
 
-def build_student_exam_chart(student, teacher=None):
-    rows = build_student_exam_history(student, teacher=teacher)
+def build_student_exam_chart(student, teacher=None, history=None):
+    rows = history if history is not None else build_student_exam_history(student, teacher=teacher)
     return {
         "labels": [row["label"] for row in rows],
         "attempt_ids": [row["attempt_id"] for row in rows],

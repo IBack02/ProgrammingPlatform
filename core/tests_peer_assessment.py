@@ -520,8 +520,11 @@ class PeerAssessmentFlowTests(TestCase):
 
         dashboard_page = author_client.get("/student/dashboard/")
         self.assertEqual(dashboard_page.status_code, 200)
-        self.assertContains(dashboard_page, 'id="examChartButton"')
-        self.assertContains(dashboard_page, "/student/exam-results/${attemptId}/")
+        # The chart was replaced by the "what to do next" panel, which links results.
+        self.assertContains(dashboard_page, 'id="nextStepsPanel"')
+        results = dashboard.json()["plan"]["results"]
+        self.assertEqual(results[0]["url"], f"/student/exam-results/{self.attempt.id}/")
+        self.assertEqual(results[0]["teacher_percent"], 80.0)
 
         detail = author_client.get(f"/student/exam-results/{self.attempt.id}/")
         self.assertEqual(detail.status_code, 200)

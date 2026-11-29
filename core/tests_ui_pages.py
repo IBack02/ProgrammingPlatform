@@ -58,6 +58,7 @@ class AutosavePagesTests(TestCase):
             "student exams": self.student_client.get("/student/exams/"),
             "student peer": self.student_client.get("/student/peer-assessment/"),
             "student portal": self.student_client.get("/student/"),
+            "student dashboard": self.student_client.get("/student/dashboard/"),
         }
 
     def test_pages_render_without_manual_save_or_load_buttons(self):
