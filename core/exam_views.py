@@ -645,6 +645,8 @@ def _answer_student(answer: ExamAnswer | None) -> dict:
             "diagram_file_url": "",
             "table_answer": {},
             "revision": 0,
+            "diagram_image_url": "",
+            "diagram_image_stale": False,
         }
     return {
         "text_answer": answer.text_answer,
@@ -655,6 +657,10 @@ def _answer_student(answer: ExamAnswer | None) -> dict:
         "table_answer": answer.table_answer,
         "updated_at": answer.updated_at.isoformat(),
         "revision": answer.revision,
+        "diagram_image_url": diagram_image_url(answer),
+        # The XML was saved again after the picture was made (e.g. time ran out
+        # with the editor open): the picture may be missing the last strokes.
+        "diagram_image_stale": bool(diagram_image_url(answer)) and answer.revision > answer.diagram_svg_revision,
     }
 
 
@@ -971,13 +977,42 @@ def _diagram_upload_requested(question: ExamQuestion, data: dict) -> bool:
     )
 
 
-def _upload_diagram_answer(attempt: ExamAttempt, question: ExamQuestion, answer: ExamAnswer) -> str:
-    """Copy a saved diagram to Google Drive.
+def _upload_diagram_answer(attempt: ExamAttempt, question: ExamQuestion, answer: ExamAnswer, svg: str = "") -> str:
+    """Store a finished diagram for grading; returns a warning for the student.
 
-    Runs after the attempt row lock is released: the Drive call can take many
-    seconds, and holding the lock made every autosave of the student wait
-    behind it (and the worker run into the gunicorn timeout -> 502).
+    With Cloudflare R2 configured the draw.io source and its SVG picture go to
+    the private exam bucket; without R2 (or when it fails) the picture is kept
+    in the database so grading still works, and the legacy Google Drive copy is
+    made only when R2 is off. Runs after the attempt row lock is released: a
+    slow network call must not make the student's autosaves wait (-> 502).
     """
+
+    from .diagram_storage import DiagramStorageError, put_diagram, r2_enabled
+
+    use_r2 = r2_enabled()
+    warning = ""
+    if svg:
+        fields = {"diagram_svg_revision": answer.revision, "diagram_stored_at": timezone.now(), "diagram_svg": svg}
+        if use_r2:
+            try:
+                fields["diagram_object_key"] = put_diagram(answer, answer.diagram_xml, svg)
+                fields["diagram_svg"] = ""
+            except DiagramStorageError:
+                logger.warning("Cloudflare R2 upload failed for exam answer %s", answer.pk, exc_info=True)
+                warning = "Cloudflare R2 is unavailable; the diagram was saved in the database"
+        ExamAnswer.objects.filter(pk=answer.pk).update(**fields)
+        for name, value in fields.items():
+            setattr(answer, name, value)
+    if use_r2:
+        # No picture this time (export failed): the XML is already in the
+        # database and goes to R2 with the next finished save.
+        return warning
+    # With a picture stored in the database a missing Drive copy is no news.
+    return _legacy_drive_upload(attempt, question, answer, quiet=bool(svg))
+
+
+def _legacy_drive_upload(attempt: ExamAttempt, question: ExamQuestion, answer: ExamAnswer, quiet: bool = False) -> str:
+    """Google Drive copy of the draw.io source, used only while R2 is not configured."""
 
     safe_student = re.sub(r"[^A-Za-z0-9_-]+", "_", attempt.student.full_name)[:50]
     filename = f"exam-{attempt.exam_id}-student-{safe_student}-question-{question.position}.drawio"
@@ -985,12 +1020,21 @@ def _upload_diagram_answer(attempt: ExamAttempt, question: ExamQuestion, answer:
         drive_url = upload_exam_diagram(answer.diagram_xml, filename, answer.diagram_file_url)
     except Exception:
         logger.warning("Google Drive upload failed for exam answer %s", answer.pk, exc_info=True)
-        return "Google Drive upload failed; diagram XML was saved in the database"
+        return "" if quiet else "Google Drive upload failed; diagram XML was saved in the database"
     if not drive_url:
-        return "Google Drive is not configured; diagram XML was saved in the database"
+        return "" if quiet else "Google Drive is not configured; diagram XML was saved in the database"
     ExamAnswer.objects.filter(pk=answer.pk).update(diagram_file_url=drive_url)
     answer.diagram_file_url = drive_url
     return ""
+
+
+def diagram_image_url(answer: ExamAnswer | None) -> str:
+    """Same-origin link to the grading picture; the view checks who may see it."""
+
+    if not answer or not (answer.diagram_object_key or answer.diagram_svg):
+        return ""
+    stamp = int(answer.diagram_stored_at.timestamp()) if answer.diagram_stored_at else answer.diagram_svg_revision
+    return f"/exam-diagrams/{answer.pk}.svg?v={stamp}"
 
 
 @_teacher_required
@@ -1163,6 +1207,7 @@ def student_exam_result_page(request: HttpRequest, attempt_id: int):
         table_rows = []
         mark_scheme_table_rows = []
         diagram_url = ""
+        diagram_image = ""
         if question.question_type == ExamQuestion.QuestionType.MATCHING:
             presentation = attempt.presentation_json.get(str(question.id), {})
             right_by_key = {
@@ -1212,6 +1257,7 @@ def student_exam_result_page(request: HttpRequest, attempt_id: int):
                 diagram_url = _student_image_url(_https_url(answer.diagram_file_url, "diagram_file_url"))
             except ValueError:
                 diagram_url = ""
+            diagram_image = diagram_image_url(answer)
         question_rows.append({
             "question": question,
             "answer": answer,
@@ -1222,6 +1268,7 @@ def student_exam_result_page(request: HttpRequest, attempt_id: int):
             "mark_scheme_table_rows": mark_scheme_table_rows,
             "mark_scheme_text": question.model_answer,
             "diagram_url": diagram_url,
+            "diagram_image_url": diagram_image,
             "peer_reviews": reviews_by_question.get(question.id, []),
         })
 
@@ -1762,6 +1809,8 @@ def student_exam_answer_api(request: HttpRequest, exam_id: int, question_id: int
     try:
         client_id = _exam_client_id(data)
         base_revision = _base_revision(data)
+        from .diagram_storage import clean_svg
+        diagram_svg = clean_svg(data.get("diagram_svg"))
         with transaction.atomic():
             attempt = get_object_or_404(
                 ExamAttempt.objects.select_for_update().select_related("exam", "student"),
@@ -1794,7 +1843,7 @@ def student_exam_answer_api(request: HttpRequest, exam_id: int, question_id: int
             answer = _save_answer(attempt, question, data)
         warning = ""
         if _diagram_upload_requested(question, data):
-            warning = _upload_diagram_answer(attempt, question, answer)
+            warning = _upload_diagram_answer(attempt, question, answer, diagram_svg)
         return JsonResponse(
             {"ok": True, "answer": _answer_student(answer), "warning": warning, "concurrent": concurrent}
         )
@@ -1930,3 +1979,49 @@ def student_exam_submit_api(request: HttpRequest, exam_id: int):
         if exc.__class__.__name__ == "Http404":
             return _api_error("attempt not found", 404)
         return _api_error("failed to submit exam", 500)
+
+
+@require_GET
+def exam_answer_diagram_svg(request: HttpRequest, answer_id: int):
+    """Grading picture of a diagram answer.
+
+    Visible to the exam owner, the student who drew it, peer reviewers the
+    work is assigned to, and Django staff. R2 objects are served through a
+    short-lived signed redirect; pictures kept in the database are served
+    with a sandboxing CSP so an opened file can never run code here.
+    """
+
+    from django.http import HttpResponse, HttpResponseRedirect
+
+    from .diagram_storage import r2_enabled, signed_svg_url
+    from .models import PeerAssessmentAssignment
+
+    answer = get_object_or_404(
+        ExamAnswer.objects.select_related("attempt__exam", "question"),
+        pk=answer_id,
+        question__question_type=ExamQuestion.QuestionType.DIAGRAM,
+    )
+    attempt = answer.attempt
+    teacher = _teacher(request)
+    student = _student(request)
+    user = getattr(request, "user", None)
+    allowed = (
+        (teacher is not None and attempt.exam.owner_id == teacher.id)
+        or (student is not None and attempt.student_id == student.id)
+        or (student is not None and PeerAssessmentAssignment.objects.filter(
+            reviewer=student, exam_attempt=attempt).exists())
+        or bool(user and user.is_authenticated and user.is_staff)
+    )
+    if not allowed:
+        raise Http404("diagram not found")
+    if answer.diagram_object_key and r2_enabled():
+        response = HttpResponseRedirect(signed_svg_url(answer.diagram_object_key))
+    elif answer.diagram_svg:
+        response = HttpResponse(answer.diagram_svg, content_type="image/svg+xml; charset=utf-8")
+        response["Content-Security-Policy"] = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; sandbox"
+        response["Content-Disposition"] = f'inline; filename="diagram-{answer.pk}.svg"'
+    else:
+        raise Http404("diagram not found")
+    response["Cache-Control"] = "private, no-store"
+    response["X-Content-Type-Options"] = "nosniff"
+    return response

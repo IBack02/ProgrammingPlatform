@@ -18,7 +18,7 @@
     .answer{width:100%;min-height:130px;border:1px solid #cbd5e1;border-radius:11px;padding:11px;resize:vertical}.answer:focus,.match-select:focus{outline:0;border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.14)}.save-state{font-size:12px;color:#0284c7;margin-top:6px;min-height:16px}
     .match-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 18px;align-items:center}.match-left{padding:10px;border-radius:9px;background:#f1f5f9}.match-select{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:9px;background:#fff}
     .exam-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}.exam-table{width:100%;min-width:560px;border-collapse:collapse}.exam-table th,.exam-table td{border:1px solid var(--line);padding:9px}.exam-table th{background:#e0f2fe;text-align:left}.exam-table td.given{background:#f1f5f9;font-weight:700}.table-input{width:100%;min-width:120px;border:1px solid #94a3b8;border-radius:8px;padding:9px}.table-input:focus{outline:0;border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.14)}.integrity-badge{background:#fee2e2;color:#991b1b;border:1px solid #fecaca;border-radius:999px;padding:7px 10px;font:800 12px "Segoe UI",sans-serif}.account-line{font-size:12px;color:var(--muted);margin-top:2px}.account-line a{color:var(--blue)}
-    .diagram-preview{border:1px dashed #94a3b8;border-radius:12px;padding:18px;text-align:center;background:#f8fafc}.submit-row{position:sticky;bottom:12px;display:flex;justify-content:flex-end;gap:10px;padding:12px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:13px;backdrop-filter:blur(8px)}
+    .diagram-preview{border:1px dashed #94a3b8;border-radius:12px;padding:18px;text-align:center;background:#f8fafc}.diagram-thumb{display:block;max-width:100%;max-height:360px;margin:0 auto 12px;background:#fff;border:1px solid var(--line);border-radius:10px;object-fit:contain}.submit-row{position:sticky;bottom:12px;display:flex;justify-content:flex-end;gap:10px;padding:12px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:13px;backdrop-filter:blur(8px)}
     .empty{text-align:center;padding:70px 20px;color:var(--muted)}.overlay{position:fixed;inset:0;background:rgba(2,6,23,.82);z-index:100;display:flex;flex-direction:column;padding:18px}.overlay[hidden]{display:none}.diagram-bar{display:flex;justify-content:space-between;gap:10px;background:#fff;padding:9px;border-radius:12px 12px 0 0}.diagram-frame{border:0;width:100%;height:calc(100vh - 90px);background:#fff;border-radius:0 0 12px 12px}
     .notice{position:fixed;right:18px;bottom:18px;z-index:120;max-width:420px;border-radius:11px;padding:10px 13px;background:#0f172a;color:#fff;display:none}.notice.show{display:block}.closed{padding:14px;border-radius:11px;background:#f1f5f9;color:#475569;margin:10px 0}
     @media(max-width:880px){.shell{grid-template-columns:1fr;padding:10px}.sidebar{position:static}.workspace{padding:14px}.match-grid{grid-template-columns:1fr}.topbar{padding:9px}.brand{font-size:17px}}
@@ -92,7 +92,7 @@
 <div id="diagramOverlay" class="overlay" hidden>
   <div class="diagram-bar">
     <b>{{ T.diagram_editor }}</b>
-    <div class="actions"><button id="saveDiagramBtn" class="btn primary" type="button">{{ T.save_diagram }}</button><button id="closeDiagramBtn" class="btn" type="button">{{ T.close }}</button></div>
+    <div class="actions"><span id="diagramState" class="muted" role="status" aria-live="polite"></span><button id="saveDiagramBtn" class="btn primary" type="button">{{ T.done }}</button></div>
   </div>
   <iframe id="diagramFrame" class="diagram-frame" title="draw.io"></iframe>
 </div>
@@ -112,6 +112,7 @@ const UI={
   confirmSubmit:"{{ T.confirm_submit_exam|escapejs }}",saved:"{{ T.answer_saved|escapejs }}",saving:"{{ T.saving|escapejs }}",
   saveFailed:"{{ T.answer_save_failed|escapejs }}",selectMatch:"{{ T.select_match|escapejs }}",openDiagram:"{{ T.open_diagram|escapejs }}",
   diagramSaved:"{{ T.diagram_saved|escapejs }}",points:"{{ T.points|escapejs }}",loadFailed:"{{ T.failed_load_exams|escapejs }}",
+  diagramStoring:"{{ T.diagram_storing|escapejs }}",diagramPictureSkipped:"{{ T.diagram_picture_skipped|escapejs }}",diagramAlt:"{{ T.diagram_student_alt|escapejs }}",
   integrityWarning:"{{ T.integrity_warning|escapejs }}",integrityCount:"{{ T.integrity_count|escapejs }}",
   retrying:"{{ T.autosave_retrying|escapejs }}",conflict:"{{ T.exam_conflict_notice|escapejs }}",concurrent:"{{ T.exam_concurrent_warning|escapejs }}",
   answered:"{{ T.exam_answered|escapejs }}",viewAll:"{{ T.exam_view_all|escapejs }}",viewOne:"{{ T.exam_view_one|escapejs }}",
@@ -165,7 +166,10 @@ function renderAnswerSlot(q,slot,closed){
   }
   else if(q.question_type==="matching"){const grid=document.createElement("div");grid.className="match-grid";(q.left_items||[]).forEach(left=>{const label=document.createElement("div");label.className="match-left";label.textContent=left.text;const select=document.createElement("select");select.className="match-select";select.disabled=closed;select.innerHTML=`<option value="">${esc(UI.selectMatch)}</option>`+(q.right_items||[]).map(right=>`<option value="${esc(right.key)}">${esc(right.text)}</option>`).join("");select.value=(q.answer.matching_answer||{})[left.key]||"";select.onchange=()=>{const answer={...(q.answer.matching_answer||{})};if(select.value)answer[left.key]=select.value;else delete answer[left.key];q.answer.matching_answer=answer;scheduleSave(q,{matching_answer:answer},0);};grid.append(label,select);});slot.appendChild(grid);}
   else if(q.question_type==="table"){slot.appendChild(renderStudentTable(q,closed));}
-  else{const preview=document.createElement("div");preview.className="diagram-preview";preview.innerHTML=`<div>${q.answer.diagram_file_url||q.answer.diagram_xml?esc(UI.diagramSaved):esc(UI.openDiagram)}</div>`;const button=document.createElement("button");button.className="btn primary";button.type="button";button.textContent=UI.openDiagram;button.disabled=closed;button.onclick=()=>openDiagram(q);preview.appendChild(button);slot.appendChild(preview);}
+  else{const preview=document.createElement("div");preview.className="diagram-preview";const picture=q.localPreview||q.answer.diagram_image_url;
+    if(picture){const img=document.createElement("img");img.className="diagram-thumb";img.src=picture;img.alt=UI.diagramAlt;img.loading="lazy";preview.appendChild(img);}
+    else{const note=document.createElement("div");note.textContent=q.answer.diagram_file_url||q.answer.diagram_xml?UI.diagramSaved:UI.openDiagram;note.style.marginBottom="10px";preview.appendChild(note);}
+    const button=document.createElement("button");button.className="btn primary";button.type="button";button.textContent=UI.openDiagram;button.disabled=closed;button.onclick=()=>openDiagram(q);preview.appendChild(button);slot.appendChild(preview);}
 }
 function renderQuestions(){const box=$("questions");box.innerHTML="";const closed=isClosed();$("submitRow").hidden=closed;const closedBox=$("closedState");closedBox.hidden=!closed;closedBox.textContent=activeAttempt.status==="expired"?UI.expired:UI.submitted;
   questions.forEach((q,index)=>{const section=document.createElement("section");section.className="question";section.id=`question-${q.id}`;section.dataset.index=index;section.innerHTML=`<div class="question-head"><b>${q.position}.</b><span class="pill">${q.max_score} ${esc(UI.points)}</span></div><div class="question-prompt">${esc(q.prompt)}</div>${q.image_url?`<img class="question-image" src="${esc(q.image_url)}" alt="" loading="lazy">`:""}<div class="answer-slot"></div><div class="save-state" id="save-${q.id}" role="status" aria-live="polite"></div>`;
@@ -214,6 +218,7 @@ function saveAnswer(q,extra={}){
     if(data.ok){
       q.revision=data.answer.revision;retryCounts.delete(q.id);
       if(data.answer.diagram_file_url)q.answer.diagram_file_url=data.answer.diagram_file_url;
+      if(data.answer.diagram_image_url)q.answer.diagram_image_url=data.answer.diagram_image_url;
       if(!q.pending&&!saveTimers.has(q.id)){q.dirty=false;setSaveState(q,UI.saved);}
       if(data.warning)notify(data.warning);
     }else if(data.conflict){
@@ -282,7 +287,8 @@ function recordIntegrity(eventType,detail=""){
 async function flushIntegrity(keepalive=false){
   if(!integrityQueue.length||!activeExam)return;const events=integrityQueue.splice(0,20);try{const response=await fetch(`/api/student/exams/${activeExam.id}/integrity/`,{method:"POST",credentials:"include",keepalive,headers:{"Accept":"application/json","Content-Type":"application/json","X-CSRFToken":decodeURIComponent(cookie("csrftoken"))},body:JSON.stringify({events})});if(!response.ok&&!keepalive)integrityQueue.unshift(...events);}catch{if(!keepalive)integrityQueue.unshift(...events);}if(integrityQueue.length&&!keepalive)integrityFlushTimer=setTimeout(flushIntegrity,600);}
 document.addEventListener("visibilitychange",()=>{if(document.hidden){recordIntegrity("tab_hidden");flushAllSaves();}});
-window.addEventListener("blur",()=>recordIntegrity("window_blur"));
+// Focus moving into our own draw.io editor also blurs the window: not a violation.
+window.addEventListener("blur",()=>setTimeout(()=>{if(document.activeElement&&document.activeElement.id==="diagramFrame")return;recordIntegrity("window_blur");},0));
 ["copy","cut","paste"].forEach(type=>document.addEventListener(type,()=>recordIntegrity("clipboard",type)));
 document.addEventListener("contextmenu",()=>recordIntegrity("context_menu"));
 document.addEventListener("keydown",event=>{const key=String(event.key||"").toLowerCase(),modifier=event.ctrlKey||event.metaKey;let detail="";if(key==="f12"||key==="printscreen")detail=key;else if(event.altKey&&key==="tab")detail="alt+tab";else if(modifier&&event.shiftKey&&["i","j","c"].includes(key))detail=`ctrl+shift+${key}`;else if(modifier&&["u","s","p"].includes(key))detail=`ctrl+${key}`;if(detail)recordIntegrity("shortcut",detail);});
@@ -290,16 +296,45 @@ document.addEventListener("fullscreenchange",()=>{if(fullscreenWasActive&&!docum
 window.addEventListener("pagehide",()=>flushIntegrity(true));
 
 // ----- diagrams (draw.io) -------------------------------------------------------
+// The XML autosaves while the student draws. "Done" (or draw.io's own Save)
+// asks draw.io for an SVG picture and sends both; the server keeps them in
+// Cloudflare R2 so teachers and peer reviewers see the drawing while grading.
 const overlay=$("diagramOverlay"),frame=$("diagramFrame"),drawOrigin="https://embed.diagrams.net";
-function openDiagram(q){diagramQuestion=q;overlay.hidden=false;document.body.style.overflow="hidden";frame.src=drawOrigin+"/?embed=1&proto=json&spin=1&ui=min&libraries=1&saveAndExit=0&noExitBtn=1";}
-function closeDiagram(){overlay.hidden=true;document.body.style.overflow="";frame.src="about:blank";const q=diagramQuestion;diagramQuestion=null;if(q){const slot=document.querySelector(`#question-${q.id} .answer-slot`);if(slot)renderAnswerSlot(q,slot,isClosed());renderNavigator();}}
+const MAX_PICTURE_REQUEST_BYTES=1_400_000;
+let diagramChanged=false,diagramFinishing=false,exportTimer=null;
+function openDiagram(q){diagramQuestion=q;diagramChanged=false;diagramFinishing=false;$("diagramState").textContent="";overlay.hidden=false;document.body.style.overflow="hidden";frame.src=drawOrigin+"/?embed=1&proto=json&spin=1&ui=min&libraries=1&saveAndExit=0&noExitBtn=1";}
+function closeDiagram(){clearTimeout(exportTimer);overlay.hidden=true;document.body.style.overflow="";frame.src="about:blank";const q=diagramQuestion;diagramQuestion=null;diagramFinishing=false;if(q){const slot=document.querySelector(`#question-${q.id} .answer-slot`);if(slot)renderAnswerSlot(q,slot,isClosed());renderNavigator();}}
 function postDraw(message){frame.contentWindow?.postMessage(JSON.stringify(message),drawOrigin);}
-window.addEventListener("message",event=>{if(event.origin!==drawOrigin||!diagramQuestion)return;let data;try{data=typeof event.data==="string"?JSON.parse(event.data):event.data;}catch{return;}if(data.event==="init")postDraw({action:"load",xml:diagramQuestion.answer.diagram_xml||"",autosave:1});
+function svgFromDataUri(uri){
+  const text=String(uri||"");const comma=text.indexOf(",");if(comma<0)return "";
+  const body=text.slice(comma+1);
+  if(text.slice(0,comma).includes(";base64")){const bytes=Uint8Array.from(atob(body),c=>c.charCodeAt(0));return new TextDecoder().decode(bytes);}
+  return decodeURIComponent(body);
+}
+function storeDiagram(q,xml,svg){
+  q.answer.diagram_xml=xml;
+  q.pending={...(q.pending||{}),diagram_xml:xml};q.dirty=true;
+  const bytes=new TextEncoder().encode(xml+svg).length;
+  if(svg&&bytes>MAX_PICTURE_REQUEST_BYTES){notify(UI.diagramPictureSkipped);svg="";}
+  if(svg){if(q.localPreview)URL.revokeObjectURL(q.localPreview);q.localPreview=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"}));}
+  saveAnswer(q,svg?{upload_to_drive:true,diagram_svg:svg}:{upload_to_drive:true});
+}
+function finishDiagram(){
+  const q=diagramQuestion;if(!q||diagramFinishing)return;
+  if(!diagramChanged&&(q.answer.diagram_image_url||q.localPreview)){closeDiagram();return;}
+  diagramFinishing=true;$("diagramState").textContent=UI.diagramStoring;
+  postDraw({action:"export",format:"svg",spinKey:"saving"});
+  // draw.io did not answer: keep the XML (already autosaved) and close.
+  exportTimer=setTimeout(()=>{if(diagramQuestion===q){storeDiagram(q,q.answer.diagram_xml||"","");closeDiagram();}},8000);
+}
+window.addEventListener("message",event=>{if(event.origin!==drawOrigin||!diagramQuestion)return;let data;try{data=typeof event.data==="string"?JSON.parse(event.data):event.data;}catch{return;}
+  if(data.event==="init")postDraw({action:"load",xml:diagramQuestion.answer.diagram_xml||"",autosave:1});
   // draw.io autosaves on every change: debounce so a long drawing does not hit the save limit.
-  if(data.event==="autosave"){diagramQuestion.answer.diagram_xml=data.xml||"";scheduleSave(diagramQuestion,{diagram_xml:diagramQuestion.answer.diagram_xml,upload_to_drive:false},2500);}
-  if(data.event==="save"){const q=diagramQuestion;q.answer.diagram_xml=data.xml||"";q.pending={...(q.pending||{}),diagram_xml:q.answer.diagram_xml};q.dirty=true;saveAnswer(q,{upload_to_drive:true});notify(UI.diagramSaved);closeDiagram();}});
-$("saveDiagramBtn").onclick=()=>postDraw({action:"save"});
-$("closeDiagramBtn").onclick=()=>{if(diagramQuestion&&saveTimers.has(diagramQuestion.id))saveAnswer(diagramQuestion);closeDiagram();};
+  if(data.event==="autosave"){diagramChanged=true;diagramQuestion.answer.diagram_xml=data.xml||"";scheduleSave(diagramQuestion,{diagram_xml:diagramQuestion.answer.diagram_xml,upload_to_drive:false},2500);}
+  if(data.event==="save"){if(data.xml){diagramChanged=diagramChanged||data.xml!==diagramQuestion.answer.diagram_xml;diagramQuestion.answer.diagram_xml=data.xml;}finishDiagram();}
+  if(data.event==="export"&&diagramFinishing){clearTimeout(exportTimer);const q=diagramQuestion;let svg="";try{svg=svgFromDataUri(data.data);}catch{svg="";}storeDiagram(q,data.xml||q.answer.diagram_xml||"",svg);notify(UI.diagramSaved);closeDiagram();}
+});
+$("saveDiagramBtn").onclick=finishDiagram;
 loadExams();
 </script>
 {% include 'tower/_platform_appearance.html' %}

@@ -121,6 +121,16 @@ GOOGLE_DRIVE_OAUTH_CLIENT_SECRET = os.environ.get("GOOGLE_DRIVE_OAUTH_CLIENT_SEC
 GOOGLE_DRIVE_OAUTH_REFRESH_TOKEN = os.environ.get("GOOGLE_DRIVE_OAUTH_REFRESH_TOKEN", "")
 GOOGLE_DRIVE_EXAM_MAKE_PUBLIC = os.environ.get("GOOGLE_DRIVE_EXAM_MAKE_PUBLIC", "false").lower() == "true"
 
+# Cloudflare R2 for student exam diagrams (draw.io source + SVG for grading).
+# Use a PRIVATE bucket: unlike the tower asset bucket it must have no public
+# URL; teachers and peer reviewers get short-lived signed links.
+R2_ACCOUNT_ID = os.environ.get("R2_ACCOUNT_ID", "")
+R2_ACCESS_KEY_ID = os.environ.get("R2_ACCESS_KEY_ID", "")
+R2_SECRET_ACCESS_KEY = os.environ.get("R2_SECRET_ACCESS_KEY", "")
+R2_EXAM_BUCKET = os.environ.get("R2_EXAM_BUCKET", "")
+R2_EXAM_PREFIX = os.environ.get("R2_EXAM_PREFIX", "exam-diagrams").strip("/")
+R2_EXAM_URL_TTL = int(os.environ.get("R2_EXAM_URL_TTL", "300"))
+
 # Application definition
 
 INSTALLED_APPS = [

@@ -33,6 +33,10 @@
   .save-grade:disabled{opacity:.5;cursor:not-allowed}
   .status{min-height:18px;margin-top:7px;color:#075985;font-size:12px;font-weight:800}
   .empty{color:var(--grade-muted);font-style:italic}
+  .diagram-figure{margin:0}.diagram-figure img{display:block;max-width:100%;max-height:560px;margin:0 auto;background:#fff;border:1px solid var(--grade-line, #d9e2ec);border-radius:10px;object-fit:contain}
+  .diagram-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:13px}
+  .diagram-actions button{border:1px solid var(--grade-line, #d9e2ec);background:#fff;border-radius:9px;padding:7px 11px;cursor:pointer;font:inherit}
+  .diagram-note{margin-top:8px;padding:8px 10px;border-radius:9px;background:#fffbeb;color:#92400e;font-size:12px;font-weight:700}
   @media(max-width:760px){.summary,.grading-grid{grid-template-columns:1fr}.pair{grid-template-columns:1fr}.pair span:nth-child(2){display:none}.integrity-row{flex-direction:column}.question-card{padding:14px}}
 </style>
 
@@ -56,6 +60,11 @@
 <div id="pageStatus" class="status"></div>
 <div id="questionList"></div>
 
+<dialog id="diagramViewer" class="ui-dialog wide" aria-labelledby="diagramViewerTitle">
+  <div class="ui-dialog-head"><h2 id="diagramViewerTitle">{{ T.diagram_student_alt }}</h2><button class="ui-close" type="button" data-dialog-close aria-label="{{ T.close }}">×</button></div>
+  <iframe id="diagramViewerFrame" title="draw.io" style="display:block;width:100%;height:72vh;border:0;background:#fff"></iframe>
+</dialog>
+
 <script>
 {% include "core/teacher/_grade_options.html" %}
   const attemptId={{ attempt.id }};
@@ -71,6 +80,7 @@
     requestFailed:"{{ T.answer_save_failed|escapejs }}",
     openDiagram:"{{ T.open_diagram|escapejs }}",
     diagramUnavailable:"{{ T.diagram_not_available|escapejs }}",
+    diagramAlt:"{{ T.diagram_student_alt|escapejs }}",diagramStale:"{{ T.diagram_stale|escapejs }}",diagramShow:"{{ T.diagram_show|escapejs }}",diagramOpenLive:"{{ T.diagram_open_live|escapejs }}",diagramFullSize:"{{ T.diagram_full_size|escapejs }}",
     events:{tab_hidden:"{{ T.event_tab_hidden|escapejs }}",window_blur:"{{ T.event_window_blur|escapejs }}",clipboard:"{{ T.event_clipboard|escapejs }}",shortcut:"{{ T.event_shortcut|escapejs }}",context_menu:"{{ T.event_context_menu|escapejs }}",fullscreen_exit:"{{ T.event_fullscreen_exit|escapejs }}",concurrent_session:"{{ T.event_concurrent_session|escapejs }}"}
   };
   const csrf=()=>decodeURIComponent(document.cookie.split("; ").find(value=>value.startsWith("csrftoken="))?.split("=")[1]||"");
@@ -96,7 +106,7 @@
     const q=row.question,a=row.answer||{};
     if(q.question_type==="matching")return pairs(row.matching_rows,"left_text","selected_right_text");
     if(q.question_type==="table")return table(q.table_schema,a.table_answer||{});
-    if(q.question_type==="diagram"){const url=safeHttps(a.diagram_file_url);return url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(UI.openDiagram)}</a>`:`<span class="empty">${esc(UI.diagramUnavailable)}</span>`}
+    if(q.question_type==="diagram")return ((a)=>{const parts=[];if(a.diagram_image_url){parts.push(`<figure class="diagram-figure"><a href="${esc(a.diagram_image_url)}" target="_blank" rel="noopener"><img src="${esc(a.diagram_image_url)}" alt="${esc(UI.diagramAlt)}" loading="lazy"></a></figure>`);if(a.diagram_image_stale)parts.push(`<div class="diagram-note">${esc(UI.diagramStale)}</div>`);}const actions=[];if(a.diagram_image_url)actions.push(`<a href="${esc(a.diagram_image_url)}" target="_blank" rel="noopener">${esc(UI.diagramFullSize)}</a>`);if(a.diagram_xml)actions.push(`<button type="button" data-view-diagram="${row.answer_id}">${esc(a.diagram_image_url?UI.diagramOpenLive:UI.diagramShow)}</button>`);const drive=safeHttps(a.diagram_file_url);if(drive)actions.push(`<a href="${esc(drive)}" target="_blank" rel="noopener noreferrer">Google Drive</a>`);if(actions.length)parts.push(`<div class="diagram-actions">${actions.join("")}</div>`);return parts.length?parts.join(""):`<span class="empty">${esc(UI.diagramUnavailable)}</span>`;})(a);
     return `<div class="answer-text${a.text_answer?"":" empty"}">${esc(a.text_answer)||esc(UI.noAnswer)}</div>`;
   }
 
@@ -149,6 +159,27 @@
     if(!block||!block.dataset.answer||!event.target.matches(".score,.feedback"))return;
     gradeSaver(Number(block.dataset.answer)).schedule({},event.target.matches(".score")?0:undefined);
   }));
+
+
+  // Read-only draw.io viewer for the saved XML (no picture yet, or a stale one).
+  const drawOrigin="https://embed.diagrams.net";
+  let viewerXml="";
+  const viewerDialog=UIKit.dialog(document.getElementById("diagramViewer"),{onClose:()=>{document.getElementById("diagramViewerFrame").src="about:blank";viewerXml="";}});
+  function openDiagramViewer(xml){
+    viewerXml=xml||"";
+    document.getElementById("diagramViewerFrame").src=drawOrigin+"/?embed=1&proto=json&chrome=0&ui=min&spin=1&noSaveBtn=1&noExitBtn=1";
+    viewerDialog.open();
+  }
+  window.addEventListener("message",event=>{
+    if(event.origin!==drawOrigin||!viewerXml)return;
+    let data;try{data=typeof event.data==="string"?JSON.parse(event.data):event.data;}catch{return;}
+    if(data.event==="init")document.getElementById("diagramViewerFrame").contentWindow?.postMessage(JSON.stringify({action:"load",xml:viewerXml}),drawOrigin);
+  });
+  document.getElementById("questionList").addEventListener("click",event=>{
+    const button=event.target.closest("[data-view-diagram]");if(!button)return;
+    const row=pageData.answers.find(item=>String(item.answer_id)===button.dataset.viewDiagram);
+    if(row)openDiagramViewer(row.answer.diagram_xml);
+  });
 
   async function loadAttempt(){
     const status=document.getElementById("pageStatus");

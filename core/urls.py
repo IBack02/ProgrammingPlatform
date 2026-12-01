@@ -206,6 +206,7 @@ path(
     ),
     path("teacher/exams/attempts/<int:attempt_id>/download/", exam_work_export.teacher_exam_attempt_download, name="teacher_exam_attempt_download"),
     path("teacher/exams/answers/<int:answer_id>/diagram/", exam_work_export.teacher_exam_answer_diagram_download, name="teacher_exam_answer_diagram_download"),
+    path("exam-diagrams/<int:answer_id>.svg", exam_views.exam_answer_diagram_svg, name="exam_answer_diagram_svg"),
     path("api/teacher/exams/", exam_views.teacher_exams_api, name="teacher_exams_api"),
     path("api/teacher/exams/import-json/", exam_views.teacher_exam_import_api, name="teacher_exam_import_api"),
     path("api/teacher/exams/<int:exam_id>/", exam_views.teacher_exam_detail_api, name="teacher_exam_detail_api"),
