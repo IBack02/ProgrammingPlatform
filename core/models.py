@@ -1191,6 +1191,12 @@ class ExamAnswer(models.Model):
     matching_answer = models.JSONField(default=dict, blank=True)
     diagram_xml = models.TextField(blank=True, default="")
     diagram_file_url = models.URLField(max_length=1000, blank=True, default="")
+    # Rendered diagram for grading. Stored in Cloudflare R2 (object key prefix,
+    # ".svg" and ".drawio" objects) or, when R2 is off or unreachable, in the DB.
+    diagram_object_key = models.CharField(max_length=300, blank=True, default="")
+    diagram_svg = models.TextField(blank=True, default="")
+    diagram_svg_revision = models.PositiveIntegerField(default=0)
+    diagram_stored_at = models.DateTimeField(null=True, blank=True)
     table_answer = models.JSONField(default=dict, blank=True)
     awarded_score = models.DecimalField(max_digits=7, decimal_places=2, null=True, blank=True)
     teacher_feedback = models.TextField(blank=True, default="")

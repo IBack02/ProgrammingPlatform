@@ -55,7 +55,8 @@
           {% elif row.question.question_type == 'table' %}
             {% if row.table_rows %}<div style="overflow:auto"><table><thead><tr>{% for column in row.table_columns %}<th>{{ column }}</th>{% endfor %}</tr></thead><tbody>{% for cells in row.table_rows %}<tr>{% for value in cells %}<td>{{ value|default:T.no_answer }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% else %}<div class="answer-text empty">{{ T.no_answer }}</div>{% endif %}
           {% else %}
-            {% if row.diagram_url %}<a class="diagram-link" href="{{ row.diagram_url }}" target="_blank" rel="noopener noreferrer">{{ T.open_diagram }}</a>{% else %}<div class="answer-text empty">{{ T.diagram_not_available }}</div>{% endif %}
+            {% if row.diagram_image_url %}<a href="{{ row.diagram_image_url }}" target="_blank" rel="noopener"><img src="{{ row.diagram_image_url }}" alt="{{ T.diagram_student_alt }}" loading="lazy" style="display:block;max-width:100%;max-height:520px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:10px;object-fit:contain"></a>{% endif %}
+            {% if row.diagram_url %}<a class="diagram-link" href="{{ row.diagram_url }}" target="_blank" rel="noopener noreferrer">{{ T.open_diagram }}</a>{% elif not row.diagram_image_url %}<div class="answer-text empty">{{ T.diagram_not_available }}</div>{% endif %}
           {% endif %}
         </div>
 

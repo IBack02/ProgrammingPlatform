@@ -2752,3 +2752,35 @@ for _lang_code, _extra in {
     },
 }.items():
     UI_TRANSLATIONS[_lang_code].update(_extra)
+
+# Exam diagrams stored in Cloudflare R2 and shown while grading.
+for _lang_code, _extra in {
+    "ru": {
+        "diagram_storing": "Сохраняем схему…",
+        "diagram_picture_skipped": "Схема слишком большая для картинки — сохранён только файл draw.io.",
+        "diagram_student_alt": "Схема ученика",
+        "diagram_stale": "Схема менялась после сохранения картинки — откройте актуальную версию.",
+        "diagram_show": "Показать схему",
+        "diagram_open_live": "Открыть актуальную версию",
+        "diagram_full_size": "Открыть в полном размере",
+    },
+    "kk": {
+        "diagram_storing": "Сызба сақталуда…",
+        "diagram_picture_skipped": "Сызба сурет үшін тым үлкен — тек draw.io файлы сақталды.",
+        "diagram_student_alt": "Оқушы сызбасы",
+        "diagram_stale": "Сурет сақталғаннан кейін сызба өзгерді — өзекті нұсқасын ашыңыз.",
+        "diagram_show": "Сызбаны көрсету",
+        "diagram_open_live": "Өзекті нұсқасын ашу",
+        "diagram_full_size": "Толық өлшемде ашу",
+    },
+    "en": {
+        "diagram_storing": "Saving the diagram…",
+        "diagram_picture_skipped": "The diagram is too large for a picture; only the draw.io file was saved.",
+        "diagram_student_alt": "Student diagram",
+        "diagram_stale": "The diagram changed after its picture was saved — open the current version.",
+        "diagram_show": "Show diagram",
+        "diagram_open_live": "Open current version",
+        "diagram_full_size": "Open full size",
+    },
+}.items():
+    UI_TRANSLATIONS[_lang_code].update(_extra)

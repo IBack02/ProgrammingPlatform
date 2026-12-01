@@ -14,6 +14,7 @@ from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from .error_reports import remember_exception
+from .exam_views import diagram_image_url
 from .exam_views import (
     _api_error,
     _json_body,
@@ -311,6 +312,7 @@ def _question_row(assignment, question, answer, review):
         "text_answer": answer.text_answer if answer else "",
         "matching_rows": _matching_answer_rows(assignment.exam_attempt, question, answer),
         "diagram_file_url": _public_https_url(answer.diagram_file_url) if answer else "",
+        "diagram_image_url": diagram_image_url(answer),
         "table_answer": answer.table_answer if answer else {},
     }
     return {
