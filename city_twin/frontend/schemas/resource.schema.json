@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kyzylorda-twin:resource:1.0",
+  "title": "Resource record v1 (one record, not catalog)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "building_id", "metric", "period_start", "period_end", "value", "unit", "data_kind", "source_id"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "building_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+    "metric": {"enum": ["electricity", "water"]},
+    "period_start": {"type": "string", "format": "date-time"},
+    "period_end": {"type": "string", "format": "date-time"},
+    "value": {"type": ["number", "null"], "minimum": 0},
+    "unit": {"enum": ["kWh", "m3"]},
+    "data_kind": {"enum": ["synthetic", "observed", "estimated"]},
+    "source_id": {"type": "string", "minLength": 1}
+  },
+  "allOf": [
+    {"if": {"properties": {"metric": {"const": "electricity"}}}, "then": {"properties": {"unit": {"const": "kWh"}}}},
+    {"if": {"properties": {"metric": {"const": "water"}}}, "then": {"properties": {"unit": {"const": "m3"}}}}
+  ]
+}

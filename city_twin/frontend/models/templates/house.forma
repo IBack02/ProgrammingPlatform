@@ -1,0 +1,8 @@
+# Synthetic prototype, no address or surveyed dimensions.
+units("m")
+width = 8
+depth = 6
+eaves = 3
+rise = 2
+walls = box(width, depth, eaves, z0=0) | mat("plaster", color=(0.86,0.74,0.54))
+roof = extrude2d([(-width/2,0),(width/2,0),(0,rise)], -depth/2, depth/2) | rot(90,0,0) | move(0,0,eaves) | mat("roof", color=(0.48,0.25,0.18))

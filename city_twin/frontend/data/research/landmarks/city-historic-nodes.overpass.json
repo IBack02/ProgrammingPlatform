@@ -1,0 +1,94 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-04T21:45:51Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 2726648821,
+  "lat": 44.7884361,
+  "lon": 65.5300605,
+  "timestamp": "2023-08-21T02:42:16Z",
+  "version": 17,
+  "changeset": 140158896,
+  "user": "NorthCrab",
+  "uid": 15215305,
+  "tags": {
+    "historic": "monument",
+    "name": "Жалантос Бахадур",
+    "name:en": "Zhalantos Bakhadur",
+    "name:kk": "Жалаңтөс Баһадүр ескерткіші",
+    "name:ru": "Жалантос Бахадур"
+  }
+},
+{
+  "type": "node",
+  "id": 3387121531,
+  "lat": 44.8472651,
+  "lon": 65.4908343,
+  "timestamp": "2017-09-11T19:44:24Z",
+  "version": 3,
+  "changeset": 51952902,
+  "user": "r7r7r7r7r7r7r7",
+  "uid": 6637942,
+  "tags": {
+    "historic": "memorial",
+    "name": "Воинам Афганцам",
+    "name:en": "Veterans of Afghan war"
+  }
+},
+{
+  "type": "node",
+  "id": 3387121568,
+  "lat": 44.8485636,
+  "lon": 65.4917359,
+  "timestamp": "2023-08-21T02:42:16Z",
+  "version": 17,
+  "changeset": 140158896,
+  "user": "NorthCrab",
+  "uid": 15215305,
+  "tags": {
+    "historic": "memorial",
+    "name": "вечный огонь",
+    "name:kk": "Мангілік алау",
+    "name:ru": "вечный огонь"
+  }
+},
+{
+  "type": "node",
+  "id": 7226826648,
+  "lat": 44.8405371,
+  "lon": 65.4991396,
+  "timestamp": "2020-02-19T09:23:09Z",
+  "version": 1,
+  "changeset": 81212525,
+  "user": "Mrdn31",
+  "uid": 10775985,
+  "tags": {
+    "historic": "memorial",
+    "name": "Мәншүк Мәметова атындағы ескерткіш"
+  }
+},
+{
+  "type": "node",
+  "id": 12270402192,
+  "lat": 44.8539358,
+  "lon": 65.4956300,
+  "timestamp": "2024-10-20T07:06:58Z",
+  "version": 1,
+  "changeset": 158115603,
+  "user": "Corsa5",
+  "uid": 7731115,
+  "tags": {
+    "historic": "memorial",
+    "name": "Жанкожа-батыр"
+  }
+}
+
+  ]
+}
+

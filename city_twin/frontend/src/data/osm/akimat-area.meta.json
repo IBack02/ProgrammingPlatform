@@ -1,0 +1,15 @@
+{
+  "purpose": "Raw OpenStreetMap snapshot of the small area around the REGIONAL akimat (Sultan Beibarys 1). Normalized at runtime by src/data/osmAdapter.ts into contract v1 records with record_status=candidate (except the coordinator-verified akimat).",
+  "endpoint": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+  "bbox_order": "south,west,north,east",
+  "bbox": [44.7852, 65.5128, 44.7888, 65.5177],
+  "bbox_origin": "Same bbox as data/research/akimat-area.metadata.json (researcher attempt returned HTTP 504)",
+  "query": "[out:json][timeout:60];(way[\"building\"](44.7852,65.5128,44.7888,65.5177);relation[\"building\"](44.7852,65.5128,44.7888,65.5177);way[\"highway\"](44.7852,65.5128,44.7888,65.5177););out meta geom;",
+  "fetched_at_utc": "2026-12-04T19:12:41Z",
+  "osm_base_timestamp": "2026-12-04T19:10:50Z",
+  "element_counts": {"building_ways": 31, "building_relations": 2, "highway_ways": 28},
+  "license": "ODbL-1.0",
+  "attribution": "© OpenStreetMap contributors",
+  "copyright_url": "https://www.openstreetmap.org/copyright",
+  "fetched_by": "Claude Code (developer role), after researcher's 504; see reports/claude.md"
+}

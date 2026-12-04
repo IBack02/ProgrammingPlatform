@@ -1,0 +1,137 @@
+[
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-relation-6745419",
+    "name": "Акимат Кызылординской области",
+    "building_type": "public",
+    "record_status": "verified",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5145848,
+            44.7866259
+          ],
+          [
+            65.5161029,
+            44.7869209
+          ],
+          [
+            65.5159318,
+            44.7873643
+          ],
+          [
+            65.5157103,
+            44.7873213
+          ],
+          [
+            65.515731,
+            44.7872677
+          ],
+          [
+            65.5154756,
+            44.7872181
+          ],
+          [
+            65.5154477,
+            44.7872906
+          ],
+          [
+            65.5154091,
+            44.7872831
+          ],
+          [
+            65.5153916,
+            44.7873285
+          ],
+          [
+            65.5148515,
+            44.7872235
+          ],
+          [
+            65.5148949,
+            44.787111
+          ],
+          [
+            65.5146775,
+            44.7870687
+          ],
+          [
+            65.5146589,
+            44.7871169
+          ],
+          [
+            65.5144137,
+            44.7870693
+          ],
+          [
+            65.5145848,
+            44.7866259
+          ]
+        ],
+        [
+          [
+            65.5157408,
+            44.7872284
+          ],
+          [
+            65.5158125,
+            44.7870425
+          ],
+          [
+            65.5147658,
+            44.7868391
+          ],
+          [
+            65.5146941,
+            44.7870249
+          ],
+          [
+            65.5157408,
+            44.7872284
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.5152583,
+      "lat": 44.7869951,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-relation-6745419"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-relation-6745419",
+        "url": "https://www.openstreetmap.org/relation/6745419",
+        "title": "OpenStreetMap relation 6745419; version 5; object date 2023-04-12; research snapshot 2026-12-04; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-04"
+      },
+      {
+        "source_id": "kase-identity",
+        "url": "https://kase.kz/ru/listing/issuers/KO",
+        "title": "Regional akimat identity and address; no geometry copied",
+        "license": "unknown",
+        "accessed_at": "2026-12-04"
+      }
+    ],
+    "model": {
+      "asset_path": "/models/osm-relation-6745419.glb",
+      "manifest_path": "/models/osm-relation-6745419.manifest.json",
+      "lod": "simplified"
+    }
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "template-apartment-9f-l",
+  "building_id": null,
+  "source_script": "models/templates/apartment-9f-l.forma",
+  "units": "m",
+  "basis": "east-up-south",
+  "pivot": "footprint-center-ground",
+  "size_m": {
+    "east": 36.0,
+    "north": 20.0,
+    "up": 29.5
+  },
+  "triangle_count": 32,
+  "geometry_quality": "synthetic",
+  "dimension_source_ids": [],
+  "license": "unknown",
+  "generated_with": "Forma 0.4.5 (WASM)",
+  "verified_commands": [
+    "node forma-main/forma-main/bin/forma.mjs eval --strict --critique --scene --out models/examples/apartment-9f-l.glb --render models/examples/apartment-9f-l.png --view quad models/templates/apartment-9f-l.forma",
+    "node forma-main/forma-main/bin/forma.mjs lint --json models/templates/apartment-9f-l.forma"
+  ],
+  "dimension_evidence": {
+    "quality": "synthetic",
+    "method": "All dimensions and forms chosen for typology demonstration."
+  },
+  "verification": {
+    "min_glb_y_m": 0.0,
+    "strict": true,
+    "lint_clean": true,
+    "nodes": [
+      "stairhead",
+      "wing"
+    ]
+  }
+}

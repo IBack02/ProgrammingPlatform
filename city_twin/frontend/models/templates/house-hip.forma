@@ -1,0 +1,7 @@
+# Synthetic square house with a four-sided pyramidal hip roof.
+units("m")
+side = 10
+eaves = 3.2
+rise = 3
+walls = box(side,side,eaves,z0=0) | mat("plaster",color=(0.86,0.78,0.63))
+roof = cone(side / sqrt(2),0,rise,segs=4,z0=eaves) | rot(0,0,45) | mat("tile",color=(0.53,0.23,0.17))

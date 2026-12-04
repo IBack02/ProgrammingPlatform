@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kyzylorda-twin:building:1.0",
+  "title": "Building record v1 (one record, not catalog)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "building_id", "name", "building_type", "record_status", "footprint", "anchor", "heading_deg", "dimensions", "dimension_evidence", "geometry_source_ids", "sources", "model"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "building_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+    "name": {"type": "string", "minLength": 1},
+    "building_type": {"enum": ["detached", "apartments", "public", "commercial", "industrial", "unknown"]},
+    "record_status": {"enum": ["synthetic", "candidate", "verified"]},
+    "footprint": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/geometry"}]},
+    "anchor": {
+      "oneOf": [
+        {"type": "null"},
+        {"type": "object", "additionalProperties": false, "required": ["lng", "lat", "altitude_m"], "properties": {
+          "lng": {"type": "number", "minimum": -180, "maximum": 180},
+          "lat": {"type": "number", "minimum": -90, "maximum": 90},
+          "altitude_m": {"type": "number"}
+        }}
+      ]
+    },
+    "heading_deg": {"type": "number", "minimum": 0, "exclusiveMaximum": 360},
+    "dimensions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["length_m", "width_m", "height_m", "roof_height_m", "levels", "floor_area_m2"],
+      "properties": {
+        "length_m": {"$ref": "#/$defs/nullablePositive"},
+        "width_m": {"$ref": "#/$defs/nullablePositive"},
+        "height_m": {"$ref": "#/$defs/nullablePositive"},
+        "roof_height_m": {"type": ["number", "null"], "minimum": 0},
+        "levels": {"type": ["integer", "null"], "minimum": 1},
+        "floor_area_m2": {"$ref": "#/$defs/nullablePositive"}
+      }
+    },
+    "dimension_evidence": {
+      "type": "object",
+      "propertyNames": {"enum": ["length_m", "width_m", "height_m", "roof_height_m", "levels", "floor_area_m2"]},
+      "additionalProperties": {"type": "object", "additionalProperties": false, "required": ["quality", "source_ids", "method"], "properties": {
+        "quality": {"enum": ["measured", "documented", "estimated", "synthetic"]},
+        "source_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "method": {"type": "string", "minLength": 1}
+      }}
+    },
+    "geometry_source_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "sources": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["source_id", "url", "title", "license", "accessed_at"], "properties": {
+      "source_id": {"type": "string", "minLength": 1},
+      "url": {"type": "string", "format": "uri"},
+      "title": {"type": "string", "minLength": 1},
+      "license": {"type": "string", "minLength": 1},
+      "accessed_at": {"type": "string", "format": "date"}
+    }}},
+    "model": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["asset_path", "manifest_path", "lod"], "properties": {
+      "asset_path": {"type": "string", "pattern": "^/models/[^.].*\\.glb$"},
+      "manifest_path": {"type": "string", "pattern": "^/models/[^.].*\\.manifest\\.json$"},
+      "lod": {"enum": ["proxy", "simplified", "detailed"]}
+    }}]}
+  },
+  "allOf": [{"if": {"properties": {"record_status": {"const": "verified"}}}, "then": {
+    "properties": {"footprint": {"$ref": "#/$defs/geometry"}, "anchor": {"type": "object"}, "geometry_source_ids": {"minItems": 1}, "sources": {"minItems": 1}}
+  }}],
+  "$defs": {
+    "nullablePositive": {"type": ["number", "null"], "exclusiveMinimum": 0},
+    "position": {"type": "array", "prefixItems": [{"type": "number", "minimum": -180, "maximum": 180}, {"type": "number", "minimum": -90, "maximum": 90}], "minItems": 2, "maxItems": 2},
+    "ring": {"type": "array", "minItems": 4, "items": {"$ref": "#/$defs/position"}},
+    "polygonCoordinates": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/ring"}},
+    "geometry": {"oneOf": [
+      {"type": "object", "additionalProperties": false, "required": ["type", "coordinates"], "properties": {"type": {"const": "Polygon"}, "coordinates": {"$ref": "#/$defs/polygonCoordinates"}}},
+      {"type": "object", "additionalProperties": false, "required": ["type", "coordinates"], "properties": {"type": {"const": "MultiPolygon"}, "coordinates": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/polygonCoordinates"}}}}
+    ]}
+  }
+}

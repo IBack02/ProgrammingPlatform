@@ -1,0 +1,6 @@
+[
+  {"schema_version":"1.0","building_id":"demo-house","metric":"electricity","period_start":"2026-12-04T00:00:00+05:00","period_end":"2026-12-05T00:00:00+05:00","value":12,"unit":"kWh","data_kind":"synthetic","source_id":"demo-fixture-v1"},
+  {"schema_version":"1.0","building_id":"demo-house","metric":"water","period_start":"2026-12-04T00:00:00+05:00","period_end":"2026-12-05T00:00:00+05:00","value":0.6,"unit":"m3","data_kind":"synthetic","source_id":"demo-fixture-v1"},
+  {"schema_version":"1.0","building_id":"demo-apartment-5f","metric":"electricity","period_start":"2026-12-04T00:00:00+05:00","period_end":"2026-12-05T00:00:00+05:00","value":240,"unit":"kWh","data_kind":"synthetic","source_id":"demo-fixture-v1"},
+  {"schema_version":"1.0","building_id":"demo-apartment-5f","metric":"water","period_start":"2026-12-04T00:00:00+05:00","period_end":"2026-12-05T00:00:00+05:00","value":12,"unit":"m3","data_kind":"synthetic","source_id":"demo-fixture-v1"}
+]

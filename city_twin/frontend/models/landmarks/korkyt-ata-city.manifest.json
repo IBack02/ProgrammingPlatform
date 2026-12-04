@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "landmark-korkyt-ata-city",
+  "building_id": null,
+  "source_script": "models/landmarks/korkyt-ata-city.forma",
+  "units": "m",
+  "basis": "east-up-south",
+  "pivot": "footprint-center-ground",
+  "size_m": {
+    "east": 9.199999809265137,
+    "north": 10,
+    "up": 12
+  },
+  "triangle_count": 508,
+  "geometry_quality": "estimated",
+  "license": "unknown",
+  "generated_with": "Forma 0.4.5 (WASM)",
+  "anchor": {
+    "lat": 44.83867777777778,
+    "lng": 65.48822777777778,
+    "altitude_m": 0
+  },
+  "placement_note": "Памятник 1300-летию книги Коркыт ата на набережной. Высота в описании — 12 м. Позиция по реестру; азимут, детали и размеры основания модели оценочные.",
+  "sources": [
+    {
+      "source_id": "registry-2025",
+      "url": "https://syrboyi.kz/wp-content/uploads/2025/02/23-24-20899-20900.pdf",
+      "title": "Государственный список памятников, публикация 15.02.2025",
+      "license": "unknown",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "qorda",
+      "url": "https://qorda.kz/ru/entertainment/28-progulka.html",
+      "title": "Кызылорда 200 лет: описания и высоты",
+      "license": "unknown",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "city-korkyt-photo",
+      "url": "https://kyzylorda-news.kz/ru/kultura/korkyt-i-kniga-vremeni-30-06-2025",
+      "title": "Фото и описание городского памятника",
+      "license": "unknown",
+      "accessed_at": "2026-12-05"
+    }
+  ],
+  "verified_commands": [
+    "node forma-main/forma-main/bin/forma.mjs eval --strict --critique --scene --out models/landmarks/korkyt-ata-city.glb --render models/landmarks/korkyt-ata-city.png models/landmarks/korkyt-ata-city.forma",
+    "node forma-main/forma-main/bin/forma.mjs lint --json models/landmarks/korkyt-ata-city.forma"
+  ],
+  "verification": {
+    "min_glb_y_m": -2.816687628596988e-16,
+    "strict": true,
+    "lint_clean": true,
+    "binary_bbox_checked": true
+  },
+  "dimension_source_ids": [
+    "qorda"
+  ],
+  "physical_dimensions_m": {
+    "overall_height": 12,
+    "east": null,
+    "north": null
+  },
+  "dimension_evidence": {
+    "height": {
+      "quality": "documented",
+      "source_ids": [
+        "qorda"
+      ],
+      "method": "Published 12 m; overall interpretation for visual model."
+    },
+    "horizontal": {
+      "quality": "estimated",
+      "method": "Photo silhouette, no measured plan; frontal representation, rear detail unknown."
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "osm-relation-6745419",
+  "building_id": "osm-relation-6745419",
+  "source_script": "models/buildings/osm-relation-6745419.forma",
+  "units": "m",
+  "basis": "east-up-south",
+  "pivot": "footprint-center-ground",
+  "size_m": {
+    "east": 133.680626,
+    "north": 82.056629,
+    "up": 21.6
+  },
+  "triangle_count": 72,
+  "geometry_quality": "estimated",
+  "dimension_source_ids": [
+    "osm-relation-6745419",
+    "gov-kz-room-floor-6",
+    "mvp-public-floor-height"
+  ],
+  "license": "OSM footprint: ODbL-1.0",
+  "generated_with": "Forma 0.4.5 (WASM)",
+  "verified_commands": [
+    "node forma-main/forma-main/bin/forma.mjs eval --strict --critique --scene --out models/buildings/osm-relation-6745419.glb --render models/buildings/osm-relation-6745419.png --view quad models/buildings/osm-relation-6745419.forma",
+    "node forma-main/forma-main/bin/forma.mjs lint --json models/buildings/osm-relation-6745419.forma"
+  ],
+  "geometry_source_ids": [
+    "osm-relation-6745419"
+  ],
+  "sources": [
+    {
+      "source_id": "osm-relation-6745419",
+      "url": "https://www.openstreetmap.org/relation/6745419",
+      "title": "OpenStreetMap relation 6745419; version 5; object date 2023-04-12; research snapshot 2026-12-04; bbox-center anchor; survey accuracy unverified",
+      "license": "ODbL-1.0",
+      "accessed_at": "2026-12-04"
+    },
+    {
+      "source_id": "gov-kz-room-floor-6",
+      "url": "https://www.gov.kz/org/kyzylorda/documents/details/705955?lang=ru",
+      "title": "Interview schedule refers to a room on floor 6; reference recorded in src/data/heightHints.json"
+    },
+    {
+      "source_id": "mvp-public-floor-height",
+      "path": "docs/DATA_CONTRACT.md",
+      "title": "Illustrative 3.6 m per public-building floor"
+    }
+  ],
+  "attribution": "© OpenStreetMap contributors",
+  "anchor": {
+    "lng": 65.5152583,
+    "lat": 44.7869951,
+    "altitude_m": 0
+  },
+  "heading_deg": 0,
+  "projection": "WGS84 geodetic vertices at ellipsoid height 0 converted to ECEF, translated by ECEF of catalogue bbox-center anchor, rotated into its east/north tangent plane. Discard geodetic up; building base is flat at local U=0. Coordinates rounded to 0.000001 m before extrusion; all ring corners retained.",
+  "height_evidence": {
+    "render_height_m": 21.6,
+    "quality": "estimated",
+    "levels": null,
+    "measured_height_m": null,
+    "method": "Document references floor 6; 6 × assumed 3.6 m defines visual extrusion only. No total floor count or physical height bound inferred."
+  },
+  "lod": "footprint-extrusion",
+  "verification": {
+    "outer_vertices": 14,
+    "courtyard_vertices": 4,
+    "section_loops": 2,
+    "top_area_m2": 4631.5538,
+    "max_vertex_deviation_from_first_order_wgs84_m": 0.0004067,
+    "min_glb_y_m": 0.0
+  }
+}

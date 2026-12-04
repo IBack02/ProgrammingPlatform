@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "landmark-syr-ana",
+  "building_id": null,
+  "source_script": "models/landmarks/syr-ana.forma",
+  "units": "m",
+  "basis": "east-up-south",
+  "pivot": "footprint-center-ground",
+  "size_m": {
+    "east": 12,
+    "north": 12,
+    "up": 39
+  },
+  "triangle_count": 2200,
+  "geometry_quality": "estimated",
+  "lod": "simplified-photo-informed-silhouette",
+  "dimension_source_ids": [
+    "qorda"
+  ],
+  "sources": [
+    {
+      "source_id": "osm-way-398650676",
+      "url": "https://www.openstreetmap.org/way/398650676",
+      "title": "OpenStreetMap way/398650676",
+      "license": "ODbL-1.0",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "qorda",
+      "url": "https://qorda.kz/ru/entertainment/28-progulka.html",
+      "title": "Кызылорда 200 лет: описания и высоты",
+      "license": "unknown",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "syr-photo",
+      "url": "https://tengrinews.kz/kazakhstan_news/kyzylorde-monument-stoimostiu-336-millionov-tenge-prevratili-341975/",
+      "title": "Фотореференс монумента Сыр-Ана",
+      "license": "unknown",
+      "accessed_at": "2026-12-05"
+    }
+  ],
+  "license": "unknown",
+  "generated_with": "Forma 0.4.5 (WASM)",
+  "anchor": {
+    "lat": 44.78255745,
+    "lng": 65.5126917,
+    "altitude_m": 0
+  },
+  "location_scope": "Kyzylorda urban riverfront",
+  "placement_note": "Городской монумент. Опубликованная высота — 39 м. Контур OSM задаёт позицию; форма винтовых панелей, ширины и ориентация оценены по фото. Исключён из ресурсоучётных зданий.",
+  "orientation_evidence": "Azimuth not surveyed.",
+  "physical_dimensions_m": {
+    "east": null,
+    "north": null,
+    "overall_height": 39
+  },
+  "dimension_evidence": {
+    "height": {
+      "quality": "documented",
+      "source_ids": [
+        "qorda"
+      ],
+      "method": "Published overall height."
+    },
+    "horizontal": {
+      "quality": "estimated",
+      "method": "Visual proportions chosen from reference photograph; no measured plan."
+    }
+  },
+  "verified_commands": [
+    "node forma-main/forma-main/bin/forma.mjs eval --strict --critique --scene --out models/landmarks/syr-ana.glb --render models/landmarks/syr-ana.png models/landmarks/syr-ana.forma",
+    "node forma-main/forma-main/bin/forma.mjs lint --json models/landmarks/syr-ana.forma"
+  ],
+  "verification": {
+    "min_glb_y_m": 0,
+    "strict": true,
+    "lint_clean": true,
+    "binary_bbox_checked": true
+  }
+}

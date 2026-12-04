@@ -1,0 +1,10 @@
+__pycache__/
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+*.log
+# Third-party pages/photos with unknown licence: kept locally, not republished in this public repo.
+frontend/data/research/landmarks/reference-previews/
+frontend/data/research/landmarks/korkyt-registry.html

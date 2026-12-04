@@ -1,0 +1,247 @@
+[
+  {
+    "schema_version": "1.0",
+    "building_id": "demo-house",
+    "name": "Учебный частный дом",
+    "building_type": "detached",
+    "record_status": "synthetic",
+    "footprint": null,
+    "anchor": null,
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": 6,
+      "width_m": 8,
+      "height_m": 5,
+      "roof_height_m": 2,
+      "levels": 1,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {
+      "length_m": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/house.manifest.json"
+      },
+      "width_m": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/house.manifest.json"
+      },
+      "height_m": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/house.manifest.json"
+      },
+      "roof_height_m": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/house.manifest.json"
+      },
+      "levels": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/house.manifest.json"
+      }
+    },
+    "geometry_source_ids": [],
+    "sources": [],
+    "model": {
+      "asset_path": "/models/house.glb",
+      "manifest_path": "/models/house.manifest.json",
+      "lod": "proxy"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "demo-apartment-5f",
+    "name": "Учебный пятиэтажный объём",
+    "building_type": "apartments",
+    "record_status": "synthetic",
+    "footprint": null,
+    "anchor": null,
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": 12,
+      "width_m": 30,
+      "height_m": 17,
+      "roof_height_m": null,
+      "levels": 5,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {
+      "length_m": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/apartment-5f.manifest.json"
+      },
+      "width_m": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/apartment-5f.manifest.json"
+      },
+      "height_m": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/apartment-5f.manifest.json"
+      },
+      "levels": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/apartment-5f.manifest.json"
+      }
+    },
+    "geometry_source_ids": [],
+    "sources": [],
+    "model": {
+      "asset_path": "/models/apartment-5f.glb",
+      "manifest_path": "/models/apartment-5f.manifest.json",
+      "lod": "proxy"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "demo-house-hip",
+    "name": "Дом с шатровой крышей · шаблон",
+    "building_type": "detached",
+    "record_status": "synthetic",
+    "footprint": null,
+    "anchor": null,
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": 10,
+      "width_m": 10,
+      "height_m": 6.2,
+      "roof_height_m": 3,
+      "levels": 1,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {
+      "length_m": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/house-hip.manifest.json"
+      },
+      "width_m": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/house-hip.manifest.json"
+      },
+      "height_m": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/house-hip.manifest.json"
+      },
+      "roof_height_m": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/house-hip.manifest.json"
+      },
+      "levels": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/house-hip.manifest.json"
+      }
+    },
+    "geometry_source_ids": [],
+    "sources": [],
+    "model": {
+      "asset_path": "/models/house-hip.glb",
+      "manifest_path": "/models/house-hip.manifest.json",
+      "lod": "proxy"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "demo-apartment-9f-l",
+    "name": "Г-образная девятиэтажка · шаблон",
+    "building_type": "apartments",
+    "record_status": "synthetic",
+    "footprint": null,
+    "anchor": null,
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": 20,
+      "width_m": 36,
+      "height_m": 29.5,
+      "roof_height_m": null,
+      "levels": 9,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {
+      "length_m": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/apartment-9f-l.manifest.json"
+      },
+      "width_m": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/apartment-9f-l.manifest.json"
+      },
+      "height_m": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/apartment-9f-l.manifest.json"
+      },
+      "levels": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/apartment-9f-l.manifest.json"
+      }
+    },
+    "geometry_source_ids": [],
+    "sources": [],
+    "model": {
+      "asset_path": "/models/apartment-9f-l.glb",
+      "manifest_path": "/models/apartment-9f-l.manifest.json",
+      "lod": "proxy"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "demo-commercial-hall",
+    "name": "Торговый зал · шаблон",
+    "building_type": "commercial",
+    "record_status": "synthetic",
+    "footprint": null,
+    "anchor": null,
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": 18,
+      "width_m": 32,
+      "height_m": 7,
+      "roof_height_m": null,
+      "levels": 1,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {
+      "length_m": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/commercial-hall.manifest.json"
+      },
+      "width_m": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/commercial-hall.manifest.json"
+      },
+      "height_m": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/commercial-hall.manifest.json"
+      },
+      "levels": {
+        "quality": "synthetic",
+        "source_ids": [],
+        "method": "Synthetic template; not an observation of Kyzylorda. See models/examples/commercial-hall.manifest.json"
+      }
+    },
+    "geometry_source_ids": [],
+    "sources": [],
+    "model": {
+      "asset_path": "/models/commercial-hall.glb",
+      "manifest_path": "/models/commercial-hall.manifest.json",
+      "lod": "proxy"
+    }
+  }
+]

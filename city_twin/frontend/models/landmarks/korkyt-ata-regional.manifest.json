@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "landmark-korkyt-ata-regional",
+  "building_id": null,
+  "source_script": "models/landmarks/korkyt-ata-regional.forma",
+  "units": "m",
+  "basis": "east-up-south",
+  "pivot": "footprint-center-ground",
+  "size_m": {
+    "east": 9,
+    "north": 9,
+    "up": 12.100000381469727
+  },
+  "triangle_count": 1016,
+  "geometry_quality": "estimated",
+  "lod": "simplified-photo-informed-silhouette",
+  "dimension_source_ids": [
+    "heritage-regional"
+  ],
+  "sources": [
+    {
+      "source_id": "registry-zones",
+      "url": "https://adilet.zan.kz/kaz/docs/V22L0029014",
+      "title": "Реестр охранных зон: точка мемориального комплекса",
+      "license": "unknown",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "heritage-regional",
+      "url": "https://kyzylorda-pamyatniki.kz/kz/monuments/resp/rmemr34",
+      "title": "Областной центр наследия: размеры и фотогалерея",
+      "license": "unknown",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "osm-way-1091184858",
+      "url": "https://www.openstreetmap.org/way/1091184858",
+      "title": "OpenStreetMap way/1091184858",
+      "license": "ODbL-1.0",
+      "accessed_at": "2026-12-05"
+    }
+  ],
+  "license": "unknown",
+  "generated_with": "Forma 0.4.5 (WASM)",
+  "anchor": {
+    "lat": 45.60465,
+    "lng": 63.93673333333333,
+    "altitude_m": 0
+  },
+  "location_scope": "Karmakshy district, separate regional destination",
+  "placement_note": "Кармакшинский район, возле Жосалы. Отдельная областная локация. Реестр задаёт точку комплекса, а не точный центр четырёх стел: размещение модели оценочное. Центр наследия описывает обновлённую композицию 12,1 м высотой и 5,3 м шириной; основание модели условное.",
+  "orientation_evidence": "Azimuth not surveyed.",
+  "physical_dimensions_m": {
+    "composition_height": 12.1,
+    "composition_width": 5.3,
+    "platform_diameter": null
+  },
+  "dimension_evidence": {
+    "composition": {
+      "quality": "documented",
+      "source_ids": [
+        "heritage-regional"
+      ],
+      "method": "Post-reconstruction description. Model total height 12.1 m includes assumed 0.5 m base; width 5.3 m applied to four stelae, not platform."
+    },
+    "platform": {
+      "quality": "estimated",
+      "method": "9 m diameter and 0.5 m rise are visual assumptions."
+    }
+  },
+  "verified_commands": [
+    "node forma-main/forma-main/bin/forma.mjs eval --strict --critique --scene --out models/landmarks/korkyt-ata-regional.glb --render models/landmarks/korkyt-ata-regional.png models/landmarks/korkyt-ata-regional.forma",
+    "node forma-main/forma-main/bin/forma.mjs lint --json models/landmarks/korkyt-ata-regional.forma"
+  ],
+  "verification": {
+    "min_glb_y_m": 0,
+    "strict": true,
+    "lint_clean": true,
+    "binary_bbox_checked": true
+  }
+}

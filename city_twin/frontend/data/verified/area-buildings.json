@@ -1,0 +1,2431 @@
+[
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-398233786",
+    "name": "Султана Бейбарыса улица, 1А",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.512899,
+            44.7863496
+          ],
+          [
+            65.5135214,
+            44.7864673
+          ],
+          [
+            65.5134648,
+            44.7866182
+          ],
+          [
+            65.5128424,
+            44.7865005
+          ],
+          [
+            65.512899,
+            44.7863496
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.5131819,
+      "lat": 44.7864839,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": 3,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {
+      "levels": {
+        "quality": "documented",
+        "source_ids": [
+          "osm-way-398233786"
+        ],
+        "method": "OSM tag building:levels; crowd-sourced, accuracy unverified"
+      }
+    },
+    "geometry_source_ids": [
+      "osm-way-398233786"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-398233786",
+        "url": "https://www.openstreetmap.org/way/398233786",
+        "title": "OpenStreetMap way 398233786; version 6; object date 2018-10-25; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-455657184",
+    "name": "Султана Бейбарыса улица, 4",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5143116,
+            44.7852722
+          ],
+          [
+            65.5144123,
+            44.7850061
+          ],
+          [
+            65.5146071,
+            44.7850432
+          ],
+          [
+            65.5145663,
+            44.7851509
+          ],
+          [
+            65.5147491,
+            44.7851857
+          ],
+          [
+            65.5147898,
+            44.785078
+          ],
+          [
+            65.5149917,
+            44.7851165
+          ],
+          [
+            65.514891,
+            44.7853826
+          ],
+          [
+            65.5146858,
+            44.7853435
+          ],
+          [
+            65.5146776,
+            44.7853652
+          ],
+          [
+            65.5145042,
+            44.7853322
+          ],
+          [
+            65.5145124,
+            44.7853105
+          ],
+          [
+            65.5143116,
+            44.7852722
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51465164999999,
+      "lat": 44.78519435,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-455657184"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-455657184",
+        "url": "https://www.openstreetmap.org/way/455657184",
+        "title": "OpenStreetMap way 455657184; version 3; object date 2017-12-10; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456342815",
+    "name": "Бекшораулы улица, 2",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5140406,
+            44.7883884
+          ],
+          [
+            65.5140416,
+            44.7882738
+          ],
+          [
+            65.5141157,
+            44.7882741
+          ],
+          [
+            65.5141147,
+            44.7883887
+          ],
+          [
+            65.5140406,
+            44.7883884
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51407815,
+      "lat": 44.78833125,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456342815"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456342815",
+        "url": "https://www.openstreetmap.org/way/456342815",
+        "title": "OpenStreetMap way 456342815; version 3; object date 2017-12-10; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456342939",
+    "name": "OSM way 456342939",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.514054,
+            44.7877012
+          ],
+          [
+            65.5140549,
+            44.7875999
+          ],
+          [
+            65.5141318,
+            44.7876003
+          ],
+          [
+            65.5141309,
+            44.7877015
+          ],
+          [
+            65.514054,
+            44.7877012
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51409290000001,
+      "lat": 44.7876507,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456342939"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456342939",
+        "url": "https://www.openstreetmap.org/way/456342939",
+        "title": "OpenStreetMap way 456342939; version 1; object date 2016-11-28; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456342982",
+    "name": "OSM way 456342982",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5160855,
+            44.7884909
+          ],
+          [
+            65.516087,
+            44.7884324
+          ],
+          [
+            65.5163349,
+            44.7884357
+          ],
+          [
+            65.5163334,
+            44.7884943
+          ],
+          [
+            65.5160855,
+            44.7884909
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.5162102,
+      "lat": 44.78846335,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456342982"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456342982",
+        "url": "https://www.openstreetmap.org/way/456342982",
+        "title": "OpenStreetMap way 456342982; version 3; object date 2023-04-18; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456343060",
+    "name": "Сапарбекова улица, 10",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.512729,
+            44.7882056
+          ],
+          [
+            65.5127302,
+            44.7880677
+          ],
+          [
+            65.5129275,
+            44.7880686
+          ],
+          [
+            65.5129263,
+            44.7882065
+          ],
+          [
+            65.512729,
+            44.7882056
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51282825,
+      "lat": 44.7881371,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456343060"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456343060",
+        "url": "https://www.openstreetmap.org/way/456343060",
+        "title": "OpenStreetMap way 456343060; version 4; object date 2023-04-04; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456343082",
+    "name": "OSM way 456343082",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.514046,
+            44.7874346
+          ],
+          [
+            65.5140469,
+            44.7873275
+          ],
+          [
+            65.5141828,
+            44.787328
+          ],
+          [
+            65.5141818,
+            44.7874352
+          ],
+          [
+            65.514046,
+            44.7874346
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.5141144,
+      "lat": 44.787381350000004,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456343082"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456343082",
+        "url": "https://www.openstreetmap.org/way/456343082",
+        "title": "OpenStreetMap way 456343082; version 1; object date 2016-11-28; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456343114",
+    "name": "OSM way 456343114",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5156804,
+            44.7877495
+          ],
+          [
+            65.5157401,
+            44.7875949
+          ],
+          [
+            65.5158548,
+            44.7876172
+          ],
+          [
+            65.5157951,
+            44.7877718
+          ],
+          [
+            65.5156804,
+            44.7877495
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.5157676,
+      "lat": 44.78768335,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456343114"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456343114",
+        "url": "https://www.openstreetmap.org/way/456343114",
+        "title": "OpenStreetMap way 456343114; version 3; object date 2023-04-18; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456343123",
+    "name": "OSM way 456343123",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5169169,
+            44.788529
+          ],
+          [
+            65.5169209,
+            44.7883796
+          ],
+          [
+            65.5171342,
+            44.7883824
+          ],
+          [
+            65.5171302,
+            44.7885319
+          ],
+          [
+            65.5169169,
+            44.788529
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51702555,
+      "lat": 44.78845575,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456343123"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456343123",
+        "url": "https://www.openstreetmap.org/way/456343123",
+        "title": "OpenStreetMap way 456343123; version 3; object date 2023-04-18; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456343127",
+    "name": "Бекшораулы улица, 11",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5136027,
+            44.7887734
+          ],
+          [
+            65.513604,
+            44.7886242
+          ],
+          [
+            65.513769,
+            44.7886249
+          ],
+          [
+            65.5137677,
+            44.7887741
+          ],
+          [
+            65.5136027,
+            44.7887734
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51368585,
+      "lat": 44.78869915,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456343127"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456343127",
+        "url": "https://www.openstreetmap.org/way/456343127",
+        "title": "OpenStreetMap way 456343127; version 3; object date 2017-12-10; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456343196",
+    "name": "Бекшораулы улица, 5",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5134586,
+            44.7880762
+          ],
+          [
+            65.5134599,
+            44.7879229
+          ],
+          [
+            65.5136839,
+            44.7879239
+          ],
+          [
+            65.5136825,
+            44.7880771
+          ],
+          [
+            65.5134586,
+            44.7880762
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51357125000001,
+      "lat": 44.788,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456343196"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456343196",
+        "url": "https://www.openstreetmap.org/way/456343196",
+        "title": "OpenStreetMap way 456343196; version 3; object date 2017-12-10; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456343220",
+    "name": "Бекшораулы улица, 7",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5136088,
+            44.7882799
+          ],
+          [
+            65.5136097,
+            44.7881708
+          ],
+          [
+            65.5137456,
+            44.7881713
+          ],
+          [
+            65.5137446,
+            44.7882804
+          ],
+          [
+            65.5136088,
+            44.7882799
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51367719999999,
+      "lat": 44.788225600000004,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456343220"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456343220",
+        "url": "https://www.openstreetmap.org/way/456343220",
+        "title": "OpenStreetMap way 456343220; version 3; object date 2017-12-10; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456343229",
+    "name": "Сокпакбаева улица, 3",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5145925,
+            44.7888419
+          ],
+          [
+            65.5145935,
+            44.788721
+          ],
+          [
+            65.514807,
+            44.788722
+          ],
+          [
+            65.514806,
+            44.7888428
+          ],
+          [
+            65.5145925,
+            44.7888419
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51469975,
+      "lat": 44.788781900000004,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456343229"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456343229",
+        "url": "https://www.openstreetmap.org/way/456343229",
+        "title": "OpenStreetMap way 456343229; version 3; object date 2017-12-10; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456343261",
+    "name": "OSM way 456343261",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5156147,
+            44.7878932
+          ],
+          [
+            65.5156564,
+            44.7877852
+          ],
+          [
+            65.5157663,
+            44.7878066
+          ],
+          [
+            65.5157246,
+            44.7879146
+          ],
+          [
+            65.5156147,
+            44.7878932
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.5156905,
+      "lat": 44.7878499,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456343261"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456343261",
+        "url": "https://www.openstreetmap.org/way/456343261",
+        "title": "OpenStreetMap way 456343261; version 3; object date 2023-04-18; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456343372",
+    "name": "Бекшораулы улица, 9",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5135444,
+            44.7885235
+          ],
+          [
+            65.5135455,
+            44.7883895
+          ],
+          [
+            65.5137107,
+            44.7883903
+          ],
+          [
+            65.5137095,
+            44.7885242
+          ],
+          [
+            65.5135444,
+            44.7885235
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51362755,
+      "lat": 44.78845685,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456343372"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456343372",
+        "url": "https://www.openstreetmap.org/way/456343372",
+        "title": "OpenStreetMap way 456343372; version 3; object date 2017-12-10; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456343394",
+    "name": "Сокпакбаева улица, 2",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.515321,
+            44.7885081
+          ],
+          [
+            65.5153238,
+            44.7884031
+          ],
+          [
+            65.5154873,
+            44.7884053
+          ],
+          [
+            65.5154845,
+            44.7885103
+          ],
+          [
+            65.515321,
+            44.7885081
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51540415,
+      "lat": 44.7884567,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456343394"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456343394",
+        "url": "https://www.openstreetmap.org/way/456343394",
+        "title": "OpenStreetMap way 456343394; version 5; object date 2023-04-18; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456343535",
+    "name": "Сапарбекова улица, 14",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5126512,
+            44.7885654
+          ],
+          [
+            65.5126522,
+            44.7884447
+          ],
+          [
+            65.512839,
+            44.7884455
+          ],
+          [
+            65.5128379,
+            44.7885662
+          ],
+          [
+            65.5126512,
+            44.7885654
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51274509999999,
+      "lat": 44.78850545,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456343535"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456343535",
+        "url": "https://www.openstreetmap.org/way/456343535",
+        "title": "OpenStreetMap way 456343535; version 4; object date 2023-04-04; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456343553",
+    "name": "OSM way 456343553",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5158414,
+            44.7885157
+          ],
+          [
+            65.5158446,
+            44.7883935
+          ],
+          [
+            65.516013,
+            44.7883958
+          ],
+          [
+            65.5160098,
+            44.7885179
+          ],
+          [
+            65.5158414,
+            44.7885157
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.5159272,
+      "lat": 44.7884557,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456343553"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456343553",
+        "url": "https://www.openstreetmap.org/way/456343553",
+        "title": "OpenStreetMap way 456343553; version 3; object date 2023-04-18; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456343601",
+    "name": "Бекшораулы улица, 4",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5140185,
+            44.7886058
+          ],
+          [
+            65.5140193,
+            44.7885057
+          ],
+          [
+            65.514276,
+            44.7885069
+          ],
+          [
+            65.5142751,
+            44.7886069
+          ],
+          [
+            65.5140185,
+            44.7886058
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51414725000001,
+      "lat": 44.788556299999996,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456343601"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456343601",
+        "url": "https://www.openstreetmap.org/way/456343601",
+        "title": "OpenStreetMap way 456343601; version 3; object date 2017-12-10; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456343690",
+    "name": "Сапарбекова улица, 12",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5126539,
+            44.7883807
+          ],
+          [
+            65.5126549,
+            44.7882599
+          ],
+          [
+            65.5128738,
+            44.7882608
+          ],
+          [
+            65.5128728,
+            44.7883817
+          ],
+          [
+            65.5126539,
+            44.7883807
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51276385,
+      "lat": 44.7883208,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456343690"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456343690",
+        "url": "https://www.openstreetmap.org/way/456343690",
+        "title": "OpenStreetMap way 456343690; version 4; object date 2023-04-04; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456343755",
+    "name": "Сапарбекова улица, 8",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5126881,
+            44.787892
+          ],
+          [
+            65.5126884,
+            44.7878513
+          ],
+          [
+            65.5128651,
+            44.787852
+          ],
+          [
+            65.5128648,
+            44.7878928
+          ],
+          [
+            65.5126881,
+            44.787892
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.5127766,
+      "lat": 44.787872050000004,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456343755"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456343755",
+        "url": "https://www.openstreetmap.org/way/456343755",
+        "title": "OpenStreetMap way 456343755; version 4; object date 2023-04-04; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456343886",
+    "name": "Бекшораулы улица, 6",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5141687,
+            44.7888267
+          ],
+          [
+            65.5141697,
+            44.788706
+          ],
+          [
+            65.5143403,
+            44.7887067
+          ],
+          [
+            65.5143393,
+            44.7888274
+          ],
+          [
+            65.5141687,
+            44.7888267
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51425449999999,
+      "lat": 44.7887667,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456343886"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456343886",
+        "url": "https://www.openstreetmap.org/way/456343886",
+        "title": "OpenStreetMap way 456343886; version 3; object date 2017-12-10; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456344020",
+    "name": "Сокпакбаева улица, 1",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5146649,
+            44.7886058
+          ],
+          [
+            65.514666,
+            44.7884793
+          ],
+          [
+            65.5148795,
+            44.7884802
+          ],
+          [
+            65.5148784,
+            44.7886068
+          ],
+          [
+            65.5146649,
+            44.7886058
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51477220000001,
+      "lat": 44.78854305,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456344020"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456344020",
+        "url": "https://www.openstreetmap.org/way/456344020",
+        "title": "OpenStreetMap way 456344020; version 3; object date 2017-12-10; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456344141",
+    "name": "OSM way 456344141",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5165334,
+            44.7881273
+          ],
+          [
+            65.5166226,
+            44.7879578
+          ],
+          [
+            65.5170001,
+            44.7880474
+          ],
+          [
+            65.5169458,
+            44.7882075
+          ],
+          [
+            65.5165334,
+            44.7881273
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51676675,
+      "lat": 44.78808265,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456344141"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456344141",
+        "url": "https://www.openstreetmap.org/way/456344141",
+        "title": "OpenStreetMap way 456344141; version 3; object date 2023-04-18; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456344279",
+    "name": "Сапарбекова улица, 2",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5128014,
+            44.7872595
+          ],
+          [
+            65.5128105,
+            44.7871453
+          ],
+          [
+            65.5129771,
+            44.787152
+          ],
+          [
+            65.512968,
+            44.7872662
+          ],
+          [
+            65.5128014,
+            44.7872595
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51288925,
+      "lat": 44.78720575,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456344279"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456344279",
+        "url": "https://www.openstreetmap.org/way/456344279",
+        "title": "OpenStreetMap way 456344279; version 4; object date 2023-04-04; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456344419",
+    "name": "Сапарбекова улица, 6",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5127987,
+            44.7875641
+          ],
+          [
+            65.5128051,
+            44.7874838
+          ],
+          [
+            65.5129798,
+            44.7874908
+          ],
+          [
+            65.5129734,
+            44.7875711
+          ],
+          [
+            65.5127987,
+            44.7875641
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51288925,
+      "lat": 44.78752745,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456344419"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456344419",
+        "url": "https://www.openstreetmap.org/way/456344419",
+        "title": "OpenStreetMap way 456344419; version 4; object date 2023-04-04; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456344473",
+    "name": "Бекшораулы улица, 3",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.513657,
+            44.7877202
+          ],
+          [
+            65.513658,
+            44.7876034
+          ],
+          [
+            65.5138019,
+            44.7876041
+          ],
+          [
+            65.5138009,
+            44.7877208
+          ],
+          [
+            65.513657,
+            44.7877202
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51372945,
+      "lat": 44.787662100000006,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456344473"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456344473",
+        "url": "https://www.openstreetmap.org/way/456344473",
+        "title": "OpenStreetMap way 456344473; version 3; object date 2017-12-10; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-456344534",
+    "name": "OSM way 456344534",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5126412,
+            44.7867127
+          ],
+          [
+            65.5128329,
+            44.786713
+          ],
+          [
+            65.5128328,
+            44.7867631
+          ],
+          [
+            65.5131496,
+            44.7867636
+          ],
+          [
+            65.5131492,
+            44.7868907
+          ],
+          [
+            65.5128303,
+            44.7868901
+          ],
+          [
+            65.5128304,
+            44.7868356
+          ],
+          [
+            65.5126407,
+            44.7868353
+          ],
+          [
+            65.5126412,
+            44.7867127
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51289515,
+      "lat": 44.7868017,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-456344534"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-456344534",
+        "url": "https://www.openstreetmap.org/way/456344534",
+        "title": "OpenStreetMap way 456344534; version 1; object date 2016-11-28; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-462318871",
+    "name": "Сапарбекова улица, 4",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5128221,
+            44.7873262
+          ],
+          [
+            65.512826,
+            44.7872773
+          ],
+          [
+            65.5130018,
+            44.7872843
+          ],
+          [
+            65.5129979,
+            44.7873333
+          ],
+          [
+            65.5128221,
+            44.7873262
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51291194999999,
+      "lat": 44.7873053,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-way-462318871"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-462318871",
+        "url": "https://www.openstreetmap.org/way/462318871",
+        "title": "OpenStreetMap way 462318871; version 3; object date 2023-04-04; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-662182576",
+    "name": "OSM way 662182576",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5171555,
+            44.7888369
+          ],
+          [
+            65.5171854,
+            44.7887062
+          ],
+          [
+            65.5173839,
+            44.7887291
+          ],
+          [
+            65.517354,
+            44.7888597
+          ],
+          [
+            65.5171555,
+            44.7888369
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.5172697,
+      "lat": 44.78878295,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": 1,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {
+      "levels": {
+        "quality": "documented",
+        "source_ids": [
+          "osm-way-662182576"
+        ],
+        "method": "OSM tag building:levels; crowd-sourced, accuracy unverified"
+      }
+    },
+    "geometry_source_ids": [
+      "osm-way-662182576"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-662182576",
+        "url": "https://www.openstreetmap.org/way/662182576",
+        "title": "OpenStreetMap way 662182576; version 3; object date 2023-04-18; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-way-662182578",
+    "name": "OSM way 662182578",
+    "building_type": "unknown",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5143714,
+            44.7877328
+          ],
+          [
+            65.5144956,
+            44.7874119
+          ],
+          [
+            65.5156087,
+            44.7876289
+          ],
+          [
+            65.5154845,
+            44.7879498
+          ],
+          [
+            65.5143714,
+            44.7877328
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51499005,
+      "lat": 44.78768085,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": 1,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {
+      "levels": {
+        "quality": "documented",
+        "source_ids": [
+          "osm-way-662182578"
+        ],
+        "method": "OSM tag building:levels; crowd-sourced, accuracy unverified"
+      }
+    },
+    "geometry_source_ids": [
+      "osm-way-662182578"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-way-662182578",
+        "url": "https://www.openstreetmap.org/way/662182578",
+        "title": "OpenStreetMap way 662182578; version 3; object date 2023-04-18; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-relation-6679386",
+    "name": "Назарбаев мектебі",
+    "building_type": "public",
+    "record_status": "candidate",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5172925,
+            44.7858405
+          ],
+          [
+            65.5172343,
+            44.7857692
+          ],
+          [
+            65.5170439,
+            44.7857366
+          ],
+          [
+            65.517026,
+            44.7857895
+          ],
+          [
+            65.5163971,
+            44.785682
+          ],
+          [
+            65.5164705,
+            44.7854655
+          ],
+          [
+            65.5168019,
+            44.7855221
+          ],
+          [
+            65.516844,
+            44.7853979
+          ],
+          [
+            65.516992,
+            44.7854232
+          ],
+          [
+            65.5170241,
+            44.7853554
+          ],
+          [
+            65.5170588,
+            44.7852978
+          ],
+          [
+            65.5171101,
+            44.7852467
+          ],
+          [
+            65.5171272,
+            44.7852357
+          ],
+          [
+            65.5167976,
+            44.7849139
+          ],
+          [
+            65.5169277,
+            44.7848468
+          ],
+          [
+            65.5172605,
+            44.7851718
+          ],
+          [
+            65.5173366,
+            44.7851548
+          ],
+          [
+            65.5173815,
+            44.785152
+          ],
+          [
+            65.5174115,
+            44.784749
+          ],
+          [
+            65.5175822,
+            44.7847554
+          ],
+          [
+            65.5175515,
+            44.7851674
+          ],
+          [
+            65.5175953,
+            44.7851785
+          ],
+          [
+            65.5176685,
+            44.7852111
+          ],
+          [
+            65.5180686,
+            44.7849168
+          ],
+          [
+            65.5181776,
+            44.7849915
+          ],
+          [
+            65.5177676,
+            44.7852931
+          ],
+          [
+            65.5177815,
+            44.7853082
+          ],
+          [
+            65.517808,
+            44.7853577
+          ],
+          [
+            65.5183975,
+            44.7853056
+          ],
+          [
+            65.5184164,
+            44.7854129
+          ],
+          [
+            65.5178223,
+            44.7854654
+          ],
+          [
+            65.5178197,
+            44.7854914
+          ],
+          [
+            65.5178065,
+            44.7855597
+          ],
+          [
+            65.5181036,
+            44.7856104
+          ],
+          [
+            65.5179865,
+            44.7859556
+          ],
+          [
+            65.5175404,
+            44.7858793
+          ],
+          [
+            65.517559,
+            44.7858247
+          ],
+          [
+            65.517398,
+            44.7857972
+          ],
+          [
+            65.5172925,
+            44.7858405
+          ]
+        ],
+        [
+          [
+            65.5170951,
+            44.7856274
+          ],
+          [
+            65.5176102,
+            44.7857155
+          ],
+          [
+            65.5176736,
+            44.7855285
+          ],
+          [
+            65.5176758,
+            44.7854909
+          ],
+          [
+            65.5176817,
+            44.7854555
+          ],
+          [
+            65.5176779,
+            44.78542
+          ],
+          [
+            65.5176646,
+            44.7853857
+          ],
+          [
+            65.5176421,
+            44.7853539
+          ],
+          [
+            65.5176115,
+            44.7853257
+          ],
+          [
+            65.5175738,
+            44.7853023
+          ],
+          [
+            65.5175304,
+            44.7852844
+          ],
+          [
+            65.517483,
+            44.7852728
+          ],
+          [
+            65.5174333,
+            44.785268
+          ],
+          [
+            65.5173832,
+            44.78527
+          ],
+          [
+            65.5173346,
+            44.7852788
+          ],
+          [
+            65.5172894,
+            44.7852941
+          ],
+          [
+            65.5172491,
+            44.7853153
+          ],
+          [
+            65.5172154,
+            44.7853416
+          ],
+          [
+            65.5171894,
+            44.7853721
+          ],
+          [
+            65.5171722,
+            44.7854055
+          ],
+          [
+            65.5171577,
+            44.7854431
+          ],
+          [
+            65.5171156,
+            44.7855673
+          ],
+          [
+            65.5170951,
+            44.7856274
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.51740675,
+      "lat": 44.7853523,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": 3,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {
+      "levels": {
+        "quality": "documented",
+        "source_ids": [
+          "osm-relation-6679386"
+        ],
+        "method": "OSM tag building:levels; crowd-sourced, accuracy unverified"
+      }
+    },
+    "geometry_source_ids": [
+      "osm-relation-6679386"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-relation-6679386",
+        "url": "https://www.openstreetmap.org/relation/6679386",
+        "title": "OpenStreetMap relation 6679386; version 1; object date 2016-10-30; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "osm-relation-6745419",
+    "name": "Акимат Кызылординской области",
+    "building_type": "public",
+    "record_status": "verified",
+    "footprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            65.5145848,
+            44.7866259
+          ],
+          [
+            65.5161029,
+            44.7869209
+          ],
+          [
+            65.5159318,
+            44.7873643
+          ],
+          [
+            65.5157103,
+            44.7873213
+          ],
+          [
+            65.515731,
+            44.7872677
+          ],
+          [
+            65.5154756,
+            44.7872181
+          ],
+          [
+            65.5154477,
+            44.7872906
+          ],
+          [
+            65.5154091,
+            44.7872831
+          ],
+          [
+            65.5153916,
+            44.7873285
+          ],
+          [
+            65.5148515,
+            44.7872235
+          ],
+          [
+            65.5148949,
+            44.787111
+          ],
+          [
+            65.5146775,
+            44.7870687
+          ],
+          [
+            65.5146589,
+            44.7871169
+          ],
+          [
+            65.5144137,
+            44.7870693
+          ],
+          [
+            65.5145848,
+            44.7866259
+          ]
+        ],
+        [
+          [
+            65.5157408,
+            44.7872284
+          ],
+          [
+            65.5158125,
+            44.7870425
+          ],
+          [
+            65.5147658,
+            44.7868391
+          ],
+          [
+            65.5146941,
+            44.7870249
+          ],
+          [
+            65.5157408,
+            44.7872284
+          ]
+        ]
+      ]
+    },
+    "anchor": {
+      "lng": 65.5152583,
+      "lat": 44.7869951,
+      "altitude_m": 0
+    },
+    "heading_deg": 0,
+    "dimensions": {
+      "length_m": null,
+      "width_m": null,
+      "height_m": null,
+      "roof_height_m": null,
+      "levels": null,
+      "floor_area_m2": null
+    },
+    "dimension_evidence": {},
+    "geometry_source_ids": [
+      "osm-relation-6745419"
+    ],
+    "sources": [
+      {
+        "source_id": "osm-relation-6745419",
+        "url": "https://www.openstreetmap.org/relation/6745419",
+        "title": "OpenStreetMap relation 6745419; version 5; object date 2023-04-12; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      },
+      {
+        "source_id": "kase-identity",
+        "url": "https://kase.kz/ru/listing/issuers/KO",
+        "title": "Regional akimat identity and address; no geometry copied",
+        "license": "unknown",
+        "accessed_at": "2026-12-04"
+      }
+    ],
+    "model": {
+      "asset_path": "/models/osm-relation-6745419.glb",
+      "manifest_path": "/models/osm-relation-6745419.manifest.json",
+      "lod": "simplified"
+    }
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "template-apartment-5f",
+  "building_id": null,
+  "source_script": "models/templates/apartment-5f.forma",
+  "units": "m",
+  "basis": "east-up-south",
+  "pivot": "footprint-center-ground",
+  "size_m": {
+    "east": 30,
+    "north": 12,
+    "up": 17
+  },
+  "triangle_count": 24,
+  "geometry_quality": "synthetic",
+  "dimension_source_ids": [],
+  "license": "unknown",
+  "generated_with": "Forma 0.4.5 (WASM)",
+  "verified_commands": [
+    "node forma-main/forma-main/bin/forma.mjs eval --strict --critique --scene --out models/examples/apartment-5f.glb --render models/examples/apartment-5f.png --view quad models/templates/apartment-5f.forma",
+    "node forma-main/forma-main/bin/forma.mjs lint --json models/templates/apartment-5f.forma"
+  ]
+}

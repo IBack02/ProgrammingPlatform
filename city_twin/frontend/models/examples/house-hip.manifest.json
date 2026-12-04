@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "template-house-hip",
+  "building_id": null,
+  "source_script": "models/templates/house-hip.forma",
+  "units": "m",
+  "basis": "east-up-south",
+  "pivot": "footprint-center-ground",
+  "size_m": {
+    "east": 10.0,
+    "north": 10.0,
+    "up": 6.2
+  },
+  "triangle_count": 18,
+  "geometry_quality": "synthetic",
+  "dimension_source_ids": [],
+  "license": "unknown",
+  "generated_with": "Forma 0.4.5 (WASM)",
+  "verified_commands": [
+    "node forma-main/forma-main/bin/forma.mjs eval --strict --critique --scene --out models/examples/house-hip.glb --render models/examples/house-hip.png --view quad models/templates/house-hip.forma",
+    "node forma-main/forma-main/bin/forma.mjs lint --json models/templates/house-hip.forma"
+  ],
+  "dimension_evidence": {
+    "quality": "synthetic",
+    "method": "All dimensions and forms chosen for typology demonstration."
+  },
+  "verification": {
+    "min_glb_y_m": 0.0,
+    "strict": true,
+    "lint_clean": true,
+    "nodes": [
+      "roof",
+      "walls"
+    ]
+  }
+}

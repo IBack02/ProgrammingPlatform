@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "osm-relation-6679386",
+  "building_id": "osm-relation-6679386",
+  "source_script": "models/buildings/osm-relation-6679386.forma",
+  "units": "m",
+  "basis": "east-up-south",
+  "pivot": "footprint-center-ground",
+  "size_m": {
+    "east": 159.80822,
+    "north": 134.086708,
+    "up": 10.8
+  },
+  "triangle_count": 240,
+  "geometry_quality": "estimated",
+  "dimension_source_ids": [
+    "osm-relation-6679386",
+    "mvp-public-floor-height"
+  ],
+  "license": "OSM footprint: ODbL-1.0",
+  "generated_with": "Forma 0.4.5 (WASM)",
+  "verified_commands": [
+    "node forma-main/forma-main/bin/forma.mjs eval --strict --critique --scene --out models/buildings/osm-relation-6679386.glb --render models/buildings/osm-relation-6679386.png --view quad models/buildings/osm-relation-6679386.forma",
+    "node forma-main/forma-main/bin/forma.mjs lint --json models/buildings/osm-relation-6679386.forma"
+  ],
+  "dimension_evidence": {
+    "levels": {
+      "quality": "documented",
+      "source_ids": [
+        "osm-relation-6679386"
+      ],
+      "method": "OSM tag building:levels; crowd-sourced, accuracy unverified"
+    },
+    "render_height_m": {
+      "quality": "estimated",
+      "source_ids": [
+        "osm-relation-6679386",
+        "mvp-public-floor-height"
+      ],
+      "method": "OSM building:levels=3 × assumed 3.6 m. Physical height and roof shape unknown."
+    }
+  },
+  "verification": {
+    "min_glb_y_m": 0.0,
+    "strict": true,
+    "lint_clean": true,
+    "nodes": [
+      "school"
+    ],
+    "outer_vertices": 38,
+    "courtyard_vertices": 22,
+    "section_loops": 2,
+    "top_area_m2": 7067.4405,
+    "max_vertex_error_vs_first_order_wgs84_m": 0.0006722
+  },
+  "record_status": "candidate",
+  "anchor": {
+    "lng": 65.51740675,
+    "lat": 44.7853523,
+    "altitude_m": 0
+  },
+  "heading_deg": 0,
+  "geometry_source_ids": [
+    "osm-relation-6679386"
+  ],
+  "sources": [
+    {
+      "source_id": "osm-relation-6679386",
+      "url": "https://www.openstreetmap.org/relation/6679386",
+      "title": "OpenStreetMap relation 6679386; version 1; object date 2016-10-30; snapshot 2026-12-04T19:10:50Z; bbox-center anchor; survey accuracy unverified",
+      "license": "ODbL-1.0",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "mvp-public-floor-height",
+      "path": "docs/DATA_CONTRACT.md",
+      "title": "Illustrative public-building floor height, 3.6 m."
+    }
+  ],
+  "attribution": "© OpenStreetMap contributors",
+  "projection": "WGS84 ECEF at ellipsoid h=0, subtract ECEF of bbox-center anchor, rotate to local east/north tangent plane, round to six decimal metres. Flat base at local up=0.",
+  "levels": 3,
+  "render_height_m": 10.8,
+  "roof_height_m": null
+}

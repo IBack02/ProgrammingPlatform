@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "template-house",
+  "building_id": null,
+  "source_script": "models/templates/house.forma",
+  "units": "m",
+  "basis": "east-up-south",
+  "pivot": "footprint-center-ground",
+  "size_m": {
+    "east": 8,
+    "north": 6,
+    "up": 5
+  },
+  "triangle_count": 20,
+  "geometry_quality": "synthetic",
+  "dimension_source_ids": [],
+  "license": "unknown",
+  "generated_with": "Forma 0.4.5 (WASM)",
+  "verified_commands": [
+    "node forma-main/forma-main/bin/forma.mjs eval --strict --critique --scene --out models/examples/house.glb --render models/examples/house.png --view quad models/templates/house.forma",
+    "node forma-main/forma-main/bin/forma.mjs lint --json models/templates/house.forma"
+  ]
+}

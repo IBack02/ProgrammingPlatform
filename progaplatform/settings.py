@@ -142,7 +142,13 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "core",
     "tower",
+    "city_twin",
 ]
+
+# Public browser configuration for /kyzylorda/. Never bake the key into Git assets.
+KYZYLORDA_GOOGLE_MAPS_API_KEY = os.environ.get("KYZYLORDA_GOOGLE_MAPS_API_KEY", "").strip()
+KYZYLORDA_GOOGLE_MAPS_MAP_ID = os.environ.get("KYZYLORDA_GOOGLE_MAPS_MAP_ID", "26ea6876cb51694d7af3baa3").strip()
+KYZYLORDA_MAP_PROVIDER = os.environ.get("KYZYLORDA_MAP_PROVIDER", "google").strip().lower()
 
 MIDDLEWARE = [
     # Outermost: request id, timing and DB reports for 5xx / slow requests (502 diagnostics).

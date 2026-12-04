@@ -1,0 +1,8 @@
+[
+  {
+    "building_id": "osm-relation-6745419",
+    "min_floor_documented": 6,
+    "source_url": "https://www.gov.kz/org/kyzylorda/documents/details/705955?lang=ru",
+    "note": "Official interview schedule (2024-08-13) names a room on floor 6 of Sultan Beibarys 1. Total floor count and actual storey height are unknown. Coordinator permits only a visual estimate 6 × assumed 3.6 m; this is not a metric lower bound. dimensions.levels and height_m stay null; usable_for_volume=false."
+  }
+]

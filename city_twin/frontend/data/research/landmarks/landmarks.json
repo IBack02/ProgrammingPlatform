@@ -1,0 +1,217 @@
+[
+  {
+    "landmark_id": "landmark-korkyt-ata-city",
+    "name": "Коркыт ата · городской памятник",
+    "scope": "city",
+    "category": "monument",
+    "anchor": {
+      "lat": 44.83867777777778,
+      "lng": 65.48822777777778,
+      "altitude_m": 0
+    },
+    "note": "Памятник 1300-летию книги Коркыт ата на набережной. Высота в описании — 12 м. Позиция по реестру; азимут, детали и размеры основания модели оценочные.",
+    "sources": [
+      {
+        "source_id": "registry-2025",
+        "url": "https://syrboyi.kz/wp-content/uploads/2025/02/23-24-20899-20900.pdf",
+        "title": "Государственный список памятников, публикация 15.02.2025",
+        "license": "unknown",
+        "accessed_at": "2026-12-05"
+      },
+      {
+        "source_id": "qorda",
+        "url": "https://qorda.kz/ru/entertainment/28-progulka.html",
+        "title": "Кызылорда 200 лет: описания и высоты",
+        "license": "unknown",
+        "accessed_at": "2026-12-05"
+      },
+      {
+        "source_id": "city-korkyt-photo",
+        "url": "https://kyzylorda-news.kz/ru/kultura/korkyt-i-kniga-vremeni-30-06-2025",
+        "title": "Фото и описание городского памятника",
+        "license": "unknown",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": {
+      "asset_path": "/models/landmarks/korkyt-ata-city.glb",
+      "manifest_path": "/models/landmarks/korkyt-ata-city.manifest.json"
+    }
+  },
+  {
+    "landmark_id": "landmark-syr-ana",
+    "name": "Сыр-Ана",
+    "scope": "city",
+    "category": "monument",
+    "anchor": {
+      "lat": 44.78255745,
+      "lng": 65.5126917,
+      "altitude_m": 0
+    },
+    "note": "Городской монумент. Опубликованная высота — 39 м. Контур OSM задаёт позицию; форма винтовых панелей, ширины и ориентация оценены по фото. Исключён из ресурсоучётных зданий.",
+    "sources": [
+      {
+        "source_id": "osm-way-398650676",
+        "url": "https://www.openstreetmap.org/way/398650676",
+        "title": "OpenStreetMap way/398650676",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      },
+      {
+        "source_id": "qorda",
+        "url": "https://qorda.kz/ru/entertainment/28-progulka.html",
+        "title": "Кызылорда 200 лет: описания и высоты",
+        "license": "unknown",
+        "accessed_at": "2026-12-05"
+      },
+      {
+        "source_id": "syr-photo",
+        "url": "https://tengrinews.kz/kazakhstan_news/kyzylorde-monument-stoimostiu-336-millionov-tenge-prevratili-341975/",
+        "title": "Фотореференс монумента Сыр-Ана",
+        "license": "unknown",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": {
+      "asset_path": "/models/landmarks/syr-ana.glb",
+      "manifest_path": "/models/landmarks/syr-ana.manifest.json"
+    }
+  },
+  {
+    "landmark_id": "landmark-zhankozha",
+    "name": "Жанкожа-батыр",
+    "scope": "city",
+    "category": "monument",
+    "anchor": {
+      "lat": 44.8539358,
+      "lng": 65.49563,
+      "altitude_m": 0
+    },
+    "note": "Памятник у вокзала. В описании: скульптура 5,4 м и постамент 6 м. Пока показана только метка; точная форма и размеры в плане не подтверждены.",
+    "sources": [
+      {
+        "source_id": "osm-node-12270402192",
+        "url": "https://www.openstreetmap.org/node/12270402192",
+        "title": "OpenStreetMap node/12270402192",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      },
+      {
+        "source_id": "qorda",
+        "url": "https://qorda.kz/ru/entertainment/28-progulka.html",
+        "title": "Кызылорда 200 лет: описания и высоты",
+        "license": "unknown",
+        "accessed_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "landmark_id": "landmark-batyrkhan",
+    "name": "Батырхан Шукенов",
+    "scope": "city",
+    "category": "monument",
+    "anchor": {
+      "lat": 44.844772222222225,
+      "lng": 65.49702777777777,
+      "altitude_m": 0
+    },
+    "note": "Памятник в парке имени Батырхана Шукенова. Координаты из опубликованного государственного списка. Размеры неизвестны; показана метка, не архитектурная модель.",
+    "sources": [
+      {
+        "source_id": "registry-2025",
+        "url": "https://syrboyi.kz/wp-content/uploads/2025/02/23-24-20899-20900.pdf",
+        "title": "Государственный список памятников, публикация 15.02.2025",
+        "license": "unknown",
+        "accessed_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "landmark_id": "landmark-zhalantos",
+    "name": "Жалаңтөс Баһадүр",
+    "scope": "city",
+    "category": "monument",
+    "anchor": {
+      "lat": 44.7884361,
+      "lng": 65.5300605,
+      "altitude_m": 0
+    },
+    "note": "Позиция по OSM. Опубликована высота 11 м; размеры в плане неизвестны. Пока метка. Не путать с одноимёнными памятниками в Актобе и Аральске.",
+    "sources": [
+      {
+        "source_id": "osm-node-2726648821",
+        "url": "https://www.openstreetmap.org/node/2726648821",
+        "title": "OpenStreetMap node/2726648821",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      },
+      {
+        "source_id": "qorda",
+        "url": "https://qorda.kz/ru/entertainment/28-progulka.html",
+        "title": "Кызылорда 200 лет: описания и высоты",
+        "license": "unknown",
+        "accessed_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "landmark_id": "landmark-eternal-flame",
+    "name": "Вечный огонь · мемориал",
+    "scope": "city",
+    "category": "memorial",
+    "anchor": {
+      "lat": 44.8485636,
+      "lng": 65.4917359,
+      "altitude_m": 0
+    },
+    "note": "Точка мемориала по OSM, назначение и геометрия полного ансамбля требуют дополнительной сверки. Показана метка; размеры неизвестны.",
+    "sources": [
+      {
+        "source_id": "osm-node-3387121568",
+        "url": "https://www.openstreetmap.org/node/3387121568",
+        "title": "OpenStreetMap node/3387121568",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "landmark_id": "landmark-korkyt-ata-regional",
+    "name": "Коркыт ата · мемориальный комплекс",
+    "scope": "regional",
+    "category": "memorial",
+    "anchor": {
+      "lat": 45.60465,
+      "lng": 63.93673333333333,
+      "altitude_m": 0
+    },
+    "note": "Кармакшинский район, возле Жосалы. Отдельная областная локация. Реестр задаёт точку комплекса, а не точный центр четырёх стел: размещение модели оценочное. Центр наследия описывает обновлённую композицию 12,1 м высотой и 5,3 м шириной; основание модели условное.",
+    "sources": [
+      {
+        "source_id": "registry-zones",
+        "url": "https://adilet.zan.kz/kaz/docs/V22L0029014",
+        "title": "Реестр охранных зон: точка мемориального комплекса",
+        "license": "unknown",
+        "accessed_at": "2026-12-05"
+      },
+      {
+        "source_id": "heritage-regional",
+        "url": "https://kyzylorda-pamyatniki.kz/kz/monuments/resp/rmemr34",
+        "title": "Областной центр наследия: размеры и фотогалерея",
+        "license": "unknown",
+        "accessed_at": "2026-12-05"
+      },
+      {
+        "source_id": "osm-way-1091184858",
+        "url": "https://www.openstreetmap.org/way/1091184858",
+        "title": "OpenStreetMap way/1091184858",
+        "license": "ODbL-1.0",
+        "accessed_at": "2026-12-05"
+      }
+    ],
+    "model": {
+      "asset_path": "/models/landmarks/korkyt-ata-regional.glb",
+      "manifest_path": "/models/landmarks/korkyt-ata-regional.manifest.json"
+    }
+  }
+]

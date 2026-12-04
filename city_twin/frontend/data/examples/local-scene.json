@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Synthetic integration scene only; these positions are not a map of Kyzylorda",
+  "basis": "east-north-up",
+  "units": "m",
+  "placements": [
+    {"building_id": "demo-house", "east_m": -20, "north_m": 0, "up_m": 0},
+    {"building_id": "demo-apartment-5f", "east_m": 20, "north_m": 0, "up_m": 0},
+    {"building_id": "demo-house-hip", "east_m": -55, "north_m": 35, "up_m": 0},
+    {"building_id": "demo-apartment-9f-l", "east_m": 50, "north_m": 60, "up_m": 0},
+    {"building_id": "demo-commercial-hall", "east_m": -20, "north_m": 90, "up_m": 0}
+  ]
+}
