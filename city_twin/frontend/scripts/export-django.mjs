@@ -9,6 +9,10 @@ await fs.access(path.join(target,'apps.py'));
 const dist=path.join(root,'dist');
 let html=await fs.readFile(path.join(dist,'index.html'),'utf8');
 if(!html.includes('/static/kyzylorda/assets/'))throw new Error('Run npm run build:dbug first');
+// The target repo is public: refuse to export a bundle with a baked-in Google API key.
+for(const f of await fs.readdir(path.join(dist,'assets'))){
+ if(/AIza[0-9A-Za-z_-]{35}/.test(await fs.readFile(path.join(dist,'assets',f),'utf8')))throw new Error('Google API key found in dist/assets/'+f+': rebuild with npm run build:dbug');
+}
 const assets=path.join(target,'static','kyzylorda');
 await fs.mkdir(assets,{recursive:true});
 for(const entry of await fs.readdir(dist)){

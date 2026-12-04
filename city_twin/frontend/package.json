@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit -p tsconfig.json && vite build && node scripts/package-city.mjs",
-    "build:dbug": "tsc --noEmit -p tsconfig.json && vite build --base=/static/kyzylorda/ && node scripts/package-city.mjs",
+    "build:dbug": "tsc --noEmit -p tsconfig.json && vite build --mode dbug --base=/static/kyzylorda/ && node scripts/package-city.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
