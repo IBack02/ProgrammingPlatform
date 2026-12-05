@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "template-it-park",
+  "building_id": null,
+  "source_script": "models/showcase/template-it-park.forma",
+  "units": "m",
+  "basis": "east-up-south",
+  "pivot": "footprint-center-ground",
+  "size_m": {
+    "east": 60,
+    "north": 35,
+    "up": 11.899999618530273
+  },
+  "triangle_count": 300,
+  "geometry_quality": "synthetic",
+  "dimension_source_ids": [
+    "showcase-visual-assumptions"
+  ],
+  "license": "CC0-1.0 authored illustrative geometry; reference photographs not redistributed",
+  "generated_with": "Forma 0.4.5 (bundled WASM)",
+  "verified_commands": [
+    "node forma-main/forma-main/bin/forma.mjs eval --strict --critique --scene --out models/showcase/template-it-park.glb --render models/showcase/template-it-park.png --view quad models/showcase/template-it-park.forma",
+    "node forma-main/forma-main/bin/forma.mjs lint --json models/showcase/template-it-park.forma",
+    "node models/showcase/verify-models.mjs"
+  ],
+  "anchor": null,
+  "heading_deg": null,
+  "name": "IT Park",
+  "note": "Unplaced conceptual hub, not a replica of a verified building. Regional IT Park existence confirmed; historic 2018 library premises must not be confused with later left-bank address. Every model dimension synthetic.",
+  "sources": [
+    {
+      "source_id": "it-park-official",
+      "url": "https://www.gov.kz/org/kyzylorda/press/article/details/71630?directionId=2671&lang=kk",
+      "title": "Regional digitalisation programme: IT Park and residents; does not provide building footprint or dimensions",
+      "license": "unknown",
+      "accessed_at": "2026-12-05"
+    }
+  ],
+  "verification": {
+    "min_glb_y_m": 0,
+    "mesh_count": 25,
+    "strict_watertight": true,
+    "lint_clean": false,
+    "lint_warning_count": 29,
+    "lint_note": "Render-only architectural assembly. Thin plates, window/mullion aspect ratios and deliberate part contacts are retained; not a printable solid or measured BIM model.",
+    "bbox_glb": {
+      "min": [
+        -30,
+        0,
+        -17
+      ],
+      "max": [
+        30,
+        11.899999618530273,
+        18
+      ]
+    }
+  }
+}

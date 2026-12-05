@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "osm-way-261372915",
+  "building_id": "osm-way-261372915",
+  "source_script": "models/showcase/osm-way-261372915.forma",
+  "units": "m",
+  "basis": "east-up-south",
+  "pivot": "footprint-center-ground",
+  "size_m": {
+    "east": 156.001708984375,
+    "north": 168.5255889892578,
+    "up": 12.800000190734863
+  },
+  "triangle_count": 1848,
+  "geometry_quality": "estimated",
+  "dimension_source_ids": [
+    "osm-way-261372915",
+    "showcase-visual-assumptions"
+  ],
+  "license": "OSM outline ODbL-1.0; authored facade geometry CC0-1.0",
+  "generated_with": "Forma 0.4.5 (bundled WASM)",
+  "verified_commands": [
+    "node forma-main/forma-main/bin/forma.mjs eval --strict --critique --scene --out models/showcase/osm-way-261372915.glb --render models/showcase/osm-way-261372915.png --view quad models/showcase/osm-way-261372915.forma",
+    "node forma-main/forma-main/bin/forma.mjs lint --json models/showcase/osm-way-261372915.forma",
+    "node models/showcase/verify-models.mjs"
+  ],
+  "anchor": {
+    "lng": 65.51903545,
+    "lat": 44.80605285,
+    "altitude_m": 0
+  },
+  "heading_deg": 0,
+  "name": "ARAY CITY MALL",
+  "note": "OSM outline retained. Height 12.8 m, facade panes, colours and parapet are illustrative estimates; not an architectural survey.",
+  "sources": [
+    {
+      "source_id": "osm-way-261372915",
+      "url": "https://www.openstreetmap.org/way/261372915",
+      "title": "OpenStreetMap way 261372915; version 9; object date 2023-01-24; snapshot 2026-12-04T20:50:05Z — 2026-12-04T20:55:05Z; bbox-center anchor; survey accuracy unverified",
+      "license": "ODbL-1.0",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "aray-contractor-reference",
+      "url": "https://jakko.kz/en/company/realized-objects/shopping_and_entertainment_center_aray_city_mall.html",
+      "title": "Contractor project photograph: terracotta facade and glazing",
+      "license": "unknown",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "aray-official-address",
+      "url": "https://www.gov.kz/org/emer-kyzylorda/press/news/details/982235?lang=ru",
+      "title": "Official emergency exercise at ARAY CITY MALL, Nazarbayev 13A",
+      "license": "unknown",
+      "accessed_at": "2026-12-05"
+    }
+  ],
+  "verification": {
+    "min_glb_y_m": 0,
+    "mesh_count": 146,
+    "strict_watertight": true,
+    "lint_clean": false,
+    "lint_warning_count": 2,
+    "lint_note": "Render-only architectural assembly. Thin plates, window/mullion aspect ratios and deliberate part contacts are retained; not a printable solid or measured BIM model.",
+    "bbox_glb": {
+      "min": [
+        -78.0008544921875,
+        0,
+        -84.2627944946289
+      ],
+      "max": [
+        78.0008544921875,
+        12.800000190734863,
+        84.2627944946289
+      ]
+    }
+  }
+}

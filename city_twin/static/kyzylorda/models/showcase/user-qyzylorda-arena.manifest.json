@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "user-qyzylorda-arena",
+  "building_id": "user-qyzylorda-arena",
+  "source_script": "models/showcase/user-qyzylorda-arena.forma",
+  "units": "m",
+  "basis": "east-up-south",
+  "pivot": "footprint-center-ground",
+  "size_m": {
+    "east": 144,
+    "north": 88,
+    "up": 29.399999618530273
+  },
+  "triangle_count": 17378,
+  "geometry_quality": "estimated",
+  "dimension_source_ids": [
+    "showcase-visual-assumptions"
+  ],
+  "license": "CC0-1.0 authored illustrative geometry; reference photographs not redistributed",
+  "generated_with": "Forma 0.4.5 (bundled WASM)",
+  "verified_commands": [
+    "node forma-main/forma-main/bin/forma.mjs eval --strict --critique --scene --out models/showcase/user-qyzylorda-arena.glb --render models/showcase/user-qyzylorda-arena.png --view quad models/showcase/user-qyzylorda-arena.forma",
+    "node forma-main/forma-main/bin/forma.mjs lint --json models/showcase/user-qyzylorda-arena.forma",
+    "node models/showcase/verify-models.mjs"
+  ],
+  "anchor": {
+    "lat": 44.786943,
+    "lng": 65.521739,
+    "altitude_m": 0
+  },
+  "heading_deg": 0,
+  "name": "Қызылорда Арена — құрылыс",
+  "note": "Silhouette based on three user-supplied exterior photographs: two flared white wings, triangular apertures, glazed atrium and dark pylons. Approximate placement point confirmed by user: lat44.786943 lng65.521739; not a surveyed footprint-centre. Heading0 is an illustrative orientation pending verification. Model dimensions, perforation treatment and scaffold layout are visual estimates. Scaffolding is a user-requested illustrative construction scenario, not evidence of actual construction progress. No real footprint confirmed. Do not confuse with Qaysar football stadium.",
+  "sources": [
+    {
+      "source_id": "arena-user-photos-2026-12-05",
+      "title": "Three exterior photographs supplied by user in chat; identity attributed by user, metric scale unverified",
+      "license": "user-provided-reference",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "arena-user-anchor-2026-12-05",
+      "title": "User-confirmed placement point lat44.786943 lng65.521739; unsurveyed point, no footprint",
+      "license": "user-provided-reference",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "arena-official-construction",
+      "url": "https://www.gov.kz/memleket/entities/kyzylorda/press/news/details/1229250?lang=ru",
+      "title": "Official construction report: multifunctional arena, 3/4-storey blocks, pool and indoor sports halls",
+      "license": "unknown",
+      "accessed_at": "2026-12-05"
+    }
+  ],
+  "verification": {
+    "min_glb_y_m": 0,
+    "mesh_count": 453,
+    "strict_watertight": true,
+    "lint_clean": false,
+    "lint_warning_count": 540,
+    "lint_note": "Render-only architectural assembly. Thin plates, window/mullion aspect ratios and deliberate part contacts are retained; not a printable solid or measured BIM model.",
+    "bbox_glb": {
+      "min": [
+        -72,
+        0,
+        -44
+      ],
+      "max": [
+        72,
+        29.399999618530273,
+        44
+      ]
+    }
+  }
+}

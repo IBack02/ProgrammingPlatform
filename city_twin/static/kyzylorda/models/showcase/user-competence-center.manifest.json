@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "user-competence-center",
+  "building_id": "user-competence-center",
+  "source_script": "models/showcase/user-competence-center.forma",
+  "units": "m",
+  "basis": "east-up-south",
+  "pivot": "footprint-center-ground",
+  "size_m": {
+    "east": 80,
+    "north": 60,
+    "up": 13.600000381469727
+  },
+  "triangle_count": 1004,
+  "geometry_quality": "estimated",
+  "dimension_source_ids": [
+    "showcase-visual-assumptions"
+  ],
+  "license": "CC0-1.0 authored illustrative geometry; reference photographs not redistributed",
+  "generated_with": "Forma 0.4.5 (bundled WASM)",
+  "verified_commands": [
+    "node models/showcase/build-competence-center.mjs",
+    "node forma-main/forma-main/bin/forma.mjs eval --strict --critique --scene --out models/showcase/user-competence-center.glb --render models/showcase/user-competence-center.png --view quad models/showcase/user-competence-center.forma",
+    "node forma-main/forma-main/bin/forma.mjs lint --json models/showcase/user-competence-center.forma"
+  ],
+  "anchor": {
+    "lat": 44.78925,
+    "lng": 65.529723,
+    "altitude_m": 0
+  },
+  "heading_deg": 0,
+  "name": "Құзыреттілік орталығы",
+  "note": "Estimated model refined from two user photographs: wide open white portal, tapered copper side reveals and soffit, deeply recessed glazing, diagonal white side panels with triangular glazed gaps, flat roof. Neighbouring old buildings excluded. User point lat44.789250 lng65.529723, unsurveyed pivot. No real footprint. Sizes and heading0 remain visual estimates.",
+  "sources": [
+    {
+      "source_id": "competence-official-opening",
+      "url": "https://www.gov.kz/memleket/entities/kyzylorda-kzo/press/news/details/1186132",
+      "title": "Official opening report and exterior reference; two storeys documented, metric dimensions unknown",
+      "license": "unknown",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "user-competence-location-2026-12-05",
+      "url": "urn:user:competence-location-2026-12-05",
+      "title": "User-confirmed placement point lat44.789250 lng65.529723; not a surveyed pivot",
+      "license": "user-provided-reference",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "user-competence-photos-2026-12-05",
+      "url": "urn:user:competence-photos-2026-12-05",
+      "title": "Two user-supplied exterior photographs; visible architectural features only, no measured scale",
+      "license": "user-provided-reference",
+      "accessed_at": "2026-12-05"
+    }
+  ],
+  "verification": {
+    "min_glb_y_m": 0,
+    "mesh_count": 67,
+    "strict_watertight": true,
+    "lint_clean": false,
+    "lint_warning_count": 101,
+    "portal_open": true,
+    "portal_centre_first_hit_distance_m": 21.5,
+    "portal_centre_first_hit_mesh": "entry_horizontal_mullion_20",
+    "bbox_glb": {
+      "min": [
+        -40,
+        0,
+        -30
+      ],
+      "max": [
+        40,
+        13.600000381469727,
+        30
+      ]
+    },
+    "lint_note": "Visual assembly; thin reveals, mullions and panel contacts intentional; not a printable measured BIM model."
+  }
+}

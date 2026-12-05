@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "template-competence-center",
+  "building_id": null,
+  "source_script": "models/showcase/template-competence-center.forma",
+  "units": "m",
+  "basis": "east-up-south",
+  "pivot": "footprint-center-ground",
+  "size_m": {
+    "east": 76,
+    "north": 48,
+    "up": 10.199999809265137
+  },
+  "triangle_count": 308,
+  "geometry_quality": "synthetic",
+  "dimension_source_ids": [
+    "showcase-visual-assumptions"
+  ],
+  "license": "CC0-1.0 authored illustrative geometry; reference photographs not redistributed",
+  "generated_with": "Forma 0.4.5 (bundled WASM)",
+  "verified_commands": [
+    "node forma-main/forma-main/bin/forma.mjs eval --strict --critique --scene --out models/showcase/template-competence-center.glb --render models/showcase/template-competence-center.png --view quad models/showcase/template-competence-center.forma",
+    "node forma-main/forma-main/bin/forma.mjs lint --json models/showcase/template-competence-center.forma",
+    "node models/showcase/verify-models.mjs"
+  ],
+  "anchor": null,
+  "heading_deg": null,
+  "name": "Құзыреттілік орталығы",
+  "note": "Unplaced visual concept inspired by official opening photo: two storeys, angular white wings, bronze recessed portal. All model sizes and facade layout synthetic. Not a surveyed replica.",
+  "sources": [
+    {
+      "source_id": "competence-official-opening",
+      "url": "https://www.gov.kz/memleket/entities/kyzylorda-kzo/press/news/details/1186132",
+      "title": "Official opening report and exterior reference; two storeys documented, metric dimensions unknown",
+      "license": "unknown",
+      "accessed_at": "2026-12-05"
+    }
+  ],
+  "verification": {
+    "min_glb_y_m": 0,
+    "mesh_count": 25,
+    "strict_watertight": true,
+    "lint_clean": false,
+    "lint_warning_count": 8,
+    "lint_note": "Render-only architectural assembly. Thin plates, window/mullion aspect ratios and deliberate part contacts are retained; not a printable solid or measured BIM model.",
+    "bbox_glb": {
+      "min": [
+        -38,
+        0,
+        -24
+      ],
+      "max": [
+        38,
+        10.199999809265137,
+        24
+      ]
+    }
+  }
+}

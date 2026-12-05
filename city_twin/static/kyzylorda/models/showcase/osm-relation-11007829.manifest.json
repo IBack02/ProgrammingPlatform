@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "osm-relation-11007829",
+  "building_id": "osm-relation-11007829",
+  "source_script": "models/showcase/osm-relation-11007829.forma",
+  "units": "m",
+  "basis": "east-up-south",
+  "pivot": "footprint-center-ground",
+  "size_m": {
+    "east": 64.84567255702906,
+    "north": 62.106268553774484,
+    "up": 15.387428283691406
+  },
+  "triangle_count": 8824,
+  "geometry_quality": "estimated",
+  "dimension_source_ids": [
+    "osm-relation-11007829",
+    "showcase-visual-assumptions"
+  ],
+  "license": "OSM outline ODbL-1.0; authored facade geometry CC0-1.0",
+  "generated_with": "Forma 0.4.5 (bundled WASM)",
+  "verified_commands": [
+    "node models/showcase/build-it-park.mjs",
+    "node forma-main/forma-main/bin/forma.mjs eval --strict --critique --scene --out models/showcase/osm-relation-11007829.glb --render models/showcase/osm-relation-11007829.png --view quad models/showcase/osm-relation-11007829.forma",
+    "node forma-main/forma-main/bin/forma.mjs lint --json models/showcase/osm-relation-11007829.forma"
+  ],
+  "anchor": {
+    "lng": 65.4888461,
+    "lat": 44.8253423,
+    "altitude_m": 0
+  },
+  "heading_deg": 0,
+  "name": "IT Park",
+  "note": "Refined only from user-selected FIRST photograph: beige three-row library blocks, white window frames and horizontal belts, tall central glazed entry, dark red plinth/columns, grey flat cornice, red it PARK roof sign. Second photo of yellow/glass building excluded. Independent OSM exterior and courtyard retained. User exact point is an entrance/location reference in the courtyard, not the whole building pivot. Bbox-centre catalog anchor unchanged. Facade, window-row heights, sign and all heights remain estimated visualisation, not a survey.",
+  "sources": [
+    {
+      "source_id": "osm-relation-11007829",
+      "url": "https://www.openstreetmap.org/relation/11007829",
+      "title": "OpenStreetMap relation 11007829; version 1; object date 2020-04-17; snapshot 2026-12-04T20:50:05Z — 2026-12-04T20:55:05Z; bbox-center anchor; survey accuracy unverified",
+      "license": "ODbL-1.0",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "user-it-park-selection-2026-12-05",
+      "url": "https://maps.app.goo.gl/apoZcRSRLd11KLTG6?g_st=atm",
+      "title": "User-selected location identifies the intended IT Park. Link used only for user selection; no Google footprint, imagery, measurements or models extracted.",
+      "license": "user-provided-location-reference",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "it-park-official",
+      "url": "https://it-park.kz",
+      "title": "Official IT Park website",
+      "license": "unknown",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "user-it-park-photo1-2026-12-05",
+      "url": "urn:user:it-park-photo1-2026-12-05",
+      "title": "User explicitly selected first photograph: beige library with red it PARK sign. Second modern yellow/glass facade excluded.",
+      "license": "user-provided-reference",
+      "accessed_at": "2026-12-05"
+    }
+  ],
+  "verification": {
+    "min_glb_y_m": 0,
+    "mesh_count": 646,
+    "strict_watertight": true,
+    "section_loops": 2,
+    "section_height_m": 5,
+    "courtyard_retained": true,
+    "lint_clean": false,
+    "lint_warning_count": 236,
+    "bbox_glb": {
+      "min": [
+        -32.41766542196274,
+        0,
+        -31.054795788850498
+      ],
+      "max": [
+        32.42800713506632,
+        15.387428283691406,
+        31.051472764923982
+      ]
+    },
+    "lint_note": "Visual assembly; thin cornices, window frames and panel contacts intentional; not a measured BIM model."
+  },
+  "user_location_reference": {
+    "lat": 44.82516348661176,
+    "lng": 65.48864618325253
+  }
+}
