@@ -19,18 +19,18 @@
   "license": "CC0-1.0 authored illustrative geometry; reference photographs not redistributed",
   "generated_with": "Forma 0.4.5 (bundled WASM)",
   "verified_commands": [
-    "node models/showcase/build-competence-center.mjs",
     "node forma-main/forma-main/bin/forma.mjs eval --strict --critique --scene --out models/showcase/user-competence-center.glb --render models/showcase/user-competence-center.png --view quad models/showcase/user-competence-center.forma",
-    "node forma-main/forma-main/bin/forma.mjs lint --json models/showcase/user-competence-center.forma"
+    "node forma-main/forma-main/bin/forma.mjs lint --json models/showcase/user-competence-center.forma",
+    "node models/showcase/verify-models.mjs"
   ],
   "anchor": {
     "lat": 44.78925,
     "lng": 65.529723,
     "altitude_m": 0
   },
-  "heading_deg": 0,
+  "heading_deg": 10,
   "name": "Құзыреттілік орталығы",
-  "note": "Estimated model refined from two user photographs: wide open white portal, tapered copper side reveals and soffit, deeply recessed glazing, diagonal white side panels with triangular glazed gaps, flat roof. Neighbouring old buildings excluded. User point lat44.789250 lng65.529723, unsurveyed pivot. No real footprint. Sizes and heading0 remain visual estimates.",
+  "note": "Estimated model refined from two user photographs: wide open white portal, tapered copper side reveals and soffit, deeply recessed glazing, diagonal white side panels with triangular glazed gaps, flat roof. Neighbouring old buildings excluded. User point lat44.789250 lng65.529723, unsurveyed pivot. No real footprint. Sizes remain visual estimates. Heading 10 deg clockwise from north was set by the user (2026-12-05) about the existing pivot; it is applied once by the app catalog, and the GLB geometry is not rotated.",
   "sources": [
     {
       "source_id": "competence-official-opening",
@@ -75,6 +75,6 @@
         30
       ]
     },
-    "lint_note": "Visual assembly; thin reveals, mullions and panel contacts intentional; not a printable measured BIM model."
+    "lint_note": "Render-only architectural assembly. Thin plates, window/mullion aspect ratios and deliberate part contacts are retained; not a printable solid or measured BIM model."
   }
 }

@@ -7,9 +7,9 @@
   "basis": "east-up-south",
   "pivot": "footprint-center-ground",
   "size_m": {
-    "east": 144,
-    "north": 88,
-    "up": 29.399999618530273
+    "east": 108,
+    "north": 66,
+    "up": 22.049999237060547
   },
   "triangle_count": 17378,
   "geometry_quality": "estimated",
@@ -24,13 +24,13 @@
     "node models/showcase/verify-models.mjs"
   ],
   "anchor": {
-    "lat": 44.786943,
-    "lng": 65.521739,
+    "lat": 44.78618447176283,
+    "lng": 65.52168116565038,
     "altitude_m": 0
   },
-  "heading_deg": 0,
+  "heading_deg": 165.8845136171684,
   "name": "Қызылорда Арена — құрылыс",
-  "note": "Silhouette based on three user-supplied exterior photographs: two flared white wings, triangular apertures, glazed atrium and dark pylons. Approximate placement point confirmed by user: lat44.786943 lng65.521739; not a surveyed footprint-centre. Heading0 is an illustrative orientation pending verification. Model dimensions, perforation treatment and scaffold layout are visual estimates. Scaffolding is a user-requested illustrative construction scenario, not evidence of actual construction progress. No real footprint confirmed. Do not confuse with Qaysar football stadium.",
+  "note": "Silhouette based on three user-supplied exterior photographs: two flared white wings, triangular apertures, glazed atrium (entrance) and dark pylons. Placement 2026-12-05: the exact user-supplied point lat44.78618447176283 lng65.52174458329888 is a user choice, not extracted from Google, unsurveyed and not a foundation centre. The render anchor lat44.78618447176283 lng65.52168116565038 is that point plus a visual estimate offset E -5 m, N 0 m in the app city projection (origin lat44.8426778 lng65.5036151, R 6371010, Mercator). The user chose this on 2026-12-05 so that the uniform-0.75 envelope, including site slab and scaffolding, clears both Taraz street (about 8.4 m to the edge of the 9 m renderer ribbon) and the OSM footprint of the Kazakh-Turkish lyceum osm-way-450206552 (about 7.0 m); check: node models/checks/arena-clearance.mjs. The earlier 0.85 scale with offset E -15 m (anchor lng65.52155433035338) is superseded because it overlapped the lyceum footprint; the older point lat44.786943 lng65.521739 is also superseded. heading_deg 165.8845136171684 (clockwise from north) turns the entrance, the glazed atrium on the model local south side (Forma -Y, GLB +Z), toward Sultan Beybarys street; it is applied once by the app catalog and is not baked into the GLB. The geometry is a uniform scale 0.75 of the original 144x88x29.4 m visual envelope (now 108x66x22.05 m), a visual estimate, not a measurement. Perforation treatment and scaffold layout are visual estimates. Scaffolding remains a user-requested illustrative construction scenario, not evidence of actual construction progress. No real footprint. Do not confuse with Qaysar football stadium.",
   "sources": [
     {
       "source_id": "arena-user-photos-2026-12-05",
@@ -40,7 +40,7 @@
     },
     {
       "source_id": "arena-user-anchor-2026-12-05",
-      "title": "User-confirmed placement point lat44.786943 lng65.521739; unsurveyed point, no footprint",
+      "title": "SUPERSEDED 2026-12-05 by arena-user-anchor-2026-12-05-v2: earlier user-confirmed placement point lat44.786943 lng65.521739; unsurveyed point, no footprint",
       "license": "user-provided-reference",
       "accessed_at": "2026-12-05"
     },
@@ -49,6 +49,20 @@
       "url": "https://www.gov.kz/memleket/entities/kyzylorda/press/news/details/1229250?lang=ru",
       "title": "Official construction report: multifunctional arena, 3/4-storey blocks, pool and indoor sports halls",
       "license": "unknown",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "arena-user-anchor-2026-12-05-v2",
+      "url": "urn:user:arena-anchor-2026-12-05-v2",
+      "title": "Exact user-supplied point lat44.78618447176283 lng65.52174458329888 (user choice 2026-12-05); not extracted from Google, unsurveyed, not a foundation centre",
+      "license": "user-provided-reference",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "source_id": "arena-visual-offset-2026-12-05",
+      "url": "urn:derived:models/checks/arena-clearance.mjs",
+      "title": "Derived visual offset E -5 m, N 0 m from the user point lat44.78618447176283 lng65.52174458329888 in the app city Mercator projection (origin lat44.8426778 lng65.5036151, R 6371010), used with uniform scale 0.75; render anchor lat44.78618447176283 lng65.52168116565038. Chosen by the user 2026-12-05 so the full envelope clears Taraz street (OSM way1347949460) and the Kazakh-Turkish lyceum footprint (osm-way-450206552). Supersedes the E -15 m / x0.85 variant (anchor lng65.52155433035338), which overlapped the lyceum. Method: node models/checks/arena-clearance.mjs (earlier search: models/checks/arena-placement.mjs). Visual estimate, not a survey",
+      "license": "derived-estimate",
       "accessed_at": "2026-12-05"
     }
   ],
@@ -61,15 +75,22 @@
     "lint_note": "Render-only architectural assembly. Thin plates, window/mullion aspect ratios and deliberate part contacts are retained; not a printable solid or measured BIM model.",
     "bbox_glb": {
       "min": [
-        -72,
+        -54,
         0,
-        -44
+        -33
       ],
       "max": [
-        72,
-        29.399999618530273,
-        44
+        54,
+        22.049999237060547,
+        33
       ]
+    },
+    "expected_size_m": {
+      "east": 108,
+      "north": 66,
+      "up": 22.05,
+      "tolerance_m": 0.05,
+      "visual_scale_factor": 0.75
     }
   }
 }
