@@ -10,6 +10,7 @@
   .btn{cursor:pointer}
   #editor [hidden]{display:none!important}
   .modules-toolbar{margin-bottom:12px}
+  .hidden-text-session{margin-top:10px;padding-top:10px;border-top:1px solid var(--border, #e3e8ef)}
   .btn.primary{background:#0284c7;border-color:#0284c7;color:#fff}
   .btn.danger{color:#b91c1c;border-color:#fecaca}
   .btn:disabled{opacity:.5;cursor:not-allowed}
@@ -78,6 +79,12 @@
     <button id="openImportBtn" class="btn" type="button" disabled>{{ T.tab_import }}</button>
     <span class="ui-spacer"></span>
     <div id="msg" class="muted" role="status" aria-live="polite"></div>
+  </div>
+  <div id="hiddenTextSessionBar" class="ui-toolbar hidden-text-session" role="group" aria-labelledby="hiddenTextSessionLabel" hidden>
+    <span id="hiddenTextSessionLabel">{{ T.hidden_text_session_label }}</span>
+    <span id="hiddenTextSessionStatus" class="small muted"></span>
+    <button id="allowAllHiddenBtn" class="btn" type="button">{{ T.hidden_text_allow_all }}</button>
+    <button id="denyAllHiddenBtn" class="btn" type="button">{{ T.hidden_text_deny_all }}</button>
   </div>
 </div>
 
@@ -352,10 +359,17 @@
   let editorLoadToken = 0;
   let editorWrites = 0;
   let contentBlocks = [], quizQuestions = [];
+  // Hidden-text blocks per theory module of the selected session: {total, allowed}.
+  let hiddenTextStats = new Map();
   let editingBlockId = null, editingQuestionId = null;
   let currentGameModule = null;
   const UI = {
     studentRevealBadge: "{{ T.hidden_text_student_badge|escapejs }}",
+    hiddenTextSessionStatus: "{{ T.hidden_text_session_status|escapejs }}",
+    hiddenTextSessionEmpty: "{{ T.hidden_text_session_empty|escapejs }}",
+    hiddenTextAllowAllConfirm: "{{ T.hidden_text_allow_all_confirm|escapejs }}",
+    hiddenTextDenyAllConfirm: "{{ T.hidden_text_deny_all_confirm|escapejs }}",
+    hiddenTextSessionDone: "{{ T.hidden_text_session_done|escapejs }}",
     selectSessionFirst: "{{ T.select_session|escapejs }}",
     failedLoadSessions: "{{ T.failed_load_sessions|escapejs }}",
     failedLoadTasks: "{{ T.failed_load_tasks|escapejs }}",
@@ -881,6 +895,8 @@ Replace example content with the requested educational material while preserving
     url.searchParams.delete("task_id");
     history.replaceState(null, "", url);
     modulesCache = [];
+    hiddenTextStats = new Map();
+    renderHiddenTextSession();
     renderModules();
     await loadModules();
   }
@@ -904,6 +920,8 @@ Replace example content with the requested educational material while preserving
     const items = [];
     (tasksRes.data.tasks || []).forEach(t => items.push({ id: t.id, position: t.position, title: t.title, module_type: "coding_task" }));
     (theoryRes.data.modules || []).forEach(m => items.push({ id: m.id, position: m.position, title: m.title, module_type: "theory_material" }));
+    hiddenTextStats = new Map((theoryRes.data.modules || []).map(m => [m.id, countHiddenText(m.blocks)]));
+    renderHiddenTextSession();
     (quizRes.data.modules || []).forEach(m => items.push({ id: m.id, position: m.position, title: m.title, module_type: "theory_quiz" }));
     (gameRes.data.modules || []).forEach(m => items.push({ id: m.id, position: m.position, title: m.title, module_type: "game" }));
 
@@ -1243,7 +1261,48 @@ Replace example content with the requested educational material while preserving
     setMsg("{{ T.wonder_questions_shuffled|escapejs }}");
   }
 
+  function countHiddenText(blocks){
+    const hidden = (blocks || []).filter(b => b.block_type === "hidden_text");
+    return {total: hidden.length, allowed: hidden.filter(b => b.student_can_reveal).length};
+  }
+
+  function renderHiddenTextSession(){
+    const bar = qs("hiddenTextSessionBar");
+    bar.hidden = !selectedSessionId;
+    if(!selectedSessionId) return;
+    let total = 0, allowed = 0;
+    hiddenTextStats.forEach(row => { total += row.total; allowed += row.allowed; });
+    qs("hiddenTextSessionStatus").textContent = total
+      ? UI.hiddenTextSessionStatus.replace("{allowed}", allowed).replace("{total}", total)
+      : UI.hiddenTextSessionEmpty;
+    qs("allowAllHiddenBtn").disabled = !total || allowed === total;
+    qs("denyAllHiddenBtn").disabled = !total || allowed === 0;
+  }
+
+  // Session-wide switch; per-block checkboxes stay available for finer tuning.
+  async function setHiddenTextForSession(allowed){
+    let total = 0;
+    hiddenTextStats.forEach(row => { total += row.total; });
+    const question = allowed ? UI.hiddenTextAllowAllConfirm : UI.hiddenTextDenyAllConfirm;
+    if(!total || !confirm(question.replace("{total}", total))) return;
+    if(!(await settleEditor())) return;
+    const sessionId = selectedSessionId;
+    const res = await api(`/api/teacher/sessions/${sessionId}/hidden-text-student-control/`, "PUT", {allowed});
+    if(sessionId !== selectedSessionId) return;
+    if(!res.data.ok) return setMsg(res.data.error || UI.saveFailed);
+    if(selectedModuleType === "theory_material"){
+      contentBlocks.forEach(b => { if(b.block_type === "hidden_text") b.student_can_reveal = allowed; });
+      renderMaterialBlocks();
+    }
+    await loadModules();
+    setMsg(UI.hiddenTextSessionDone.replace("{updated}", res.data.updated));
+  }
+
   function renderMaterialBlocks(){
+      if(selectedModuleType === "theory_material" && selectedModuleId){
+        hiddenTextStats.set(selectedModuleId, countHiddenText(contentBlocks));
+        renderHiddenTextSession();
+      }
       const list = qs("blocksList");
       list.innerHTML = "";
       contentBlocks.forEach(b => {
@@ -1547,6 +1606,8 @@ Replace example content with the requested educational material while preserving
   qs("sessionSelect").addEventListener("change", event => selectSession(event.target.value));
   qs("openCreateBtn").addEventListener("click", () => createDialog.open());
   qs("openImportBtn").addEventListener("click", () => importDialog.open());
+  qs("allowAllHiddenBtn").addEventListener("click", () => setHiddenTextForSession(true));
+  qs("denyAllHiddenBtn").addEventListener("click", () => setHiddenTextForSession(false));
   qs("newTitle").addEventListener("keydown", event => { if(event.key === "Enter") createModule(); });
   document.querySelectorAll('input[name="newModuleTypeChoice"]').forEach(radio => radio.addEventListener("change", () => {
     qs("newModuleType").value = radio.value;

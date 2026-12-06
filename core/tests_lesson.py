@@ -120,6 +120,52 @@ class LessonTests(TestCase):
                                              "student_can_reveal": True}, content_type="application/json").json()["block"]
         self.assertFalse(text["student_can_reveal"])
 
+    def test_session_wide_student_control_allows_or_forbids_every_hidden_block_and_keeps_local_tuning(self):
+        second = TheoryMaterialModule.objects.create(session=self.lesson, position=2, title="More theory")
+        first_hidden = TheoryMaterialBlock.objects.create(module=self.module, ordinal=2, block_type="hidden_text", content="A1")
+        second_hidden = TheoryMaterialBlock.objects.create(module=second, ordinal=1, block_type="hidden_text",
+                                                           content="A2", student_can_reveal=True)
+        other_lesson = Session.objects.create(title="Other", author=self.teacher, status="running")
+        other_module = TheoryMaterialModule.objects.create(session=other_lesson, position=1, title="Elsewhere")
+        untouched = TheoryMaterialBlock.objects.create(module=other_module, ordinal=1, block_type="hidden_text", content="X")
+        url = reverse("teacher_session_hidden_text_control_api", args=[self.lesson.id])
+
+        def flags():
+            return [TheoryMaterialBlock.objects.get(pk=block.pk).student_can_reveal
+                    for block in (first_hidden, second_hidden, self.block, untouched)]
+
+        response = self.client.put(url, {"allowed": True}, content_type="application/json")
+        self.assertEqual(response.json(), {"ok": True, "allowed": True, "updated": 1, "total": 2})
+        self.assertEqual(flags(), [True, True, False, False])
+        student = self.student_client(self.group)
+        blocks = {row["id"]: row for row in student.get(f"/api/student/theory-module/{self.module.id}").json()["module"]["blocks"]}
+        self.assertEqual(blocks[first_hidden.id]["content"], "A1")
+
+        self.assertEqual(self.client.put(url, {"allowed": False}, content_type="application/json").json()["updated"], 2)
+        self.assertEqual(flags(), [False, False, False, False])
+        # A single block can still be opened for students after the session-wide switch.
+        self.client.patch(f"/api/teacher/theory-blocks/{second_hidden.id}/", {"student_can_reveal": True},
+                          content_type="application/json")
+        self.assertEqual(flags(), [False, True, False, False])
+
+        for body in ({"allowed": "yes"}, {}, {"allowed": 1}):
+            self.assertEqual(self.client.put(url, body, content_type="application/json").status_code, 400)
+        self.assertEqual(self.client.get(url).status_code, 405)
+        stranger = Teacher.objects.create(full_name="Stranger", pin_hash="!", is_active=True)
+        other = Client()
+        auth = other.session
+        auth.update({"teacher_id": stranger.id, "teacher_auth_version": auth_version("!")})
+        auth.save()
+        self.assertEqual(other.put(url, {"allowed": True}, content_type="application/json").status_code, 404)
+        self.assertEqual(Client().put(url, {"allowed": True}, content_type="application/json").status_code, 401)
+        self.assertEqual(flags(), [False, True, False, False])
+
+    def test_modules_page_offers_session_wide_hidden_text_switch(self):
+        page = self.client.get(reverse("teacher_modules_page"))
+        self.assertContains(page, 'id="allowAllHiddenBtn"')
+        self.assertContains(page, 'id="denyAllHiddenBtn"')
+        self.assertContains(page, "hidden-text-student-control/")
+
     @patch("core.views.call_openai_theory_material")
     def test_generated_theory_converts_disclosure_and_rejects_incomplete_markup(self, generate):
         url = reverse("teacher_generate_theory_module_api", args=[self.module.id])

@@ -3621,6 +3621,26 @@ def teacher_task_fragments_api(request: HttpRequest, task_id: int):
     )
     return JsonResponse({"ok": True, "fragment": _serialize_fragment(frag)}, status=201)
 
+@require_http_methods(["PUT"])
+def teacher_session_hidden_text_control_api(request: HttpRequest, session_id: int):
+    """Allow or forbid student self-viewing for every hidden-text block of a session.
+
+    Per-block flags stay editable afterwards for finer control.
+    """
+    teacher = _get_logged_in_teacher(request)
+    if not teacher:
+        return _teacher_api_unauthorized()
+    session = _require_session_owner_or_404(session_id, teacher)
+    allowed = _json_body(request).get("allowed")
+    if type(allowed) is not bool:
+        return JsonResponse({"ok": False, "error": "allowed must be boolean"}, status=400)
+    blocks = TheoryMaterialBlock.objects.filter(
+        module__session=session, block_type=TheoryMaterialBlock.BlockType.HIDDEN_TEXT,
+    )
+    updated = blocks.exclude(student_can_reveal=allowed).update(student_can_reveal=allowed)
+    return JsonResponse({"ok": True, "allowed": allowed, "updated": updated, "total": blocks.count()})
+
+
 @require_http_methods(["GET", "POST"])
 def teacher_theory_modules_api(request: HttpRequest, session_id: int):
     teacher = _get_logged_in_teacher(request)

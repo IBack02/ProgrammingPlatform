@@ -95,6 +95,11 @@ path(
     name="teacher_theory_modules_api",
 ),
 path(
+    "api/teacher/sessions/<int:session_id>/hidden-text-student-control/",
+    views.teacher_session_hidden_text_control_api,
+    name="teacher_session_hidden_text_control_api",
+),
+path(
     "api/teacher/theory-modules/<int:module_id>/",
     views.teacher_theory_module_detail_api,
     name="teacher_theory_module_detail_api",
