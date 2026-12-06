@@ -32,7 +32,8 @@
   function blockPayload(){
     const blockType = qs("blockType").value;
     return {ordinal: qs("blockOrdinal").value, block_type: blockType,
-      heading_level: blockType === "heading" ? qs("headingLevel").value : "", content: qs("blockContent").value};
+      heading_level: blockType === "heading" ? qs("headingLevel").value : "", content: qs("blockContent").value,
+      student_can_reveal: blockType === "hidden_text" && qs("blockStudentReveal").checked};
   }
   function questionPayload(){
     return {ordinal: qs("questionOrdinal").value, question_type: qs("questionType").value, prompt: qs("questionPrompt").value,
@@ -49,6 +50,7 @@
     qs("addBlockBtn").textContent = "{{ T.add_block|escapejs }}";
     qs("cancelBlockEdit").hidden = false;
     qs("blockContent").value = "";
+    qs("blockStudentReveal").checked = false;
     qs("blockSaveState").hidden = true;
     suggestNextBlockOrdinal(contentBlocks);
   }
@@ -68,6 +70,7 @@
     qs("headingLevel").value = block.heading_level || "h1";
     qs("blockOrdinal").value = block.ordinal;
     qs("blockContent").value = block.content;
+    qs("blockStudentReveal").checked = Boolean(block.student_can_reveal);
     qs("blockFormTitle").textContent = "{{ T.edit|escapejs }} · #" + block.ordinal;
     qs("addBlockBtn").textContent = "{{ T.done|escapejs }}";
     qs("cancelBlockEdit").hidden = true;

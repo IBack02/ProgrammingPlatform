@@ -32,17 +32,14 @@ class CollectionTests(WalletFixtures, TestCase):
         self.addCleanup(gate.stop)
 
     def pack(self, **values):
-        return open_pack(student=self.student, offer="school", version="school-v3", request_id=values.get("request_id", uuid.uuid4()))
+        return open_pack(student=self.student, offer="school", version="school-v4", request_id=values.get("request_id", uuid.uuid4()))
 
     def action(self, action, values, client=None):
         return (client or self.account_client()).post(reverse("tower:student_action_api", args=[action]), json.dumps(values), content_type="application/json")
 
-    def shards(self, amount=100):
-        adjust_wallet(admin=self.admin, student_id=self.student.pk, currency="universal_shards", delta=amount, reason="Test shards", request_id=uuid.uuid4())
-
     def test_catalog_seed_is_idempotent_without_player_rewards(self):
         call_command("seed_tower_catalog", stdout=io.StringIO())
-        self.assertEqual((HeroDefinition.objects.count(), PackVersion.objects.count(), CosmeticDefinition.objects.filter(acquisition="purchase").count()), (12, 3, 7))
+        self.assertEqual((HeroDefinition.objects.count(), PackVersion.objects.count(), CosmeticDefinition.objects.filter(acquisition="purchase").count()), (12, 4, 7))
         self.assertFalse(TowerPlayer.objects.exists())
 
     @patch("tower.services.collection._draw", return_value=("nis-coder", "common"))
@@ -65,7 +62,7 @@ class CollectionTests(WalletFixtures, TestCase):
         self.assertFalse(GameOperation.objects.exists())
 
     @patch("tower.services.collection._draw", return_value=("nis-coder", "common"))
-    def test_auto_assembly_overflow_and_ledger_reconciliation(self, draw):
+    def test_auto_assembly_keeps_surplus_as_duplicate_fragments(self, draw):
         self.award(amount=50)
         player = TowerPlayer.objects.get()
         PlayerHero.objects.create(player=player, hero_id="nis-coder", fragments=8)
@@ -73,8 +70,11 @@ class CollectionTests(WalletFixtures, TestCase):
         hero = PlayerHero.objects.get()
         self.assertEqual(hero.fragments, 10)
         self.assertIsNotNone(hero.assembled_at)
-        self.assertEqual(Wallet.objects.get().universal_shards, 4)
+        self.assertEqual((hero.duplicate_fragments, hero.duplicates), (4, 0))
         self.assertEqual([row["completed"] for row in result["drops"]], [True, False, False])
+        self.assertEqual([row["to_duplicate"] for row in result["drops"]], [0, 2, 2])
+        self.assertFalse(any("shards" in row for row in result["drops"]))
+        self.assertEqual(WalletEntry.objects.filter(operation__action="pack_overflow").count(), 0)
         call_command("reconcile_tower_wallets", stdout=io.StringIO())
 
     @patch("tower.services.collection.secrets.choice", side_effect=lambda values: values[0])
@@ -121,20 +121,20 @@ class CollectionTests(WalletFixtures, TestCase):
             PackOpening.objects.get().delete()
 
     def test_retired_fragment_exchange_never_changes_money_or_inventory(self):
-        self.shards()
+        self.award(amount=100)
         values = dict(student=self.student, hero_id="nis-coder", quantity=10, request_id=uuid.uuid4())
         before = GameOperation.objects.count(), WalletEntry.objects.count()
         for key in (values["request_id"], values["request_id"], uuid.uuid4()):
             with self.assertRaises(WalletError) as denied:
                 exchange_fragments(**{**values, "request_id": key})
             self.assertEqual(denied.exception.code, "fragment_exchange_disabled")
-        self.assertEqual(Wallet.objects.get().universal_shards, 100)
+        self.assertEqual(Wallet.objects.get().niscoin, 100)
         self.assertEqual((GameOperation.objects.count(), WalletEntry.objects.count()), before)
         self.assertFalse(PlayerHero.objects.exists())
         call_command("reconcile_tower_wallets", stdout=io.StringIO())
 
     def test_old_exchange_http_routes_are_disabled_and_removed_from_character_dialog(self):
-        self.shards(amount=1)
+        self.award(amount=1)
         values = {"hero_id": "nis-coder", "quantity": 1, "request_id": str(uuid.uuid4())}
         for value in [1, True, 1.5, "1", 0, 11]:
             response = self.action("exchange", {**values, "quantity": value})
@@ -152,10 +152,10 @@ class CollectionTests(WalletFixtures, TestCase):
             self.assertNotContains(page, "completion_cost")
             self.assertContains(page, '?tab=packs')
         self.assertFalse(PlayerHero.objects.exists())
-        self.assertEqual(Wallet.objects.get().universal_shards, 1)
+        self.assertEqual(Wallet.objects.get().niscoin, 1)
 
     def test_favorites_are_only_assembled_cards_and_limited_to_three(self):
-        self.shards(amount=1000)
+        self.award(amount=1)
         for hero_id in ["nis-coder", "nis-mathematician", "nis-chemist", "nis-artist"]:
             hero = HeroDefinition.objects.get(pk=hero_id)
             PlayerHero.objects.create(player=TowerPlayer.objects.get(student=self.student), hero=hero,
@@ -207,7 +207,7 @@ class CollectionTests(WalletFixtures, TestCase):
         page = client.get(reverse("tower:home"))
         self.assertContains(page, 'data-collection-state="undiscovered"', count=12)
         self.assertNotContains(page, 'class="collection-card__portrait"')
-        response = client.post(reverse("tower:student_action", args=["pack"]), {"offer": "school", "version": "school-v3", "request_id": uuid.uuid4()})
+        response = client.post(reverse("tower:student_action", args=["pack"]), {"offer": "school", "version": "school-v4", "request_id": uuid.uuid4()})
         self.assertEqual(response.status_code, 302)
         self.assertContains(client.get(response.url), 'id="pack-result"')
         self.assertEqual(self.account_client(self.other_student).get(response.url).status_code, 404)
@@ -216,7 +216,7 @@ class CollectionTests(WalletFixtures, TestCase):
 
     def test_api_schema_csrf_and_revoked_permissions(self):
         self.award(amount=100)
-        payload = {"offer": "school", "version": "school-v3", "request_id": str(uuid.uuid4())}
+        payload = {"offer": "school", "version": "school-v4", "request_id": str(uuid.uuid4())}
         self.assertEqual(self.action("pack", {**payload, "price": 0}).status_code, 400)
         self.assertEqual(self.action("pack", payload, self.account_client(self.teacher)).status_code, 403)
         csrf_client = self.account_client(csrf=True)

@@ -29,7 +29,7 @@ def teacher_inventory(request, student_id):
     text = UI_TRANSLATIONS[language]
     player = getattr(student, "tower_player", None)
     wallet = getattr(player, "wallet", None)
-    coins, shards = (wallet.niscoin, wallet.universal_shards) if wallet else (0, 0)
+    coins = wallet.niscoin if wallet else 0
     owned = list(PlayerHero.objects.filter(player=player).select_related("hero").order_by("hero__name")) if player else []
     progress = {card.hero_id: card.fragments for card in owned}
     card_info = {card["id"]: card for card in presentation_catalog(language)["cards"]}
@@ -39,8 +39,7 @@ def teacher_inventory(request, student_id):
 
     url = reverse("tower:teacher_inventory", args=[student_id]) + "?" + urlencode({"class_id": group.pk})
     balance_form = InventoryBalanceForm(initial={
-        "niscoin": coins, "universal_shards": shards, "previous_niscoin": coins,
-        "previous_shards": shards, "request_id": uuid.uuid4(),
+        "niscoin": coins, "previous_niscoin": coins, "request_id": uuid.uuid4(),
     })
     grant_form = InventoryGrantForm(heroes=hero_choices, initial={"request_id": uuid.uuid4(), "quantity": 1})
     removal_form = None
@@ -92,7 +91,7 @@ def teacher_inventory(request, student_id):
         .order_by("cosmetic__slot", "cosmetic_id")
     ]
     return render(request, "tower/teacher_inventory.html", {
-        "active": "tower", "student": student, "group": group, "coins": coins, "shards": shards,
+        "active": "tower", "student": student, "group": group, "coins": coins,
         "inventory_url": url, "balance_form": balance_form, "grant_form": grant_form,
         "has_grant_choices": len(hero_choices) > 1, "cards": cards, "cosmetics": cosmetics,
         "wallet_error": error,

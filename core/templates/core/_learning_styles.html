@@ -37,6 +37,14 @@
     .theory-spoiler-cover.revealed .theory-spoiler-mask{display:none}
     .theory-spoiler-cover.revealed{width:auto;padding:4px 10px;margin-bottom:8px;font-size:.86em}
     .theory-spoiler-text{overflow-wrap:anywhere}
+    /* Blocks the student may open themselves show their call to action. */
+    .theory-spoiler[data-student-control] .theory-spoiler-cover{cursor:pointer}
+    .theory-spoiler[data-student-control] .theory-spoiler-cover:not(.revealed) .theory-spoiler-mask{opacity:.3}
+    .theory-spoiler[data-student-control] .theory-spoiler-cover:not(.revealed) .theory-spoiler-label{
+      inset:0;width:auto;height:auto;clip-path:none;display:flex;align-items:center;justify-content:center;
+      padding:0 12px;font-weight:600;text-align:center;white-space:normal;
+    }
+    .theory-spoiler[data-student-control] .theory-spoiler-cover:not(.revealed):is(:hover,:focus-visible) .theory-spoiler-label{text-decoration:underline}
     .theoryBlock.h2{
       font-size:18px;
       font-weight:700;

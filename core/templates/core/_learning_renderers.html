@@ -70,9 +70,37 @@
     }
   }
 
+  // A student-controlled block opens only on this learner's screen. The
+  // teacher's class-wide reveal still wins and needs no toggle.
+  function syncStudentHiddenText(wrap){
+    const content = wrap.querySelector(".theory-spoiler-text");
+    const cover = wrap.querySelector(".theory-spoiler-cover");
+    const label = cover.querySelector(".theory-spoiler-label");
+    const teacherText = wrap._teacherText;
+    const selfOpen = wrap.dataset.selfOpen === "true";
+    const text = typeof teacherText === "string" ? teacherText : (selfOpen ? wrap._selfText : null);
+    const revealed = typeof text === "string";
+    const caption = selfOpen ? UI.hidePeekTheoryText : UI.peekTheoryText;
+    const coverHidden = typeof teacherText === "string";
+    // Polling calls this every second; leave an unchanged block untouched.
+    if (content.hidden === !revealed && content.textContent === (text ?? "")
+        && cover.hidden === coverHidden && label.textContent === caption) return;
+    content.textContent = revealed ? text : "";
+    content.hidden = !revealed;
+    cover.hidden = coverHidden;
+    label.textContent = caption;
+    cover.setAttribute("aria-expanded", String(revealed));
+    cover.classList.toggle("revealed", revealed);
+  }
+
   function applyHiddenTheoryTexts(revealed){
     qs("moduleBlocks").querySelectorAll('[data-block-type="hidden_text"]').forEach(wrap => {
       const text = revealed?.[wrap.dataset.blockId];
+      if (wrap.dataset.studentControl === "true"){
+        wrap._teacherText = typeof text === "string" ? text : null;
+        syncStudentHiddenText(wrap);
+        return;
+      }
       const content = wrap.querySelector(".theory-spoiler-text");
       if (content.hidden !== (typeof text !== "string") || content.textContent !== (text ?? "")){
         setHiddenTheoryText(wrap, text);
@@ -91,6 +119,33 @@
       if (block.block_type === "heading"){
         wrap.className = `theoryBlock ${block.heading_level === "h1" ? "h1" : "h2"}`;
         wrap.textContent = block.content || "";
+      } else if (block.block_type === "hidden_text" && !onReveal && block.student_can_reveal){
+        wrap.className = "theoryBlock theory-spoiler";
+        wrap.dataset.studentControl = "true";
+        wrap.dataset.selfOpen = "false";
+        wrap._selfText = block.content || "";
+        wrap._teacherText = null;
+        const cover = document.createElement("button");
+        cover.type = "button";
+        cover.className = "theory-spoiler-cover";
+        const mask = document.createElement("span");
+        mask.className = "theory-spoiler-mask";
+        mask.setAttribute("aria-hidden", "true");
+        mask.textContent = "█████ ███████ ████████ ████ ██████";
+        const label = document.createElement("span");
+        label.className = "theory-spoiler-label";
+        cover.append(mask, label);
+        const content = document.createElement("div");
+        content.className = "theory-spoiler-text";
+        content.id = `theory-spoiler-text-${block.id}`;
+        content.hidden = true;
+        cover.setAttribute("aria-controls", content.id);
+        cover.addEventListener("click", () => {
+          wrap.dataset.selfOpen = String(wrap.dataset.selfOpen !== "true");
+          syncStudentHiddenText(wrap);
+        });
+        wrap.append(cover, content);
+        syncStudentHiddenText(wrap);
       } else if (block.block_type === "hidden_text"){
         wrap.className = "theoryBlock theory-spoiler";
         const cover = document.createElement(onReveal ? "button" : "span");

@@ -6,7 +6,7 @@ from django.db import transaction
 from django.http import Http404
 from django.shortcuts import get_object_or_404
 
-from tower.models import MAX_BALANCE, GameOperation, HeroDefinition, PlayerCosmetic, PlayerHero, TowerAuditEvent, WalletEntry
+from tower.models import ACTIVE_CURRENCIES, MAX_BALANCE, GameOperation, HeroDefinition, PlayerCosmetic, PlayerHero, TowerAuditEvent, WalletEntry
 from tower.permissions import wallet_students
 from .collection import _grant
 from .rewards import _operator_group
@@ -57,7 +57,7 @@ def update_inventory(*, student_id, class_id, action, fields, reason, request_id
 
 
 def _set_balances(wallet, operation, group, student_id, reason, fields):
-    currencies = WalletEntry.Currency.values
+    currencies = ACTIVE_CURRENCIES
     if any(type(fields[currency]) is not int or not 0 <= fields[currency] <= MAX_BALANCE for currency in currencies):
         raise WalletError("invalid_amount")
     current = {currency: getattr(wallet, currency) for currency in currencies}

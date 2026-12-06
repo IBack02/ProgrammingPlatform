@@ -6,7 +6,7 @@ from django.utils import timezone
 
 from tower.models import (
     CosmeticDefinition, GameOperation, HeroDefinition, PackOffer, PackOpening,
-    PlayerCosmetic, PlayerHero, TowerAuditEvent, WalletEntry, MAX_BALANCE,
+    PlayerCosmetic, PlayerHero, WalletEntry,
 )
 from .wallet import WalletError, _locked_wallet, _perform, _request_id
 from .character_sets import grant_character_set
@@ -15,7 +15,6 @@ from .character_sets import grant_character_set
 SHAPES = ("square", "diamond", "triangle", "pentagon", "hexagon")
 COLORS = ("#3b82f6", "#ef4444", "#f59e0b", "#10b981", "#8b5cf6", "#ec4899", "#06b6d4", "#64748b")
 ACCESSORY_SLOTS = ("head", "glasses", "mustache")
-SHARD_NISCOIN_RATE = 5
 
 
 def _identifier(value):
@@ -42,11 +41,9 @@ def _finish(result, payload, **extra):
     return operation.result
 
 
-def _debit(student, key, amount, action, reason, reference, currency=WalletEntry.Currency.NISCOIN, source=None):
-    return _perform(student_id=student.pk, currency=currency, delta=-amount, reason=reason,
-        request_id=key, action=action, actor_scope=f"student:{student.pk}",
-        source=source or (WalletEntry.Source.EXCHANGE if currency == WalletEntry.Currency.SHARDS else WalletEntry.Source.PURCHASE),
-        reference=reference)
+def _debit(student, key, amount, action, reason, reference, source=WalletEntry.Source.PURCHASE):
+    return _perform(student_id=student.pk, currency=WalletEntry.Currency.NISCOIN, delta=-amount, reason=reason,
+        request_id=key, action=action, actor_scope=f"student:{student.pk}", source=source, reference=reference)
 
 
 def _draw(config, guaranteed=False):
@@ -61,6 +58,15 @@ def _draw(config, guaranteed=False):
     raise WalletError("catalog_unavailable", 409)
 
 
+def _add_spare_fragments(row, quantity, required):
+    """Fragments past the first copy build complete spare copies (duplicates)."""
+    progress = row.duplicate_fragments + quantity
+    completed = progress // required
+    row.duplicates += completed
+    row.duplicate_fragments = progress % required
+    return completed
+
+
 def _grant(player, hero, quantity, operation=None):
     row, _ = PlayerHero.objects.get_or_create(player=player, hero=hero)
     added = min(quantity, max(0, hero.required_fragments - row.fragments))
@@ -68,11 +74,36 @@ def _grant(player, hero, quantity, operation=None):
     completed = row.fragments >= hero.required_fragments and row.assembled_at is None
     if completed:
         row.assembled_at = timezone.now()
-    row.save(update_fields=["fragments", "assembled_at"])
-    result = {"hero_id": hero.pk, "quantity": quantity, "added": added, "overflow": quantity - added,
-              "fragments": row.fragments, "required": hero.required_fragments, "completed": completed}
+    spare = quantity - added
+    duplicates_completed = _add_spare_fragments(row, spare, hero.required_fragments) if spare else 0
+    row.save(update_fields=["fragments", "assembled_at", "duplicate_fragments", "duplicates"])
+    result = {"hero_id": hero.pk, "quantity": quantity, "added": added, "to_duplicate": spare,
+              "fragments": row.fragments, "required": hero.required_fragments, "completed": completed,
+              "duplicate_fragments": row.duplicate_fragments, "duplicates": row.duplicates,
+              "duplicates_completed": duplicates_completed}
     if row.assembled_at:
         result["character_set"] = grant_character_set(player=player, hero=hero, operation=operation)
+    return result
+
+
+def receive_copy(player, hero, operation=None):
+    """Add one complete copy: it assembles the card, or becomes a tradeable spare."""
+    row, _ = PlayerHero.objects.get_or_create(player=player, hero=hero)
+    result = {"hero_id": hero.pk}
+    if row.assembled_at is None:
+        partial = row.fragments
+        row.fragments = hero.required_fragments
+        row.assembled_at = timezone.now()
+        # Fragments already gathered toward the first copy are kept toward a spare.
+        result["duplicates_completed"] = _add_spare_fragments(row, partial, hero.required_fragments) if partial else 0
+        row.save(update_fields=["fragments", "assembled_at", "duplicate_fragments", "duplicates"])
+        result.update(added_to="collection",
+                      character_set=grant_character_set(player=player, hero=hero, operation=operation))
+    else:
+        row.duplicates += 1
+        row.save(update_fields=["duplicates"])
+        result.update(added_to="duplicates", duplicates_completed=0)
+    result.update(duplicates=row.duplicates, duplicate_fragments=row.duplicate_fragments)
     return result
 
 
@@ -121,22 +152,15 @@ def open_pack(*, student, offer, version, request_id):
         quantity = config.get("legendary_fragments", config["fragments_per_slot"]) if rarity == "legendary" else config["fragments_per_slot"]
         drop = _grant(player, hero, quantity, operation=operation)
         drop["rarity"] = rarity
-        rate = config.get("overflow_rates", {}).get(rarity, config["overflow_rate"])
-        drop["shards"] = drop["overflow"] * rate
         drops.append(drop)
         rare_found = rare_found or rarity != "common"
     player.pack_misses = 0 if rare_found else before + 1
     if chance is not None:
         player.pack_cycle_position = (cycle_before + 1) % len(config["legendary_cycle_bps"])
     player.save(update_fields=["pack_misses", "pack_cycle_position"])
-    surplus = sum(drop["shards"] for drop in drops)
-    if surplus:
-        _perform(student_id=student.pk, currency=WalletEntry.Currency.SHARDS, delta=surplus,
-            reason="Избыток фрагментов из пака", request_id=key, action="pack_overflow",
-            actor_scope=f"student:{student.pk}", source=WalletEntry.Source.OVERFLOW, reference=f"pack:{version}")
-    opening = PackOpening.objects.create(player=player, operation_id=GameOperation.objects.get(entries__id=result["entry_id"]).pk,
+    opening = PackOpening.objects.create(player=player, operation_id=operation.pk,
         version=listing.version, cost=price, drops=drops, pity_before=before, pity_after=player.pack_misses)
-    return _finish(result, payload, opening_id=opening.pk, drops=drops, shards=surplus, pity=player.pack_misses,
+    return _finish(result, payload, opening_id=opening.pk, drops=drops, pity=player.pack_misses,
         guaranteed=guaranteed, legendary_chance_bps=chance, cycle_before=cycle_before,
         cycle_after=player.pack_cycle_position)
 
@@ -144,34 +168,6 @@ def open_pack(*, student, offer, version, request_id):
 def exchange_fragments(*, student, hero_id, quantity, request_id):
     """Reject legacy callers without changing balances or historical receipts."""
     raise WalletError("fragment_exchange_disabled", 403)
-
-
-@transaction.atomic
-def convert_shards(*, student, quantity, request_id):
-    if type(quantity) is not int or not 1 <= quantity <= MAX_BALANCE // SHARD_NISCOIN_RATE:
-        raise WalletError("invalid_amount")
-    payload = {"quantity": quantity}
-    wallet, key, replay = _start(student, "shards_to_coins", request_id, payload)
-    if replay:
-        return replay
-    coins = quantity * SHARD_NISCOIN_RATE
-    before = wallet.niscoin
-    if before + coins > MAX_BALANCE:
-        raise WalletError("balance_limit", 409)
-    result = _debit(student, key, quantity, "shards_to_coins", "Обмен осколков на нишкоины",
-                    "shards-to-coins:5", WalletEntry.Currency.SHARDS, source=WalletEntry.Source.CONVERSION)
-    operation = GameOperation.objects.get(entries__id=result["entry_id"])
-    wallet.niscoin = before + coins
-    wallet.updated_at = timezone.now()
-    wallet.save(update_fields=["niscoin", "updated_at"])
-    credit = WalletEntry.objects.create(wallet=wallet, operation=operation,
-        currency=WalletEntry.Currency.NISCOIN, delta=coins, balance_after=wallet.niscoin,
-        reason="Нишкоины за обмен осколков", source=WalletEntry.Source.CONVERSION, reference="shards-to-coins:5")
-    TowerAuditEvent.objects.create(event_type=WalletEntry.Source.CONVERSION, student_id=student.pk, entry=credit,
-        metadata={"currency": WalletEntry.Currency.NISCOIN, "before": before, "after": wallet.niscoin,
-                  "delta": coins, "shards": quantity, "rate": SHARD_NISCOIN_RATE})
-    return _finish(result, payload, shards_spent=quantity, coins_received=coins, rate=SHARD_NISCOIN_RATE,
-                   credit_entry_id=credit.pk, niscoin=wallet.niscoin, universal_shards=result["balance_after"])
 
 
 @transaction.atomic

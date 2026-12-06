@@ -19,7 +19,7 @@
           <span class="reveal-front" aria-hidden="true">{% include 'tower/_collection_card.html' with card=drop.card only %}</span>
         </span>
       </button>
-      <div class="reveal-card-copy" hidden><strong>{{ drop.card.name }} · +{{ drop.quantity }} {{ T.journal_fragment_unit }}</strong><span>{{ drop.fragments }}/{{ drop.required }}{% if drop.completed %} · {{ T.journal_new_card }}{% endif %}</span>{% if drop.shards %}<span>+{{ drop.shards }} {{ T.wallet_shards }}</span>{% endif %}</div>
+      <div class="reveal-card-copy" hidden>{% include 'tower/_drop_copy.html' %}</div>
     </div>
     {% endfor %}
   </div>

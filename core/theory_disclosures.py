@@ -74,12 +74,18 @@ def normalize_theory_disclosures(blocks):
             if block["block_type"] == "hidden_text":
                 parts = [("hidden_text", "\n\n".join(text for _, text in parts))]
             for kind, text in parts:
-                result.append({
+                row = {
                     "ordinal": next_ordinal,
                     "block_type": kind,
                     "heading_level": "",
                     "content": text,
-                })
+                }
+                if "student_can_reveal" in block:
+                    # Only a hidden_text source keeps its student-control setting.
+                    row["student_can_reveal"] = bool(
+                        block["student_can_reveal"] and block["block_type"] == "hidden_text"
+                    )
+                result.append(row)
                 next_ordinal += 1
         else:
             result.append({**block, "ordinal": next_ordinal})

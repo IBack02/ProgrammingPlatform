@@ -15,7 +15,7 @@ from django.views.decorators.http import require_GET, require_POST, require_http
 from core.models import Student
 from core.ui_translations import UI_TRANSLATIONS, get_ui_lang
 from .forms import AwardForm, BatchAwardForm, RewardPolicyForm
-from .models import RewardPolicy, WalletEntry
+from .models import ACTIVE_CURRENCIES, RewardPolicy, WalletEntry
 from .permissions import is_tower_admin, managed_classes, tower_student_required, tower_teacher_required, wallet_students
 from .collection_security import collection_unlocked_required
 from .services.wallet import WalletError, award_coins, student_wallet
@@ -71,7 +71,7 @@ def _entry_json(entry):
 
 def student_wallet_context(request):
     wallet = student_wallet(request.tower_student)
-    entries, next_before = _history(wallet.entries.all(), request.GET.get("before"))
+    entries, next_before = _history(wallet.entries.filter(currency__in=ACTIVE_CURRENCIES), request.GET.get("before"))
     return {
         "wallet": wallet, "wallet_entries": entries,
         "next_before": next_before,
@@ -88,7 +88,7 @@ def wallet_api(request):
     wallet = context["wallet"]
     return JsonResponse({
         "ok": True,
-        "wallet": {"niscoin": wallet.niscoin, "universal_shards": wallet.universal_shards},
+        "wallet": {"niscoin": wallet.niscoin},
         "entries": [_entry_json(entry) for entry in context["wallet_entries"]],
         "next_before": context["next_before"],
     })
@@ -103,7 +103,8 @@ def _scope(request, class_id):
 
 
 def _teacher_history(request, group, student):
-    entries = WalletEntry.objects.filter(wallet__player__student=student, class_group=group).select_related("wallet__player__student")
+    entries = WalletEntry.objects.filter(wallet__player__student=student, class_group=group,
+                                         currency__in=ACTIVE_CURRENCIES).select_related("wallet__player__student")
     if not is_tower_admin(request):
         entries = entries.filter(operation__actor_teacher=request.tower_teacher)
     return _history(entries, request.GET.get("before"))
@@ -220,7 +221,8 @@ def teacher_wallets(request):
     if history_student:
         entries, next_before = _teacher_history(request, group, history_student)
     else:
-        history = WalletEntry.objects.filter(class_group=group).select_related("wallet__player__student") if group else WalletEntry.objects.none()
+        history = (WalletEntry.objects.filter(class_group=group, currency__in=ACTIVE_CURRENCIES)
+                   .select_related("wallet__player__student") if group else WalletEntry.objects.none())
         if not is_tower_admin(request):
             history = history.filter(operation__actor_teacher=request.tower_teacher)
         entries, next_before = _history(history, request.GET.get("before"))

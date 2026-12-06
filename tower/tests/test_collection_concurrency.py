@@ -23,7 +23,7 @@ class CollectionConcurrencyTests(WalletFixtures, TransactionTestCase):
         call_command("seed_tower_catalog", stdout=io.StringIO())
 
     def pack(self, key):
-        return open_pack(student=self.student, offer="school", version="school-v3", request_id=key)
+        return open_pack(student=self.student, offer="school", version="school-v4", request_id=key)
 
     def test_identical_request_keeps_one_charge_and_one_random_result(self):
         self.award(amount=100)
@@ -61,10 +61,10 @@ class CollectionConcurrencyTests(WalletFixtures, TransactionTestCase):
         self.assertEqual((Wallet.objects.get().niscoin, PlayerCosmetic.objects.count()), (70, 1))
 
     def test_concurrent_legacy_exchanges_are_both_denied(self):
-        adjust_wallet(admin=self.admin, student_id=self.student.pk, currency="universal_shards", delta=100, reason="Test", request_id=uuid.uuid4())
+        self.award(amount=100)
         def exchange():
             return exchange_fragments(student=self.student, hero_id="nis-coder", quantity=10, request_id=uuid.uuid4())
         results = self.parallel(exchange, exchange)
         self.assertEqual(results, [("error", "fragment_exchange_disabled"), ("error", "fragment_exchange_disabled")])
-        self.assertEqual(Wallet.objects.get().universal_shards, 100)
+        self.assertEqual(Wallet.objects.get().niscoin, 100)
         self.assertFalse(PlayerHero.objects.exists())

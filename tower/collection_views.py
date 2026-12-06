@@ -12,15 +12,24 @@ from django.views.decorators.http import require_GET, require_POST
 from core.ui_translations import UI_TRANSLATIONS, get_ui_lang
 from .catalog import presentation_catalog
 from .models import (CharacterSetEntitlement, CharacterSetPublication, CosmeticDefinition,
-                     HeroDefinition, PackOffer, PlayerCosmetic, PlayerHero, MAX_BALANCE)
+                     HeroDefinition, PackOffer, PlayerCosmetic, PlayerHero)
 from .permissions import tower_student_required
 from .collection_security import collection_unlocked_required
 from .asset_delivery import asset_url
 from .ui_corners import presentation_asset_path
-from .services.collection import COLORS, SHAPES, SHARD_NISCOIN_RATE, buy_cosmetic, convert_shards, legendary_chance, open_pack, save_avatar, set_favorite
+from .services.collection import COLORS, SHAPES, buy_cosmetic, legendary_chance, open_pack, save_avatar, set_favorite
+from .services.market import buy_listing, cancel_listing, list_duplicate
 from .services.wallet import WalletError
+from .market_views import market_context
 from .services.appearance import SELECTION_SLOTS, appearance_context, save_appearance
 from .wallet_views import positive_id, student_wallet_context, wallet_errors
+
+
+def market_price_field(value):
+    """Whole niscoins from an HTML form; range checks stay in the market service."""
+    if not isinstance(value, str) or not value.strip().isdigit() or len(value.strip()) > 9:
+        raise WalletError("invalid_price")
+    return int(value.strip())
 
 
 def journal_context(request):
@@ -52,6 +61,8 @@ def journal_context(request):
                        "url": asset_url(presentation_asset_path(card["id"], component["slot"], component["asset"]["path"])), "placeholder": component.get("placeholder", False)}
                       for component in set_version.config["components"].values()] if set_version else []
         cards.append({**card, "fragments": fragments, "required": definition.required_fragments,
+            "duplicates": row.duplicates if row else 0, "duplicate_fragments": row.duplicate_fragments if row else 0,
+            "market_url": "?" + urlencode({"tab": "market", "item": card["id"]}),
             "state": "collected" if assembled else "collecting" if fragments else "undiscovered",
             "collected": assembled, "favorite": bool(row and row.is_favorite),
             "set_received": grant is not None, "set_pending": assembled and grant is None, "set_components": components,
@@ -75,8 +86,6 @@ def journal_context(request):
                 cycle_length=len(config["legendary_cycle_bps"]),
                 chances=[{"label": rarity["label"], "weight": round(100 * config["weights"][rarity["id"]] / total, 2),
                           "id": rarity["id"]} for rarity in catalog["rarities"] if rarity["id"] != "legendary"])
-        pack["overflow_chances"] = [{"label": rarity["label"],
-            "shards": config.get("overflow_rates", {}).get(rarity["id"], config["overflow_rate"])} for rarity in catalog["rarities"]]
     openings = player.pack_openings.select_related("version")
     before_opening = positive_id(request.GET.get("openings_before"), optional=True)
     history = list((openings.filter(pk__lt=before_opening) if before_opening else openings)[:11])
@@ -95,7 +104,7 @@ def journal_context(request):
     tab = request.GET.get("tab", "collection")
     if tab == "appearance":
         tab = "avatar"
-    if tab not in ("collection", "packs", "wallet", "avatar"):
+    if tab not in ("collection", "packs", "market", "wallet", "avatar"):
         tab = "collection"
     context.update(catalog)
     context.update({"cards": cards, "player": player, "active_tab": tab,
@@ -103,8 +112,7 @@ def journal_context(request):
         "discovered_count": sum(card["fragments"] > 0 for card in cards),
         "favorite_cards": [card for card in cards if card["favorite"]],
         "hero_detail": detail, "pack": pack, "opening": opening, "opening_cards": opening_cards,
-        "shard_niscoin_rate": SHARD_NISCOIN_RATE,
-        "max_convertible_shards": min(wallet.universal_shards, (MAX_BALANCE - wallet.niscoin) // SHARD_NISCOIN_RATE),
+        "duplicate_count": sum(card["duplicates"] for card in cards),
         "recent_openings": history[:10],
         "older_openings_url": "?" + urlencode({"tab": "packs", "openings_before": history[9].pk}) + "#opening-history" if len(history) > 10 else "",
         "cosmetic_items": items, "avatar_slots": slots,
@@ -128,6 +136,8 @@ def journal_context(request):
     context["try_set"] = request.GET.get("try_set", "")
     context["wardrobe"]["sets"] = context["appearance_sets"]
     context["wardrobe"]["try_set"] = context["try_set"]
+    if tab == "market":
+        context.update(market_context(request, player=player, wallet=wallet, cards=cards))
     return context
 
 
@@ -160,8 +170,10 @@ def student_action(request, action):
         else:
             values = request.POST.dict()
             values.pop("csrfmiddlewaretoken", None)
-            if action == "convert":
-                values["quantity"] = positive_id(values.get("quantity"))
+            if action in ("market_list", "market_buy"):
+                values["price"] = market_price_field(values.get("price"))
+            if action in ("market_buy", "market_cancel"):
+                values["listing_id"] = positive_id(values.get("listing_id"))
             if action == "favorite":
                 if values.get("favorite") not in ("true", "false"):
                     raise WalletError("invalid_payload")
@@ -171,7 +183,9 @@ def student_action(request, action):
             if action == "appearance":
                 values["selections"] = {slot: values.pop(slot, "") for slot in SELECTION_SLOTS}
         schemas = {"pack": {"offer", "version", "request_id"},
-                   "convert": {"quantity", "request_id"},
+                   "market_list": {"hero_id", "price", "request_id"},
+                   "market_buy": {"listing_id", "price", "request_id"},
+                   "market_cancel": {"listing_id"},
                    "cosmetic": {"cosmetic_id", "request_id"}, "favorite": {"hero_id", "favorite"},
                    "avatar": {"shape", "color", "accessories", "theme"},
                    "appearance": {"shape", "color", "selections", "theme"}}
@@ -181,8 +195,12 @@ def student_action(request, action):
         result, tab = {}, "collection"
         if action == "pack":
             result, tab = open_pack(student=student, **values), "packs"
-        elif action == "convert":
-            result, tab = convert_shards(student=student, **values), "wallet"
+        elif action == "market_list":
+            result, tab = list_duplicate(student=student, **values), "market"
+        elif action == "market_buy":
+            result, tab = buy_listing(student=student, **values), "market"
+        elif action == "market_cancel":
+            result, tab = cancel_listing(student=student, **values), "market"
         elif action == "cosmetic":
             result, tab = buy_cosmetic(student=student, **values), "avatar"
         elif action == "avatar":
@@ -199,7 +217,11 @@ def student_action(request, action):
         context = journal_context(request)
         text = UI_TRANSLATIONS[get_ui_lang(request)]
         context["journal_error"] = text.get("journal_error_" + exc.code, text.get("wallet_error_" + exc.code, text["wallet_form_invalid"]))
-        context["active_tab"] = {"pack": "packs", "convert": "wallet", "cosmetic": "avatar", "avatar": "avatar", "appearance": "avatar"}.get(action, "collection")
+        context["active_tab"] = {"pack": "packs", "cosmetic": "avatar", "avatar": "avatar", "appearance": "avatar",
+                                 "market_list": "market", "market_buy": "market", "market_cancel": "market"}.get(action, "collection")
+        if context["active_tab"] == "market" and "market_section" not in context:
+            player = context["player"]
+            context.update(market_context(request, player=player, wallet=context["wallet"], cards=context["cards"]))
         if action == "appearance":
             # Preserve valid draft choices after a rejected submission.
             known = {item["id"]: item["slot"] for item in context["wardrobe"]["items"]}
@@ -223,9 +245,16 @@ def student_action(request, action):
     if is_json:
         return JsonResponse({"ok": True, **result})
     text = UI_TRANSLATIONS[get_ui_lang(request)]
-    if action != "pack":
+    if action.startswith("market_"):
+        messages.success(request, text["journal_" + action + "_done"])
+    elif action != "pack":
         messages.success(request, text["journal_saved"])
     params = {"tab": tab}
     if action == "pack":
         params["opening_id"] = result["opening_id"]
+    if tab == "market":
+        # Return to the market view the form was submitted from.
+        for key in ("section", "item", "page"):
+            if request.GET.get(key):
+                params[key] = request.GET[key]
     return redirect(reverse("tower:home") + "?" + urlencode(params) + ("#pack-result" if action == "pack" else ""))

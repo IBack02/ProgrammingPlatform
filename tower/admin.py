@@ -38,7 +38,7 @@ class JournalAdmin(admin.ModelAdmin):
 
 @admin.register(Wallet)
 class WalletAdmin(JournalAdmin):
-    list_display = ("id", "student_name", "niscoin", "universal_shards", "updated_at")
+    list_display = ("id", "student_name", "niscoin", "updated_at")
     search_fields = ("player__student__full_name",)
     list_select_related = ("player__student",)
     change_form_template = "admin/tower/wallet/change_form.html"

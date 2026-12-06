@@ -2,7 +2,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from core.models import Student
-from tower.models import Wallet, WalletEntry
+from tower.models import ACTIVE_CURRENCIES, Wallet, WalletEntry
 
 
 class Command(BaseCommand):
@@ -22,8 +22,10 @@ class Command(BaseCommand):
                     if totals[entry.currency] != entry.balance_after:
                         failures.append(f"wallet={wallet_id} entry={entry.pk}: invalid checkpoint")
                 for currency, total in totals.items():
-                    if getattr(wallet, currency) != total:
-                        failures.append(f"wallet={wallet_id} currency={currency}: ledger={total}, balance={getattr(wallet, currency)}")
+                    # Retired currencies have no balance column: their ledger must net to zero.
+                    balance = getattr(wallet, currency) if currency in ACTIVE_CURRENCIES else 0
+                    if balance != total:
+                        failures.append(f"wallet={wallet_id} currency={currency}: ledger={total}, balance={balance}")
             checked += 1
         if failures:
             raise CommandError("\n".join(failures))

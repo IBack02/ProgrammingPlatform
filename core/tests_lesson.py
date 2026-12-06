@@ -89,6 +89,37 @@ class LessonTests(TestCase):
         self.assertEqual(student.get(self.student_url).json()["revealed_blocks"], {})
         self.assertEqual(self.client.put(url, payload, content_type="application/json").status_code, 409)
 
+    def test_student_control_is_off_by_default_and_lets_a_student_view_without_revealing(self):
+        create_url = f"/api/teacher/theory-modules/{self.module.id}/blocks/"
+        default = self.client.post(create_url, {"ordinal": 2, "block_type": "hidden_text", "content": "Teacher only"},
+                                   content_type="application/json").json()["block"]
+        self.assertFalse(default["student_can_reveal"])
+        controlled = self.client.post(create_url, {"ordinal": 3, "block_type": "hidden_text", "content": "Peek answer",
+                                                   "student_can_reveal": True}, content_type="application/json")
+        self.assertEqual(controlled.status_code, 201)
+        controlled = controlled.json()["block"]
+        self.assertTrue(controlled["student_can_reveal"])
+
+        student = self.student_client(self.group)
+        blocks = {row["id"]: row for row in student.get(f"/api/student/theory-module/{self.module.id}").json()["module"]["blocks"]}
+        self.assertEqual((blocks[default["id"]]["content"], blocks[default["id"]]["student_can_reveal"]), ("", False))
+        self.assertEqual((blocks[controlled["id"]]["content"], blocks[controlled["id"]]["student_can_reveal"]),
+                         ("Peek answer", True))
+        # Viewing privately never reveals the text to the class.
+        self.assertEqual(student.get(self.student_url).json()["revealed_blocks"], {})
+        self.assertEqual(self.student_client(self.other_group).get(self.student_url).json()["revealed_blocks"], {})
+
+        detail = f"/api/teacher/theory-blocks/{controlled['id']}/"
+        self.assertEqual(self.client.patch(detail, {"student_can_reveal": "yes"}, content_type="application/json").status_code, 400)
+        self.assertFalse(self.client.patch(detail, {"student_can_reveal": False}, content_type="application/json").json()["block"]["student_can_reveal"])
+        self.assertNotContains(student.get(f"/api/student/theory-module/{self.module.id}"), "Peek answer")
+        self.client.patch(detail, {"student_can_reveal": True}, content_type="application/json")
+        changed = self.client.patch(detail, {"block_type": "text"}, content_type="application/json").json()["block"]
+        self.assertFalse(changed["student_can_reveal"])
+        text = self.client.post(create_url, {"ordinal": 4, "block_type": "text", "content": "Plain",
+                                             "student_can_reveal": True}, content_type="application/json").json()["block"]
+        self.assertFalse(text["student_can_reveal"])
+
     @patch("core.views.call_openai_theory_material")
     def test_generated_theory_converts_disclosure_and_rejects_incomplete_markup(self, generate):
         url = reverse("teacher_generate_theory_module_api", args=[self.module.id])

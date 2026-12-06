@@ -6,6 +6,7 @@
   <title>{{ T.tower_title }}</title>
   <link rel="stylesheet" href="{% static 'tower/journal.css' %}">
   <link rel="stylesheet" href="{% static 'tower/collection.css' %}">
+  <link rel="stylesheet" href="{% static 'tower/market.css' %}">
   <script src="{% static 'tower/journal.js' %}" defer></script>
   <link rel="stylesheet" href="{% static 'tower/pack-opening.css' %}">
   <script src="{% static 'tower/pack-opening.js' %}" defer></script>
@@ -19,11 +20,12 @@
   <div class="journal-overview">
     <div><span>{{ T.journal_collection_progress }}</span><strong>{{ collected_count }} <small>/ {{ cards|length }}</small></strong></div>
     <div><span>{{ T.wallet_niscoin }}</span><strong>{{ wallet.niscoin }}</strong></div>
-    <div><span>{{ T.wallet_shards }}</span><strong>{{ wallet.universal_shards }}</strong></div>
+    <a href="?tab=market&amp;section=sell"><span>{{ T.journal_duplicates }}</span><strong>{{ duplicate_count }}</strong></a>
   </div>
   <nav class="journal-tabs" aria-label="{{ T.tower_title }}">
     <a href="?tab=collection" {% if active_tab == 'collection' %}aria-current="page"{% endif %}>{{ T.journal_collection }}</a>
     <a href="?tab=packs" {% if active_tab == 'packs' %}aria-current="page"{% endif %}>{{ T.journal_packs }}</a>
+    <a href="?tab=market" {% if active_tab == 'market' %}aria-current="page"{% endif %}>{{ T.journal_market }}</a>
     <a href="?tab=avatar" {% if active_tab == 'avatar' %}aria-current="page"{% endif %}>{{ T.journal_appearance }}</a>
     <a href="?tab=wallet" {% if active_tab == 'wallet' %}aria-current="page"{% endif %}>{{ T.wallet_title }}</a>
   </nav>
@@ -48,8 +50,8 @@
       {% for card in cards %}<div class="journal-card" data-collection-rarity="{{ card.rarity }}" data-collection-state="{{ card.state }}">
         <a href="{{ card.detail_url }}" class="journal-card-link" aria-label="{{ card.name }} · {{ card.fragments }}/{{ card.required }}">{% include 'tower/_collection_card.html' with card=card only %}</a>
         <div class="journal-card-progress">
-          {% if card.collected %}<span class="journal-collected">{% if card.favorite %}★ {% endif %}{{ T.journal_collected }}</span>{% else %}<span>{% if card.fragments %}{{ T.journal_collecting }}{% else %}{{ T.journal_undiscovered }}{% endif %}</span><b>{{ card.fragments }}/{{ card.required }}</b>{% endif %}
-        </div><progress value="{{ card.fragments }}" max="{{ card.required }}" aria-label="{{ card.name }} · {{ T.journal_fragments }}">{{ card.fragments }}/{{ card.required }}</progress>
+          {% if card.collected %}<span class="journal-collected">{% if card.favorite %}★ {% endif %}{{ T.journal_collected }}</span>{% if card.duplicates %}<b class="journal-duplicates" title="{{ T.journal_duplicates }}">×{{ card.duplicates }}</b>{% endif %}{% else %}<span>{% if card.fragments %}{{ T.journal_collecting }}{% else %}{{ T.journal_undiscovered }}{% endif %}</span><b>{{ card.fragments }}/{{ card.required }}</b>{% endif %}
+        </div>{% if card.collected %}<progress class="journal-duplicate-progress" value="{{ card.duplicate_fragments }}" max="{{ card.required }}" aria-label="{{ card.name }} · {{ T.journal_duplicate_progress }}">{{ card.duplicate_fragments }}/{{ card.required }}</progress><small class="journal-duplicate-copy">{{ T.journal_duplicate_progress }} {{ card.duplicate_fragments }}/{{ card.required }}</small>{% else %}<progress value="{{ card.fragments }}" max="{{ card.required }}" aria-label="{{ card.name }} · {{ T.journal_fragments }}">{{ card.fragments }}/{{ card.required }}</progress>{% endif %}
       </div>{% empty %}<p>{{ T.journal_error_catalog_unavailable }}</p>{% endfor %}
     </section><p class="journal-filter-empty" hidden>{{ T.journal_filter_empty }}</p>
   {% elif active_tab == 'packs' %}
@@ -65,35 +67,31 @@
         </form>{% if wallet.niscoin < pack.price %}<p class="journal-muted">{{ T.journal_need_coins }}</p>{% endif %}
       </div>
     </section>
-    <details class="journal-panel pack-rules"><summary>{{ T.journal_odds }}</summary><div class="pack-odds">{% for chance in pack.chances %}<div><span>{{ chance.label }}</span><strong>{{ chance.weight }}%</strong></div>{% endfor %}</div><p>{{ T.journal_odds_hint }}</p><p>{{ T.journal_pity_hint }}</p><p>{{ T.journal_overflow_hint }}</p><div class="pack-odds">{% for rate in pack.overflow_chances %}<div><span>{{ rate.label }} · 1 {{ T.journal_surplus_fragment }}</span><strong>{{ rate.shards }} {{ T.wallet_shards }}</strong></div>{% endfor %}</div><a class="journal-button" href="?tab=wallet">{{ T.journal_convert_shards }}</a></details>
+    <details class="journal-panel pack-rules"><summary>{{ T.journal_odds }}</summary><div class="pack-odds">{% for chance in pack.chances %}<div><span>{{ chance.label }}</span><strong>{{ chance.weight }}%</strong></div>{% endfor %}</div><p>{{ T.journal_odds_hint }}</p><p>{{ T.journal_pity_hint }}</p><p>{{ T.journal_overflow_hint }}</p><a class="journal-button" href="?tab=market">{{ T.journal_market }}</a></details>
     {% else %}<p class="journal-error">{{ T.journal_error_catalog_unavailable }}</p>{% endif %}
     {% if opening %}<section class="journal-panel pack-result" id="pack-result" aria-labelledby="pack-result-title"><p class="journal-eyebrow">{{ T.journal_opening }} #{{ opening.pk }} · {{ opening.created_at|date:'d.m.Y H:i' }}</p><h2 id="pack-result-title">{{ T.journal_pack_result }}</h2><p>{{ T.journal_result_saved }}</p>
       {% include 'tower/_pack_reveal.html' %}
-      <div class="pack-drops" data-pack-summary>{% for drop in opening_cards %}<div>{% include 'tower/_collection_card.html' with card=drop.card only %}<div class="pack-drop-copy"><strong>{{ drop.card.name }} · +{{ drop.quantity }} {{ T.journal_fragment_unit }}</strong><span>{{ drop.fragments }}/{{ drop.required }}{% if drop.completed %} · {{ T.journal_new_card }}{% endif %}</span>{% if drop.shards %}<span>+{{ drop.shards }} {{ T.wallet_shards }} · {{ T.journal_surplus }}</span>{% endif %}</div></div>{% endfor %}</div>
+      <div class="pack-drops" data-pack-summary>{% for drop in opening_cards %}<div>{% include 'tower/_collection_card.html' with card=drop.card only %}<div class="pack-drop-copy">{% include 'tower/_drop_copy.html' %}</div></div>{% endfor %}</div>
       <a class="journal-button" href="?tab=collection">{{ T.journal_to_collection }}</a>
     </section>{% endif %}
     <section class="journal-panel" id="opening-history"><h2>{{ T.journal_opening_history }}</h2>{% for receipt in recent_openings %}<a class="pack-history-row" href="?tab=packs&amp;opening_id={{ receipt.pk }}#pack-result"><span>{{ T.journal_school_pack }} #{{ receipt.pk }}<small>{{ receipt.created_at|date:'d.m.Y H:i' }} · {{ receipt.version.slug }}</small></span><b>−{{ receipt.cost }} {{ T.wallet_niscoin }} →</b></a>{% empty %}<p>{{ T.journal_no_openings }}</p>{% endfor %}{% if older_openings_url %}<a class="journal-button" href="{{ older_openings_url }}">{{ T.wallet_older }}</a>{% endif %}</section>
+  {% elif active_tab == 'market' %}
+    {% include 'tower/_market.html' %}
   {% elif active_tab == 'avatar' %}
     {% include 'tower/_appearance_editor.html' %}
     <section class="journal-panel"><h2>{{ T.journal_shop }}</h2><p>{{ T.journal_shop_hint }}</p><div class="cosmetic-shop">{% for item in cosmetic_items %}<article class="cosmetic-item">{% if item.slot == 'theme' %}<span class="cosmetic-icon cosmetic-icon--{{ item.id }}" aria-hidden="true">▤</span>{% else %}<div class="gameAvatar cosmetic-sample" style="--runner-color:{{ player.avatar_color }}" aria-hidden="true"><div class="gameAvatarBody {{ player.avatar_shape }}"></div><span class="gameEye left"></span><span class="gameEye right"></span><span class="gameAvatarAccessory gameAvatarAccessory--{{ item.id }}"></span></div>{% endif %}<h3>{{ item.label }}</h3><small>{% if item.slot == 'theme' %}{{ T.journal_theme }}{% elif item.slot == 'head' %}{{ T.journal_slot_head }}{% elif item.slot == 'glasses' %}{{ T.journal_slot_glasses }}{% else %}{{ T.journal_slot_mustache }}{% endif %}</small>
       {% if item.owned %}<span class="journal-collected">{{ T.journal_owned }}</span>{% else %}<form method="post" action="{% url 'tower:student_action' 'cosmetic' %}" data-purchase-form>{% csrf_token %}<input type="hidden" name="request_id" value="{{ request_id }}"><input type="hidden" name="cosmetic_id" value="{{ item.id }}"><button class="journal-button" {% if wallet.niscoin < item.price %}disabled{% endif %}>{{ item.price }} {{ T.wallet_niscoin }}</button></form>{% endif %}
     </article>{% endfor %}</div></section>
   {% elif active_tab == 'wallet' %}
-    <section class="wallet-summary"><div><p class="journal-eyebrow">{{ T.wallet_balance }}</p><strong class="wallet-total">{{ wallet.niscoin }} <span>{{ T.wallet_niscoin }}</span></strong><p>{{ wallet.universal_shards }} {{ T.wallet_shards }}</p></div><p>{{ T.wallet_earning_hint }}</p></section>
-    <section class="journal-panel"><h2>{{ T.journal_convert_shards }}</h2><p>{{ T.journal_conversion_hint }}</p>
-      <form method="post" action="{% url 'tower:student_action' 'convert' %}" data-purchase-form class="shard-conversion-form">
-        {% csrf_token %}<input type="hidden" name="request_id" value="{{ request_id }}">
-        <label>{{ T.journal_shard_quantity }}<input name="quantity" type="number" min="1" max="{{ max_convertible_shards }}" value="1" required data-conversion-rate="{{ shard_niscoin_rate }}" {% if not max_convertible_shards %}disabled{% endif %}></label>
-        <output data-conversion-total>{{ shard_niscoin_rate }} {{ T.wallet_niscoin }}</output>
-        <button class="journal-button journal-button--gold" {% if not max_convertible_shards %}disabled{% endif %}>{{ T.journal_convert }}</button>
-      </form>
-    </section>
+    <section class="wallet-summary"><div><p class="journal-eyebrow">{{ T.wallet_balance }}</p><strong class="wallet-total">{{ wallet.niscoin }} <span>{{ T.wallet_niscoin }}</span></strong></div><p>{{ T.wallet_earning_hint }}</p></section>
     <section class="wallet-panel"><h2>{{ T.wallet_history }}</h2>{% include 'tower/_wallet_history.html' %}</section>
   {% endif %}
 
   {% if hero_detail %}<dialog open class="hero-dialog" id="hero-detail" aria-labelledby="hero-detail-title"><div class="hero-detail-top"><span>{{ hero_detail.rarity_label }}</span><a href="?tab=collection" aria-label="{{ T.journal_close }}">×</a></div>{% if journal_error %}<p class="journal-error" role="alert">{{ journal_error }}</p>{% endif %}<div class="hero-detail-grid"><div>{% include 'tower/_collection_card.html' with card=hero_detail only %}</div><div><h2 id="hero-detail-title">{{ hero_detail.name }}</h2><p>{{ hero_detail.role }}</p><p>{{ hero_detail.biography }}</p><p>{{ T.journal_fragments }}: {{ hero_detail.fragments }}/{{ hero_detail.required }}</p><progress value="{{ hero_detail.fragments }}" max="{{ hero_detail.required }}" aria-label="{{ T.journal_fragments }}"></progress>
-    {% if hero_detail.collected %}<p class="journal-collected">{{ T.journal_collected }}</p><form method="post" action="{% url 'tower:student_action' 'favorite' %}">{% csrf_token %}<input type="hidden" name="hero_id" value="{{ hero_detail.id }}"><input type="hidden" name="favorite" value="{% if hero_detail.favorite %}false{% else %}true{% endif %}"><button class="journal-button">{% if hero_detail.favorite %}{{ T.journal_unfavorite }}{% else %}{{ T.journal_favorite }}{% endif %}</button></form><p class="journal-muted">{{ T.journal_favorite_hint }}</p>
-    {% else %}<p>{{ T.journal_fragments_from_packs }}</p><a class="journal-button journal-button--gold" href="?tab=packs">{{ T.journal_get_fragments }}</a>{% endif %}
+    {% if hero_detail.collected %}<p class="journal-collected">{{ T.journal_collected }}</p>
+    <section class="hero-duplicates"><h3>{{ T.journal_duplicates }}: {{ hero_detail.duplicates }}</h3><p>{{ T.journal_duplicates_hint }}</p><p>{{ T.journal_next_duplicate|capfirst }}: {{ hero_detail.duplicate_fragments }}/{{ hero_detail.required }}</p><progress value="{{ hero_detail.duplicate_fragments }}" max="{{ hero_detail.required }}" aria-label="{{ T.journal_duplicate_progress }}"></progress>
+      <div class="set-reward-actions">{% if hero_detail.duplicates %}<a class="journal-button journal-button--gold" href="?tab=market&amp;section=sell#sell-{{ hero_detail.id }}">{{ T.journal_market_sell_duplicate }}</a>{% endif %}<a class="journal-button" href="{{ hero_detail.market_url }}">{{ T.journal_market_view_item }}</a></div></section><form method="post" action="{% url 'tower:student_action' 'favorite' %}">{% csrf_token %}<input type="hidden" name="hero_id" value="{{ hero_detail.id }}"><input type="hidden" name="favorite" value="{% if hero_detail.favorite %}false{% else %}true{% endif %}"><button class="journal-button">{% if hero_detail.favorite %}{{ T.journal_unfavorite }}{% else %}{{ T.journal_favorite }}{% endif %}</button></form><p class="journal-muted">{{ T.journal_favorite_hint }}</p>
+    {% else %}<p>{{ T.journal_fragments_from_packs }}</p><div class="set-reward-actions"><a class="journal-button journal-button--gold" href="?tab=packs">{{ T.journal_get_fragments }}</a><a class="journal-button" href="{{ hero_detail.market_url }}">{{ T.journal_market_view_item }}</a></div>{% endif %}
     {% include 'tower/_set_reward.html' with card=hero_detail T=T only %}
   </div></div></dialog>{% endif %}
 </main>{% include 'tower/_platform_appearance.html' %}</body></html>

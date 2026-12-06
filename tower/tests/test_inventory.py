@@ -41,28 +41,29 @@ class TeacherInventoryTests(WalletFixtures, TestCase):
         self.assertEqual(self.client.get(f"{outsider}?class_id={self.group.pk}").status_code, 404)
         self.assertEqual(self.account_client(self.teacher, csrf=True).post(self.url, {}).status_code, 403)
 
-    def test_both_balances_update_in_one_idempotent_operation_and_reject_stale_values(self):
+    def test_balance_update_is_idempotent_and_rejects_stale_values(self):
         self.award(amount=40)
         request_id = uuid.uuid4()
-        changes = {"previous_niscoin": 40, "previous_shards": 0, "niscoin": 10, "universal_shards": 7}
+        changes = {"previous_niscoin": 40, "niscoin": 10}
         self.assertRedirects(self.post("set_balances", request_id=request_id, **changes), self.url)
         self.assertRedirects(self.post("set_balances", request_id=request_id, **changes), self.url)
         wallet = Wallet.objects.get()
-        self.assertEqual((wallet.niscoin, wallet.universal_shards), (10, 7))
+        self.assertEqual(wallet.niscoin, 10)
         operation = GameOperation.objects.get(request_id=request_id)
         self.assertEqual(operation.actor_teacher, self.teacher)
         self.assertCountEqual(operation.entries.values_list("currency", "delta", "balance_after"), [
-            ("niscoin", -30, 10), ("universal_shards", 7, 7),
+            ("niscoin", -30, 10),
         ])
-        self.assertEqual(TowerAuditEvent.objects.filter(entry__operation=operation, class_group=self.group).count(), 2)
+        self.assertEqual(TowerAuditEvent.objects.filter(entry__operation=operation, class_group=self.group).count(), 1)
+        self.assertNotContains(self.client.get(self.url), "universal_shards")
 
         self.award(amount=5)
-        response = self.post("set_balances", **{**changes, "previous_niscoin": 10, "previous_shards": 7})
+        response = self.post("set_balances", **{**changes, "previous_niscoin": 10})
         self.assertRedirects(response, self.url)
         wallet.refresh_from_db()
-        self.assertEqual((wallet.niscoin, wallet.universal_shards), (15, 7))
+        self.assertEqual(wallet.niscoin, 15)
         self.assertEqual(GameOperation.objects.filter(action="inventory_edit").count(), 1)
-        self.assertEqual(WalletEntry.objects.count(), 4)
+        self.assertEqual(WalletEntry.objects.count(), 3)
         call_command("reconcile_tower_wallets", stdout=io.StringIO())
 
     def test_remove_character_revokes_set_clears_equipment_and_allows_reassembly(self):

@@ -691,13 +691,25 @@ def _theory_media_error(block_type: str, content: str) -> str:
 
 
 def _serialize_theory_block(block: TheoryMaterialBlock, *, hide_spoiler=False):
+    hidden = block.block_type == TheoryMaterialBlock.BlockType.HIDDEN_TEXT
+    self_reveal = hidden and block.student_can_reveal
     return {
         "id": block.id,
         "ordinal": block.ordinal,
         "block_type": block.block_type,
         "heading_level": block.heading_level or "",
-        "content": "" if hide_spoiler and block.block_type == TheoryMaterialBlock.BlockType.HIDDEN_TEXT else block.content,
+        # A student-controlled block is sent so the learner can open it privately.
+        "content": "" if hide_spoiler and hidden and not self_reveal else block.content,
+        "student_can_reveal": self_reveal,
     }
+
+
+def _theory_block_student_reveal(data, block_type):
+    """Validate the optional flag; it only applies to hidden text."""
+    value = data.get("student_can_reveal", False)
+    if type(value) is not bool:
+        raise ValueError("student_can_reveal must be boolean")
+    return value and block_type == TheoryMaterialBlock.BlockType.HIDDEN_TEXT
 
 
 def _serialize_theory_module(module: TheoryMaterialModule):
@@ -3179,6 +3191,7 @@ def teacher_session_clone_api(request: HttpRequest, session_id: int):
                         block_type=b.block_type,
                         heading_level=b.heading_level,
                         content=b.content,
+                        student_can_reveal=b.student_can_reveal,
                     )
                     for b in blocks
                 ])
@@ -3769,6 +3782,11 @@ def teacher_theory_blocks_api(request: HttpRequest, module_id: int):
         else:
             heading_level = ""
 
+        try:
+            student_can_reveal = _theory_block_student_reveal(data, block_type)
+        except ValueError as exc:
+            return JsonResponse({"ok": False, "error": str(exc)}, status=400)
+
         if TheoryMaterialBlock.objects.filter(module=module, ordinal=ordinal).exists():
             return JsonResponse({"ok": False, "error": "ordinal is already used"}, status=409)
 
@@ -3778,6 +3796,7 @@ def teacher_theory_blocks_api(request: HttpRequest, module_id: int):
             block_type=block_type,
             heading_level=heading_level,
             content=content,
+            student_can_reveal=student_can_reveal,
         )
 
         return JsonResponse({"ok": True, "block": _serialize_theory_block(block)}, status=201)
@@ -3847,6 +3866,14 @@ def teacher_theory_block_detail_api(request: HttpRequest, block_id: int):
 
         if block.block_type != TheoryMaterialBlock.BlockType.HEADING:
             block.heading_level = ""
+
+        try:
+            if "student_can_reveal" in data:
+                block.student_can_reveal = _theory_block_student_reveal(data, block.block_type)
+            elif block.block_type != TheoryMaterialBlock.BlockType.HIDDEN_TEXT:
+                block.student_can_reveal = False
+        except ValueError as exc:
+            return JsonResponse({"ok": False, "error": str(exc)}, status=400)
 
         media_error = _theory_media_error(block.block_type, block.content)
         if media_error:

@@ -1042,7 +1042,7 @@ for _lang_code, _tower_text in {
 for _lang_code, _wallet_text in {
     "ru": {
         "wallet_title": "Кошелёк", "wallet_balance": "Ваш баланс", "wallet_niscoin": "нишкойнов",
-        "wallet_shards": "осколков", "wallet_history": "История операций", "wallet_after": "Баланс после",
+        "wallet_history": "История операций", "wallet_after": "Баланс после",
         "wallet_no_entries": "Операций пока нет. Первую награду выдаст учитель.", "wallet_older": "Более ранние операции",
         "wallet_earning_hint": "Получайте нишкойны за учебные достижения. Награды начисляет учитель.",
         "wallet_awards": "Награды и кошельки", "wallet_teacher_hint": "Начисляйте нишкойны ученикам включённых классов. Для каждой награды укажите причину.",
@@ -1058,7 +1058,7 @@ for _lang_code, _wallet_text in {
     },
     "kk": {
         "wallet_title": "Әмиян", "wallet_balance": "Сіздің теңгеріміңіз", "wallet_niscoin": "нишкойн",
-        "wallet_shards": "сынық", "wallet_history": "Операциялар тарихы", "wallet_after": "Кейінгі теңгерім",
+        "wallet_history": "Операциялар тарихы", "wallet_after": "Кейінгі теңгерім",
         "wallet_no_entries": "Әзірге операциялар жоқ. Алғашқы сыйақыны мұғалім береді.", "wallet_older": "Бұрынғы операциялар",
         "wallet_earning_hint": "Оқудағы жетістіктеріңіз үшін нишкойн алыңыз. Сыйақыны мұғалім тағайындайды.",
         "wallet_awards": "Сыйақылар мен әмияндар", "wallet_teacher_hint": "Қосылған сыныптардың оқушыларына нишкойн беріңіз. Әр сыйақының себебін көрсетіңіз.",
@@ -1074,7 +1074,7 @@ for _lang_code, _wallet_text in {
     },
     "en": {
         "wallet_title": "Wallet", "wallet_balance": "Your balance", "wallet_niscoin": "niscoins",
-        "wallet_shards": "shards", "wallet_history": "Transaction history", "wallet_after": "Balance after",
+        "wallet_history": "Transaction history", "wallet_after": "Balance after",
         "wallet_no_entries": "No transactions yet. Your teacher can award your first niscoins.", "wallet_older": "Older transactions",
         "wallet_earning_hint": "Earn niscoins for learning achievements. Your teacher awards them.",
         "wallet_awards": "Rewards and wallets", "wallet_teacher_hint": "Award niscoins to students in enabled classes. Include a reason for every award.",
@@ -2781,6 +2781,31 @@ for _lang_code, _extra in {
         "diagram_show": "Show diagram",
         "diagram_open_live": "Open current version",
         "diagram_full_size": "Open full size",
+    },
+}.items():
+    UI_TRANSLATIONS[_lang_code].update(_extra)
+
+for _lang_code, _extra in {
+    "ru": {
+        "hidden_text_student_control": "Управление учеником: ученик может сам просматривать этот текст",
+        "hidden_text_student_control_hint": "По умолчанию выключено. Ученик откроет текст только у себя на экране; для класса он останется скрытым, пока его не раскроет учитель.",
+        "hidden_text_student_badge": "ученик может открыть сам",
+        "peek_theory_text": "Посмотреть скрытый текст",
+        "hide_peek_theory_text": "Скрыть текст",
+    },
+    "kk": {
+        "hidden_text_student_control": "Оқушы басқарады: оқушы бұл мәтінді өзі көре алады",
+        "hidden_text_student_control_hint": "Әдепкі бойынша өшірулі. Оқушы мәтінді тек өз экранында ашады; мұғалім ашпайынша сынып үшін ол жасырын қалады.",
+        "hidden_text_student_badge": "оқушы өзі аша алады",
+        "peek_theory_text": "Жасырын мәтінді көру",
+        "hide_peek_theory_text": "Мәтінді жасыру",
+    },
+    "en": {
+        "hidden_text_student_control": "Student control: students may view this text themselves",
+        "hidden_text_student_control_hint": "Off by default. A student opens the text only on their own screen; it stays hidden for the class until the teacher reveals it.",
+        "hidden_text_student_badge": "students can open it",
+        "peek_theory_text": "View hidden text",
+        "hide_peek_theory_text": "Hide text",
     },
 }.items():
     UI_TRANSLATIONS[_lang_code].update(_extra)

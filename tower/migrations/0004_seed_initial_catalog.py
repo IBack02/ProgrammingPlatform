@@ -134,8 +134,11 @@ def seed_initial_catalog(apps, schema_editor):
     Version = apps.get_model("tower", "PackVersion")
     Offer = apps.get_model("tower", "PackOffer")
     Cosmetic = apps.get_model("tower", "CosmeticDefinition")
+    # The retired shard_cost column is dropped in 0016; skip fields the given
+    # model state no longer has (tests replay this seed on the current schema).
+    known = {field.name for field in Hero._meta.get_fields()}
     for definition in INITIAL_HEROES:
-        defaults = {key: value for key, value in definition.items() if key != "slug"}
+        defaults = {key: value for key, value in definition.items() if key != "slug" and key in known}
         Hero.objects.using(alias).get_or_create(slug=definition["slug"], defaults=defaults)
     version, _ = Version.objects.using(alias).get_or_create(
         slug="school-v1", defaults={"config": INITIAL_PACK},

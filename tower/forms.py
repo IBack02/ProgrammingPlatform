@@ -2,7 +2,7 @@ from django import forms
 from django.conf import settings
 from django.core.validators import MaxValueValidator
 
-from .models import MAX_BALANCE, RewardPolicy, WalletEntry
+from .models import ACTIVE_CURRENCIES, MAX_BALANCE, RewardPolicy, WalletEntry
 
 
 class AwardForm(forms.Form):
@@ -22,7 +22,8 @@ class AwardForm(forms.Form):
 
 class AdjustmentForm(forms.Form):
     request_id = forms.UUIDField(widget=forms.HiddenInput)
-    currency = forms.ChoiceField(choices=WalletEntry.Currency.choices)
+    currency = forms.ChoiceField(choices=[(value, label) for value, label in WalletEntry.Currency.choices
+                                          if value in ACTIVE_CURRENCIES])
     delta = forms.IntegerField()
     reason = forms.CharField(max_length=240, widget=forms.Textarea(attrs={"rows": 3, "cols": 60}))
 
@@ -74,18 +75,13 @@ class InventoryForm(forms.Form):
 
 class InventoryBalanceForm(InventoryForm):
     niscoin = forms.IntegerField(min_value=0, max_value=MAX_BALANCE)
-    universal_shards = forms.IntegerField(min_value=0, max_value=MAX_BALANCE)
     previous_niscoin = forms.IntegerField(min_value=0, max_value=MAX_BALANCE, widget=forms.HiddenInput)
-    previous_shards = forms.IntegerField(min_value=0, max_value=MAX_BALANCE, widget=forms.HiddenInput)
 
     def clean(self):
         values = super().clean()
         if self.errors:
             return values
-        values["expected"] = {
-            "niscoin": values.pop("previous_niscoin"),
-            "universal_shards": values.pop("previous_shards"),
-        }
+        values["expected"] = {"niscoin": values.pop("previous_niscoin")}
         return values
 
 

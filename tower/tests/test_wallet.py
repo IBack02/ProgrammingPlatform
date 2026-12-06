@@ -42,7 +42,7 @@ class WalletTests(WalletFixtures, TestCase):
         StudentClassMembership.objects.create(student=self.student, class_group=self.other_group)
         self.assertEqual(first.pk, student_wallet(self.student).pk)
         self.assertEqual((TowerPlayer.objects.count(), Wallet.objects.count()), (1, 1))
-        self.assertEqual((first.niscoin, first.universal_shards), (0, 0))
+        self.assertEqual(first.niscoin, 0)
 
     def test_award_records_balance_operation_ledger_and_audit(self):
         result = self.award(reason="  Quiz   prize  ")
@@ -172,17 +172,19 @@ class WalletTests(WalletFixtures, TestCase):
         with self.assertRaises(ProtectedError):
             self.student.delete()
 
-    def test_admin_corrections_use_separate_entries_for_both_currencies(self):
+    def test_admin_corrections_are_niscoin_only(self):
         self.award()
         values = dict(admin=self.admin, student_id=self.student.pk, currency="niscoin", delta=-25,
                       reason="Fix wrong award", request_id=uuid.uuid4())
         adjust_wallet(**values)
         self.assertTrue(adjust_wallet(**values)["replayed"])
-        adjust_wallet(**{**values, "currency": "universal_shards", "delta": 4, "request_id": uuid.uuid4()})
+        with self.assertRaises(WalletError) as retired:
+            adjust_wallet(**{**values, "currency": "universal_shards", "delta": 4, "request_id": uuid.uuid4()})
+        self.assertEqual(retired.exception.code, "invalid_currency")
         wallet = Wallet.objects.get()
-        self.assertEqual((wallet.niscoin, wallet.universal_shards), (75, 4))
-        self.assertEqual(WalletEntry.objects.count(), 3)
-        self.assertEqual(WalletEntry.objects.filter(source="correction").count(), 2)
+        self.assertEqual(wallet.niscoin, 75)
+        self.assertEqual(WalletEntry.objects.count(), 2)
+        self.assertEqual(WalletEntry.objects.filter(source="correction").count(), 1)
 
     def test_staff_cannot_correct_and_admin_cannot_overdraw(self):
         values = dict(student_id=self.student.pk, currency="niscoin", delta=-1, reason="Fix", request_id=uuid.uuid4())

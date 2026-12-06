@@ -301,6 +301,10 @@
       <input id="blockOrdinal" class="input-ui" type="number" min="1" value="1" style="width:90px;" aria-label="{{ T.position }}">
     </div>
     <textarea id="blockContent" class="textarea-ui code-like" style="width:100%;height:220px;margin-top:10px;"></textarea>
+    <div id="studentRevealField" hidden style="margin-top:10px;">
+      <label class="row"><input id="blockStudentReveal" type="checkbox" aria-describedby="studentRevealHint"><span>{{ T.hidden_text_student_control }}</span></label>
+      <p id="studentRevealHint" class="small muted" style="margin:4px 0 0;">{{ T.hidden_text_student_control_hint }}</p>
+    </div>
   </div>
   <div class="ui-dialog-foot">
     <button id="cancelBlockEdit" class="btn" type="button">{{ T.cancel }}</button>
@@ -351,6 +355,7 @@
   let editingBlockId = null, editingQuestionId = null;
   let currentGameModule = null;
   const UI = {
+    studentRevealBadge: "{{ T.hidden_text_student_badge|escapejs }}",
     selectSessionFirst: "{{ T.select_session|escapejs }}",
     failedLoadSessions: "{{ T.failed_load_sessions|escapejs }}",
     failedLoadTasks: "{{ T.failed_load_tasks|escapejs }}",
@@ -720,6 +725,7 @@ Replace example content with the requested educational material while preserving
   function syncBlockTypeFields(){
     const type = qs("blockType").value;
     qs("headingLevel").style.display = type === "heading" ? "inline-block" : "none";
+    qs("studentRevealField").hidden = type !== "hidden_text";
     qs("blockContent").placeholder = type === "attachment" ? UI.attachmentUrlHelp : "";
   }
 
@@ -1274,7 +1280,7 @@ Replace example content with the requested educational material while preserving
             : `<div class="media-preview"><div class="muted">${escapeHtml(UI.invalidAttachment)}</div></div>`;
         }
         div.innerHTML = `
-          <div class="row">${sortHandle()}<b>#<span data-order-label>${escapeHtml(b.ordinal)}</span></b> ${escapeHtml(b.block_type)} ${b.heading_level ? "(" + escapeHtml(b.heading_level) + ")" : ""}</div>
+          <div class="row">${sortHandle()}<b>#<span data-order-label>${escapeHtml(b.ordinal)}</span></b> ${escapeHtml(b.block_type)} ${b.heading_level ? "(" + escapeHtml(b.heading_level) + ")" : ""}${b.student_can_reveal ? ` <span class="small muted">· ${escapeHtml(UI.studentRevealBadge)}</span>` : ""}</div>
           ${contentHtml}
           <div class="row">
             <button class="btn" type="button" onclick="editBlock(${b.id})">{{ T.edit }}</button>
@@ -1475,7 +1481,8 @@ Replace example content with the requested educational material while preserving
       ordinal: qs("blockOrdinal").value,
       block_type: blockType,
       heading_level: blockType === "heading" ? qs("headingLevel").value : "",
-      content: qs("blockContent").value
+      content: qs("blockContent").value,
+      student_can_reveal: blockType === "hidden_text" && qs("blockStudentReveal").checked
     });
     if (!res.data.ok) return setMsg(res.data.error || "Add block failed");
     setMsg("{{ T.saved|default:'Saved'|escapejs }}");

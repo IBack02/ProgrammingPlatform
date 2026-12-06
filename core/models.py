@@ -271,6 +271,9 @@ class TheoryMaterialBlock(models.Model):
         default="",
     )
     content = models.TextField()
+    # Hidden text only: each student may peek at it privately; the teacher's
+    # class-wide reveal is unaffected.
+    student_can_reveal = models.BooleanField(default=False)
 
     class Meta:
         verbose_name = "Theory material block"

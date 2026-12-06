@@ -244,7 +244,9 @@ def _prepare_theory_blocks(value) -> list[dict]:
     allowed_types = set(TheoryMaterialBlock.BlockType.values)
     result = []
     for ordinal, row in _ordinal_rows(value, "blocks"):
-        _reject_unknown(row, {"ordinal", "block_type", "heading_level", "content"}, f"blocks[{ordinal}]")
+        _reject_unknown(
+            row, {"ordinal", "block_type", "heading_level", "content", "student_can_reveal"}, f"blocks[{ordinal}]"
+        )
         block_type = _text(row.get("block_type"), f"blocks[{ordinal}].block_type", required=True)
         if block_type not in allowed_types:
             raise ValueError(f"blocks[{ordinal}].block_type is invalid")
@@ -267,12 +269,17 @@ def _prepare_theory_blocks(value) -> list[dict]:
             content = _https_url(
                 content, f"blocks[{ordinal}].content", allowed_hosts=DRIVE_HOSTS
             )
+        student_can_reveal = _boolean(
+            row.get("student_can_reveal"), f"blocks[{ordinal}].student_can_reveal", False
+        )
         result.append(
             {
                 "ordinal": ordinal,
                 "block_type": block_type,
                 "heading_level": heading_level,
                 "content": content,
+                "student_can_reveal": student_can_reveal
+                and block_type == TheoryMaterialBlock.BlockType.HIDDEN_TEXT,
             }
         )
     normalized = normalize_theory_disclosures(result)

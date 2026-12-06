@@ -12,7 +12,7 @@ from django.db.models import Q
 from django.http import Http404
 
 from core.models import ClassGroup, Student, Teacher
-from tower.models import MAX_BALANCE, GameOperation, TowerAuditEvent, TowerPlayer, Wallet, WalletEntry
+from tower.models import ACTIVE_CURRENCIES, MAX_BALANCE, GameOperation, TowerAuditEvent, TowerPlayer, Wallet, WalletEntry
 from tower.permissions import eligible_student_classes, tower_is_enabled
 
 
@@ -106,7 +106,7 @@ def _record_wallet_delta(*, wallet, operation, currency, delta, reason, source,
 
 def _perform(*, student_id, currency, delta, reason, request_id, action,
              actor_scope, source, teacher=None, admin=None, group=None, reference=""):
-    if currency not in WalletEntry.Currency.values:
+    if currency not in ACTIVE_CURRENCIES:
         raise WalletError("invalid_currency")
     reason = _reason(reason)
     request_id = _request_id(request_id)

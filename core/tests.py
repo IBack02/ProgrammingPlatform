@@ -693,6 +693,7 @@ class ModuleJsonImportTests(TestCase):
                             "ordinal": 3,
                             "block_type": "hidden_text",
                             "content": "Use \"C:\\projects\".\nThen run the script.",
+                            "student_can_reveal": True,
                         },
                     ],
                 },
@@ -787,6 +788,8 @@ class ModuleJsonImportTests(TestCase):
         attachment = theory.blocks.get(block_type=TheoryMaterialBlock.BlockType.ATTACHMENT)
         self.assertIn("drive.google.com", attachment.content)
         self.assertEqual(theory.blocks.get(block_type="hidden_text").content, 'Use "C:\\projects".\nThen run the script.')
+        self.assertTrue(theory.blocks.get(block_type="hidden_text").student_can_reveal)
+        self.assertFalse(theory.blocks.get(block_type="heading").student_can_reveal)
 
         quiz = TheoryQuizModule.objects.get(session=self.session)
         self.assertEqual(quiz.questions.count(), 3)

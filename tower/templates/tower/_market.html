@@ -1,0 +1,132 @@
+<div class="journal-section-heading"><div><h2>{{ T.journal_market }}</h2><p>{{ T.journal_market_hint }}</p></div></div>
+<nav class="market-sections" aria-label="{{ T.journal_market }}">
+  <a href="?tab=market" {% if market_section == 'browse' %}aria-current="page"{% endif %}>{{ T.journal_market_browse }} <small>{{ market_total_offers }}</small></a>
+  <a href="?tab=market&amp;section=sell" {% if market_section == 'sell' %}aria-current="page"{% endif %}>{{ T.journal_market_sell }} <small>{{ duplicate_count }}</small></a>
+  <a href="?tab=market&amp;section=listings" {% if market_section == 'listings' %}aria-current="page"{% endif %}>{{ T.journal_market_my_listings }} <small>{{ market_my_listings|length }}</small></a>
+  <a href="?tab=market&amp;section=history" {% if market_section == 'history' %}aria-current="page"{% endif %}>{{ T.journal_market_history }}</a>
+</nav>
+
+{% if market_item %}{% with item=market_item card=market_item.card %}
+  <a class="journal-back market-back" href="?tab=market">← {{ T.journal_market_back }}</a>
+  <section class="journal-panel market-item" aria-labelledby="market-item-title">
+    <div class="market-item-card">{% include 'tower/_collection_card.html' with card=item.display_card only %}</div>
+    <div class="market-item-copy">
+      <p class="journal-eyebrow">{{ card.rarity_label }}</p>
+      <h2 id="market-item-title">{{ card.name }}</h2>
+      <p>{{ card.role }}</p>
+      <dl class="market-stats">
+        <div><dt>{{ T.journal_market_lowest }}</dt><dd>{% if item.lowest %}{{ item.lowest }} <small>{{ T.wallet_niscoin }}</small>{% else %}—{% endif %}</dd></div>
+        <div><dt>{{ T.journal_market_offers }}</dt><dd>{{ item.count }}</dd></div>
+        <div><dt>{{ T.journal_market_median }}</dt><dd>{% if item.median %}{{ item.median }} <small>{{ T.wallet_niscoin }}</small>{% else %}—{% endif %}</dd></div>
+        <div><dt>{{ T.journal_market_sold_week }}</dt><dd>{{ item.sold_week }}</dd></div>
+      </dl>
+      <p class="market-owned">{{ T.journal_market_you_have }}: {% if card.collected %}{{ T.journal_collected|lower }} · {{ T.journal_duplicates|lower }} {{ card.duplicates }}{% else %}{{ T.journal_market_not_collected }} ({{ card.fragments }}/{{ card.required }}){% endif %}</p>
+      {% if card.duplicates %}<a class="journal-button" href="?tab=market&amp;section=sell#sell-{{ card.id }}">{{ T.journal_market_sell_duplicate }}</a>{% endif %}
+    </div>
+  </section>
+  <section class="journal-panel" aria-labelledby="market-offers-title">
+    <h3 id="market-offers-title">{{ T.journal_market_sell_listings }}</h3>
+    {% if item.offers %}
+    <div class="market-table" role="table" aria-labelledby="market-offers-title">
+      <div class="market-table-head" role="row"><span role="columnheader">{{ T.journal_market_col_price }}</span><span role="columnheader">{{ T.journal_market_listed_at }}</span><span role="columnheader"></span></div>
+      {% for offer in item.offers %}
+      <div class="market-offer{% if offer.own %} market-offer--own{% endif %}" role="row">
+        <strong role="cell" class="market-price">{{ offer.listing.price }} <small>{{ T.wallet_niscoin }}</small></strong>
+        <span role="cell" class="journal-muted">{{ offer.listing.created_at|date:'d.m.Y H:i' }}</span>
+        <span role="cell" class="market-offer-action">
+          {% if offer.own %}
+            <form method="post" action="{% url 'tower:student_action' 'market_cancel' %}?{{ market_return }}" data-purchase-form>{% csrf_token %}<input type="hidden" name="listing_id" value="{{ offer.listing.pk }}"><span class="market-own-label">{{ T.journal_market_your_listing }}</span> <button class="journal-button">{{ T.journal_market_cancel }}</button></form>
+          {% else %}
+            <form method="post" action="{% url 'tower:student_action' 'market_buy' %}?{{ market_return }}" data-purchase-form data-confirm="{{ T.journal_market_confirm_buy }}: {{ card.name }} — {{ offer.listing.price }} {{ T.wallet_niscoin }}?">{% csrf_token %}<input type="hidden" name="request_id" value="{{ request_id }}"><input type="hidden" name="listing_id" value="{{ offer.listing.pk }}"><input type="hidden" name="price" value="{{ offer.listing.price }}">
+              <button class="journal-button journal-button--gold" {% if not offer.affordable %}disabled title="{{ T.journal_market_not_enough }}"{% endif %}>{{ T.journal_market_buy }}</button>
+            </form>
+          {% endif %}
+        </span>
+      </div>
+      {% endfor %}
+    </div>
+    {% if item.prev_url or item.next_url %}<nav class="market-pager" aria-label="{{ T.journal_market_page }}">{% if item.prev_url %}<a class="journal-button" href="{{ item.prev_url }}">{{ T.journal_market_prev }}</a>{% endif %}<span>{{ T.journal_market_page }} {{ item.page.number }} / {{ item.page.paginator.num_pages }}</span>{% if item.next_url %}<a class="journal-button" href="{{ item.next_url }}">{{ T.journal_market_next }}</a>{% endif %}</nav>{% endif %}
+    {% else %}<p>{{ T.journal_market_no_offers_yet }}.</p>{% endif %}
+  </section>
+  <section class="journal-panel" aria-labelledby="market-sales-title">
+    <h3 id="market-sales-title">{{ T.journal_market_recent_sales }}</h3>
+    {% for sale in item.sales %}<div class="market-history-row"><span>{{ sale.closed_at|date:'d.m.Y H:i' }}</span><strong>{{ sale.price }} <small>{{ T.wallet_niscoin }}</small></strong></div>
+    {% empty %}<p>{{ T.journal_market_no_sales }}</p>{% endfor %}
+  </section>
+{% endwith %}{% elif market_section == 'sell' %}
+  <section class="journal-panel" aria-labelledby="market-spares-title">
+    <h3 id="market-spares-title">{{ T.journal_market_spares_title }}</h3>
+    <p>{{ T.journal_market_sell_hint }}</p>
+    <p class="journal-muted">{{ T.journal_market_listing_slots }}: {{ market_listing_slots_left }} / {{ market_max_listings }}</p>
+    <div class="market-spares">
+    {% for spare in market_spares %}
+      <article class="market-spare" id="sell-{{ spare.card.id }}">
+        <a class="market-thumb market-thumb--{{ spare.card.rarity }}" href="?tab=market&amp;item={{ spare.card.id }}"><img src="{{ spare.card.portrait_url }}" alt="" width="64" height="96" loading="lazy"></a>
+        <div class="market-spare-copy">
+          <h4>{{ spare.card.name }}</h4><small>{{ spare.card.rarity_label }}</small>
+          <p><b>{{ T.journal_market_ready }}: {{ spare.duplicates }}</b> · {{ T.journal_market_next_copy }} {{ spare.progress }}/{{ spare.required }}</p>
+          <progress value="{{ spare.progress }}" max="{{ spare.required }}" aria-label="{{ T.journal_market_next_copy }}"></progress>
+        </div>
+        {% if spare.duplicates %}
+        <form method="post" action="{% url 'tower:student_action' 'market_list' %}?section=listings" class="market-sell-form" data-purchase-form>{% csrf_token %}
+          <input type="hidden" name="request_id" value="{{ request_id }}"><input type="hidden" name="hero_id" value="{{ spare.card.id }}">
+          <label>{{ T.journal_market_price }}<input name="price" type="number" inputmode="numeric" min="1" max="{{ market_max_price }}" step="1" required value="{{ spare.lowest|default:'' }}"></label>
+          <small class="journal-muted">{% if spare.lowest %}{{ T.journal_market_now_from }} {{ spare.lowest }} {{ T.wallet_niscoin }}{% else %}{{ T.journal_market_no_offers_yet }}{% endif %}</small>
+          <button class="journal-button journal-button--gold" {% if not market_listing_slots_left %}disabled{% endif %}>{{ T.journal_market_list_button }}</button>
+        </form>
+        {% else %}<p class="journal-muted market-sell-wait">{{ T.journal_market_collect_first }}</p>{% endif %}
+      </article>
+    {% empty %}<p>{{ T.journal_market_no_spares }}</p>{% endfor %}
+    </div>
+  </section>
+{% elif market_section == 'listings' %}
+  <section class="journal-panel" aria-labelledby="market-mine-title">
+    <h3 id="market-mine-title">{{ T.journal_market_my_listings }}</h3>
+    {% for row in market_my_listings %}
+      <article class="market-mine">
+        <a class="market-thumb market-thumb--{{ row.card.rarity }}" href="?tab=market&amp;item={{ row.card.id }}"><img src="{{ row.card.portrait_url }}" alt="" width="48" height="72" loading="lazy"></a>
+        <div><h4>{{ row.card.name }}</h4><small class="journal-muted">{{ T.journal_market_listed_at }} {{ row.listing.created_at|date:'d.m.Y H:i' }}{% if row.lowest and row.lowest < row.listing.price %} · {{ T.journal_market_lowest_now }}: {{ row.lowest }}{% endif %}</small></div>
+        <strong class="market-price">{{ row.listing.price }} <small>{{ T.wallet_niscoin }}</small></strong>
+        <form method="post" action="{% url 'tower:student_action' 'market_cancel' %}?section=listings" data-purchase-form>{% csrf_token %}<input type="hidden" name="listing_id" value="{{ row.listing.pk }}"><button class="journal-button">{{ T.journal_market_cancel }}</button></form>
+      </article>
+    {% empty %}<p>{{ T.journal_market_no_listings }}</p>{% endfor %}
+  </section>
+{% elif market_section == 'history' %}
+  <section class="journal-panel" aria-labelledby="market-history-title">
+    <h3 id="market-history-title">{{ T.journal_market_history }}</h3>
+    {% for row in market_history %}
+      <div class="market-history-row market-history-row--{{ row.kind }}">
+        <span><b>{% if row.kind == 'bought' %}{{ T.journal_market_kind_bought }}{% elif row.kind == 'sold' %}{{ T.journal_market_kind_sold }}{% else %}{{ T.journal_market_kind_cancelled }}{% endif %}</b> · <a href="?tab=market&amp;item={{ row.card.id }}">{{ row.card.name }}</a><small>{{ row.listing.closed_at|date:'d.m.Y H:i' }}</small></span>
+        <strong>{% if row.kind == 'bought' %}−{{ row.listing.price }}{% elif row.kind == 'sold' %}+{{ row.listing.price }}{% else %}{{ row.listing.price }}{% endif %} <small>{{ T.wallet_niscoin }}</small></strong>
+      </div>
+    {% empty %}<p>{{ T.journal_market_no_history }}</p>{% endfor %}
+  </section>
+{% else %}
+  <form method="get" class="market-search" role="search">
+    <input type="hidden" name="tab" value="market">
+    <label class="market-search-field"><span class="visually-hidden">{{ T.journal_market_search }}</span><input type="search" name="q" value="{{ market_query }}" placeholder="{{ T.journal_market_search }}" maxlength="60"></label>
+    <label><span class="visually-hidden">{{ T.journal_rarity }}</span><select name="rarity"><option value="all">{{ T.journal_market_all_rarities }}</option>{% for rarity in rarities %}<option value="{{ rarity.id }}" {% if market_rarity == rarity.id %}selected{% endif %}>{{ rarity.label }}</option>{% endfor %}</select></label>
+    <label><span class="visually-hidden">{{ T.journal_market_sort }}</span><select name="sort">
+      <option value="price_asc" {% if market_sort == 'price_asc' %}selected{% endif %}>{{ T.journal_market_sort_price_asc }}</option>
+      <option value="price_desc" {% if market_sort == 'price_desc' %}selected{% endif %}>{{ T.journal_market_sort_price_desc }}</option>
+      <option value="quantity" {% if market_sort == 'quantity' %}selected{% endif %}>{{ T.journal_market_sort_quantity }}</option>
+      <option value="name" {% if market_sort == 'name' %}selected{% endif %}>{{ T.journal_market_sort_name }}</option>
+    </select></label>
+    <button class="journal-button journal-button--gold">{{ T.journal_market_search_button }}</button>
+    {% if market_query or market_rarity != 'all' or market_sort != 'price_asc' %}<a class="journal-button" href="?tab=market">{{ T.journal_market_reset }}</a>{% endif %}
+  </form>
+  <div class="market-list" role="table" aria-label="{{ T.journal_market }}">
+    <div class="market-list-head" role="row">
+      <a role="columnheader" href="{{ market_sort_urls.name }}" {% if market_sort == 'name' %}aria-sort="ascending"{% endif %}>{{ T.journal_market_col_item }}</a>
+      <a role="columnheader" href="{{ market_sort_urls.quantity }}" {% if market_sort == 'quantity' %}aria-sort="descending"{% endif %}>{{ T.journal_market_col_quantity }}</a>
+      <a role="columnheader" href="{% if market_sort == 'price_asc' %}{{ market_sort_urls.price_desc }}{% else %}{{ market_sort_urls.price_asc }}{% endif %}" {% if market_sort == 'price_asc' %}aria-sort="ascending"{% elif market_sort == 'price_desc' %}aria-sort="descending"{% endif %}>{{ T.journal_market_col_price }} {% if market_sort == 'price_asc' %}↑{% elif market_sort == 'price_desc' %}↓{% endif %}</a>
+    </div>
+    {% for row in market_rows %}
+    <a class="market-row market-row--{{ row.card.rarity }}" role="row" href="{{ row.url }}">
+      <span role="cell" class="market-row-item"><span class="market-thumb market-thumb--{{ row.card.rarity }}"><img src="{{ row.card.portrait_url }}" alt="" width="48" height="72" loading="lazy"></span><span><strong>{{ row.card.name }}</strong><small>{{ row.card.rarity_label }} · {{ row.card.role }}</small></span></span>
+      <span role="cell" class="market-row-count">{{ row.count }}{% if row.sold_week %}<small>{{ T.journal_market_sold_week|lower }}: {{ row.sold_week }}</small>{% endif %}</span>
+      <span role="cell" class="market-row-price"><small>{{ T.journal_market_starting_at }}</small> {{ row.lowest }} <small>{{ T.wallet_niscoin }}</small></span>
+    </a>
+    {% empty %}<p class="market-empty">{% if market_query or market_rarity != 'all' %}{{ T.journal_market_no_results }}{% else %}{{ T.journal_market_empty }}{% endif %}</p>{% endfor %}
+  </div>
+{% endif %}

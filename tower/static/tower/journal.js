@@ -38,6 +38,8 @@ document.querySelectorAll("[data-purchase-form]").forEach(form => {
   form.addEventListener("submit", event => {
     if (form.dataset.submitting) { event.preventDefault(); return; }
     if (!form.checkValidity()) return;
+    // Market purchases name the character and price before money moves.
+    if (form.dataset.confirm && !window.confirm(form.dataset.confirm)) { event.preventDefault(); return; }
     form.dataset.submitting = "true";
     form.setAttribute("aria-busy", "true");
     form.querySelectorAll("button").forEach(button => { button.disabled = true; });
@@ -64,12 +66,3 @@ function previewAvatar() {
 }
 avatarForm?.addEventListener("change", previewAvatar);
 previewAvatar();
-const conversionQuantity = document.querySelector("[data-conversion-rate]");
-conversionQuantity?.addEventListener("input", () => {
-  const total = document.querySelector("[data-conversion-total]");
-  if (!total) return;
-  const label = total.dataset.currency || total.textContent.replace(/^\s*\d+\s*/, "");
-  total.dataset.currency = label;
-  const quantity = Number(conversionQuantity.value);
-  total.textContent = `${Number.isSafeInteger(quantity) && quantity > 0 ? quantity * Number(conversionQuantity.dataset.conversionRate) : 0} ${label}`;
-});

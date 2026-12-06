@@ -42,7 +42,7 @@ class CharacterSetGrantTests(WalletFixtures, TestCase):
         self.addCleanup(gate.stop)
 
     def pack(self, key=None):
-        return open_pack(student=self.student, offer="school", version="school-v3", request_id=key or uuid.uuid4())
+        return open_pack(student=self.student, offer="school", version="school-v4", request_id=key or uuid.uuid4())
 
     def card(self, hero="nis-coder", fragments=10, assembled=True):
         player = TowerPlayer.objects.get(student=self.student)
@@ -66,15 +66,14 @@ class CharacterSetGrantTests(WalletFixtures, TestCase):
         self.assertEqual(Wallet.objects.get().niscoin, 50)
 
     def test_retired_exchange_cannot_grant_character_sets(self):
-        adjust_wallet(admin=self.admin, student_id=self.student.pk, currency="universal_shards", delta=100,
-                      reason="Test", request_id=uuid.uuid4())
+        self.award(amount=100)
         before = WalletEntry.objects.count()
         with self.assertRaises(WalletError):
             exchange_fragments(student=self.student, hero_id="nis-artist", quantity=10, request_id=uuid.uuid4())
         self.assertFalse(PlayerCosmetic.objects.exists())
         self.assertFalse(CharacterSetEntitlement.objects.exists())
         self.assertEqual(WalletEntry.objects.count(), before)
-        self.assertEqual(Wallet.objects.get().universal_shards, 100)
+        self.assertEqual(Wallet.objects.get().niscoin, 100)
 
     @patch("tower.services.collection._draw", return_value=("nis-coder", "common"))
     def test_failing_set_grant_rolls_back_pack_money_fragments_receipt_and_right(self, draw):
@@ -263,7 +262,7 @@ class CharacterSetConcurrencyTests(WalletFixtures, TransactionTestCase):
     def test_concurrent_pack_assemblies_have_one_entitlement_and_six_items(self, draw, gate):
         PlayerHero.objects.create(player=TowerPlayer.objects.get(), hero_id="nis-coder", fragments=8)
         def open_one():
-            return open_pack(student=self.student, offer="school", version="school-v3", request_id=uuid.uuid4())
+            return open_pack(student=self.student, offer="school", version="school-v4", request_id=uuid.uuid4())
         result = self.parallel(open_one, open_one)
         self.assertTrue(all(kind == "ok" for kind, _ in result))
         self.assertEqual((PackOpening.objects.count(), PlayerCharacterSet.objects.count(), PlayerCosmetic.objects.count()), (2, 1, 6))

@@ -6,6 +6,7 @@ from django.db import models
 
 
 MAX_BALANCE = 9_007_199_254_740_991  # Exact integer in both PostgreSQL and browser JSON.
+MARKET_MAX_PRICE = 100_000
 
 
 class AppendOnlyQuerySet(models.QuerySet):
@@ -53,13 +54,11 @@ class CollectionCredential(models.Model):
 class Wallet(models.Model):
     player = models.OneToOneField(TowerPlayer, on_delete=models.PROTECT, related_name="wallet")
     niscoin = models.PositiveBigIntegerField(default=0)
-    universal_shards = models.PositiveBigIntegerField(default=0)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         constraints = [
             models.CheckConstraint(condition=models.Q(niscoin__gte=0, niscoin__lte=MAX_BALANCE), name="tower_niscoin_range"),
-            models.CheckConstraint(condition=models.Q(universal_shards__gte=0, universal_shards__lte=MAX_BALANCE), name="tower_shards_range"),
         ]
 
 
@@ -83,7 +82,8 @@ class GameOperation(models.Model):
 class WalletEntry(AppendOnlyModel):
     class Currency(models.TextChoices):
         NISCOIN = "niscoin", "Niscoin"
-        SHARDS = "universal_shards", "Universal shards"
+        # Retired currency: kept only so historical ledger rows stay valid.
+        SHARDS = "universal_shards", "Universal shards (retired)"
 
     class Source(models.TextChoices):
         MANUAL = "manual_award", "Teacher award"
@@ -93,6 +93,9 @@ class WalletEntry(AppendOnlyModel):
         EXCHANGE = "fragment_exchange", "Fragment exchange"
         OVERFLOW = "fragment_overflow", "Surplus fragments"
         CONVERSION = "shard_conversion", "Shards to niscoins"
+        SHARDS_RETIRED = "shards_retired", "Shards retired"
+        MARKET_PURCHASE = "market_purchase", "Market purchase"
+        MARKET_SALE = "market_sale", "Market sale"
 
     wallet = models.ForeignKey(Wallet, on_delete=models.PROTECT, related_name="entries")
     operation = models.ForeignKey(GameOperation, on_delete=models.PROTECT, related_name="entries")
@@ -114,6 +117,9 @@ class WalletEntry(AppendOnlyModel):
             models.CheckConstraint(condition=models.Q(currency__in=["niscoin", "universal_shards"]), name="tower_entry_currency_valid"),
         ]
         indexes = [models.Index(fields=["wallet", "-id"], name="tower_wallet_history_idx")]
+
+
+ACTIVE_CURRENCIES = (WalletEntry.Currency.NISCOIN,)
 
 
 class TowerAuditEvent(AppendOnlyModel):
@@ -157,11 +163,10 @@ class HeroDefinition(models.Model):
     roles = models.JSONField(default=dict)
     portrait = models.CharField(max_length=160)
     required_fragments = models.PositiveSmallIntegerField(default=10)
-    shard_cost = models.PositiveSmallIntegerField()
     is_active = models.BooleanField(default=True)
 
     class Meta:
-        constraints = [models.CheckConstraint(condition=models.Q(required_fragments__gt=0, shard_cost__gt=0), name="tower_hero_positive_cost")]
+        constraints = [models.CheckConstraint(condition=models.Q(required_fragments__gt=0), name="tower_hero_positive_fragments")]
 
 
 class PlayerHero(models.Model):
@@ -171,6 +176,9 @@ class PlayerHero(models.Model):
     assembled_at = models.DateTimeField(null=True, blank=True)
     is_favorite = models.BooleanField(default=False)
     discovered_at = models.DateTimeField(auto_now_add=True)
+    # Fragments beyond the first copy build spare copies; only complete spares trade.
+    duplicate_fragments = models.PositiveSmallIntegerField(default=0)
+    duplicates = models.PositiveIntegerField(default=0)
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["player", "hero"], name="tower_player_hero_once")]
@@ -342,3 +350,40 @@ class CompanionRequest(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["student", "request_id"], name="tower_companion_request_once")]
+
+
+class MarketListing(models.Model):
+    """One complete spare copy held in escrow until it is bought or withdrawn."""
+
+    class Status(models.TextChoices):
+        ACTIVE = "active", "Active"
+        SOLD = "sold", "Sold"
+        CANCELLED = "cancelled", "Cancelled"
+
+    seller = models.ForeignKey(TowerPlayer, on_delete=models.PROTECT, related_name="market_listings")
+    hero = models.ForeignKey(HeroDefinition, on_delete=models.PROTECT, related_name="market_listings")
+    price = models.PositiveIntegerField()
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.ACTIVE)
+    buyer = models.ForeignKey(TowerPlayer, on_delete=models.PROTECT, null=True, blank=True, related_name="market_purchases")
+    listing_operation = models.OneToOneField(GameOperation, on_delete=models.PROTECT, related_name="market_listing")
+    purchase_operation = models.OneToOneField(GameOperation, on_delete=models.PROTECT, null=True, blank=True,
+                                              related_name="market_purchase")
+    created_at = models.DateTimeField(auto_now_add=True)
+    closed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=models.Q(price__gte=1, price__lte=MARKET_MAX_PRICE), name="tower_market_price_range"),
+            models.CheckConstraint(condition=(
+                models.Q(status="active", buyer__isnull=True, purchase_operation__isnull=True, closed_at__isnull=True)
+                | models.Q(status="sold", buyer__isnull=False, purchase_operation__isnull=False, closed_at__isnull=False)
+                | models.Q(status="cancelled", buyer__isnull=True, purchase_operation__isnull=True, closed_at__isnull=False)
+            ), name="tower_market_status_consistent"),
+            models.CheckConstraint(condition=~models.Q(buyer=models.F("seller")), name="tower_market_not_own"),
+        ]
+        indexes = [
+            models.Index(fields=["status", "hero", "price", "id"], name="tower_market_book_idx"),
+            models.Index(fields=["seller", "status", "-id"], name="tower_market_seller_idx"),
+            models.Index(fields=["buyer", "-closed_at"], name="tower_market_buyer_idx"),
+            models.Index(fields=["hero", "status", "-closed_at"], name="tower_market_sales_idx"),
+        ]
