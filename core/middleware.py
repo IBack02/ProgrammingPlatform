@@ -51,7 +51,8 @@ class SecurityResponseMiddleware(MiddlewareMixin):
     def process_response(self, request, response):
         if request.path.startswith("/api/"):
             content_type = response.get("Content-Type", "")
-            if response.status_code >= 400 and "application/json" not in content_type:
+            mime_type = content_type.split(";", 1)[0].strip().lower()
+            if response.status_code >= 400 and mime_type not in {"application/json", "application/problem+json"}:
                 response = JsonResponse(
                     {"ok": False, "error": "request failed"},
                     status=response.status_code,

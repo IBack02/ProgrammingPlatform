@@ -59,6 +59,8 @@ def _next_url(request):
     except ValueError:
         return reverse("tower:home")
     # Return only to the journal's GET page, never arbitrary same-site endpoints.
+    if target in {"/tower/minecraft/", "/tower/minecraft/atlas/"}:
+        return target
     if not parsed.scheme and not parsed.netloc and parsed.path == reverse("tower:home") and "\\" not in target:
         return target
     return reverse("tower:home")

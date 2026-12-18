@@ -1,0 +1,69 @@
+{% extends "core/teacher/_base.html" %}
+{% load static %}
+{% block title %}Minecraft · dBug{% endblock %}
+{% block subtitle %}Minecraft · Локальный сезон{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'minecraft_bridge/season.css' %}">
+<main class="mc">
+  <div class="mc-heading">
+    <h1>Класс на карте</h1>
+    <a href="{% url 'tower:teacher' %}">Управление журналом</a> · <a href="{% url 'minecraft_teacher_atlas' %}">Атлас земель</a>
+  </div>
+  {% for message in messages %}<p role="status" class="mc-notice {{ message.tags }}">{{ message }}</p>{% endfor %}
+  {% if not group %}
+    <div class="card">Для управления сезоном нужен свой класс с доступом к журналу. На стенде доступен один сезон.</div>
+  {% else %}
+    <div class="mc-grid">
+      <section class="card">
+        {% if not season %}
+          <h2>Запуск сезона</h2>
+          <form method="get" class="mc-form">
+            <label>Класс<select name="class">{% for g in groups %}<option value="{{ g.pk }}" {% if g == group %}selected{% endif %}>{{ g.name }}</option>{% endfor %}</select></label>
+            {% if groups|length > 1 %}<button class="btn">Показать состав</button>{% endif %}
+          </form>
+          <form method="post" class="mc-form">{% csrf_token %}
+            <input type="hidden" name="action" value="launch">
+            <input type="hidden" name="key" value="{{ key }}">
+            <input type="hidden" name="classId" value="class-{{ group.pk }}">
+            <label>Первый рынок<input name="firstMarketDate" type="date" value="{{ first_market }}" min="2026-01-03" step="7" required></label>
+            <p>Четыре субботы подряд, с 09:00 до 12:00 по Кызылорде. Сезон начнётся за неделю до первого рынка.</p>
+            {% if counter > 40 %}<p role="alert">В классе больше 40 участников.</p>{% endif %}
+            <button class="mc-primary" {% if counter < 1 or counter > 40 %}disabled{% endif %}>Запустить в карту</button>
+          </form>
+        {% else %}
+          <h2>{{ phase }}{% if window %} · {{ window }} из 4{% endif %}</h2>
+          <p>Тестовые часы остановлены на {{ moment|date:"d.m.Y, H:i" }} по Кызылорде.</p>
+          {% if transition %}
+          <form method="post" class="mc-form">{% csrf_token %}
+            <input type="hidden" name="action" value="advance">
+            <input type="hidden" name="transition" value="{{ transition }}">
+            <button class="btn">Перейти к {{ next_time|date:"d.m, H:i" }}</button>
+          </form>
+          {% endif %}
+          {% if candidates and counter < 40 and transition %}
+          <form method="post" class="mc-form mc-separate">{% csrf_token %}
+            <input type="hidden" name="action" value="enroll">
+            <input type="hidden" name="key" value="{{ key }}">
+            <label>Новые ученики класса<select name="studentId">{% for pk, name in candidates %}<option value="stu-{{ pk }}">{{ name }}</option>{% endfor %}</select></label>
+            <button class="mc-primary">Добавить в игру</button>
+          </form>
+          {% elif counter >= 40 %}<p>Все места заняты.</p>
+          {% elif transition %}<p>Чтобы добавить участника, сначала включите его в этот класс.</p>{% endif %}
+          <p class="mc-meta">{{ season }}</p>
+        {% endif %}
+      </section>
+      <section class="card">
+        <div class="mc-heading"><h2>{{ group.name }}</h2><strong>{{ counter }} / 40</strong></div>
+        <table>
+          <thead><tr><th>Ученик</th><th>Штаб</th>{% if season %}<th>Статус</th>{% endif %}</tr></thead>
+          <tbody>
+          {% for name, hq in preview %}<tr><td>{{ name }}</td><td>{{ hq }}</td></tr>{% endfor %}
+          {% for name, hq, state in roster %}<tr><td>{{ name }}</td><td>{{ hq }}</td><td>{{ state }}</td></tr>{% endfor %}
+          </tbody>
+        </table>
+        {% if not counter %}<p>В этом классе пока нет активных учеников.</p>{% endif %}
+      </section>
+    </div>
+  {% endif %}
+</main>
+{% endblock %}

@@ -13,6 +13,7 @@
 {% for message in messages %}<p class="wallet-notice" role="status">{{ message }}</p>{% endfor %}
 {% if wallet_error %}<p class="wallet-error" role="alert">{{ wallet_error }}</p>{% endif %}
 <nav class="reward-nav" aria-label="{{ T.tower_title }}">
+  {% if minecraft_enabled %}<a href="{% url 'minecraft_teacher' %}">Minecraft</a>{% endif %}
   <a href="#manual-rewards">{{ T.reward_manual }}</a><a href="#automatic-rewards">{{ T.reward_automatic }}</a><a href="#wallet-history">{{ T.wallet_history }}</a><a href="#journal-access">{{ T.tower_class_access }}</a>
 </nav>
 {% if wallet_class %}

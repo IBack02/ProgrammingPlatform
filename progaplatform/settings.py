@@ -89,6 +89,15 @@ TOWER_ASSET_BASE_URL = os.environ.get(
 TOWER_SET_ASSET_BASE_URL = os.environ.get("TOWER_SET_ASSET_BASE_URL", "").rstrip("/")
 TOWER_MANUAL_AWARD_LIMIT = int(os.environ.get("TOWER_MANUAL_AWARD_LIMIT", "10000"))
 TOWER_ADMIN_ADJUSTMENT_LIMIT = int(os.environ.get("TOWER_ADMIN_ADJUSTMENT_LIMIT", "1000000"))
+# Minecraft season (minecraft_bridge, docs/minecraft/DEPLOY.md). Off until the Paper server token is set:
+# DBUG_PLUGIN_TOKEN is read from the environment on every Paper request and never stored here.
+MINECRAFT_ENABLED = os.environ.get("MINECRAFT_ENABLED", "false").lower() == "true"
+MINECRAFT_PUBLIC_BASE = os.environ.get("MINECRAFT_PUBLIC_BASE", "https://dbug.ink").rstrip("/")
+MINECRAFT_SERVER_ADDRESS = os.environ.get("MINECRAFT_SERVER_ADDRESS", "").strip()
+MINECRAFT_SEASON_SCHEMA = os.environ.get("MINECRAFT_SEASON_SCHEMA", "minecraft")
+MINECRAFT_SEASON_DIR = os.environ.get("MINECRAFT_SEASON_DIR", "")
+# Unlicensed (offline) Minecraft names can be borrowed, so every login is confirmed with a journal code.
+MINECRAFT_LINK_EVERY_LOGIN = os.environ.get("MINECRAFT_LINK_EVERY_LOGIN", "true").lower() == "true"
 X_FRAME_OPTIONS = "DENY"
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
 SIGNED_COOKIE_LEGACY_SALT_FALLBACK = False
@@ -143,6 +152,7 @@ INSTALLED_APPS = [
     "core",
     "tower",
     "city_twin",
+    "minecraft_bridge",
 ]
 
 # Public browser configuration for /kyzylorda/. Never bake the key into Git assets.
@@ -180,6 +190,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "core.context_processors.ui_i18n",
                 "tower.context_processors.tower_access",
+                "minecraft_bridge.context_processors.minecraft",
             ],
         },
     },

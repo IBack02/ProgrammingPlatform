@@ -1,0 +1,41 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minecraft · dBug</title>
+  <link rel="stylesheet" href="{% static 'minecraft_bridge/season.css' %}">
+</head>
+<body class="mc-journal">
+<main class="mc">
+  <a href="{% url 'tower:home' %}">← Коллекционный журнал</a> · <a href="{% url 'minecraft_atlas' %}">Атлас земель</a>
+  <section class="card">
+    <p class="mc-meta">{{ name }}</p>
+    <h1>Minecraft</h1>
+    {% for message in messages %}<p role="status" class="mc-notice {{ message.tags }}">{{ message }}</p>{% endfor %}
+    {% if state == 'UNENROLLED' %}
+      <p>Дождитесь, пока учитель добавит вас в сезон.</p>
+    {% else %}
+      {% if state == 'QUEUED' %}<p>Штаб появится после закрытия рынка в 12:00.</p>
+      {% elif state == 'SPECTATOR' %}<p>Ваш штаб куплен. Теперь вы можете наблюдать за игрой.</p>
+      {% else %}<p>Штаб <strong>{{ hq }}</strong> · Персонажей в игре <strong>{{ cards }}</strong></p>{% endif %}
+      {% if server_address %}<p>Адрес сервера в Minecraft: <code>{{ server_address }}</code></p>{% endif %}
+      {% if every_login %}
+        {% if linked %}<p class="mc-linked">Вход в Minecraft подтверждён</p>{% endif %}
+        <p>При каждом входе на сервер в чате появляется код. Он действует пять минут, новый код выдаёт команда <code>/dbug link</code>. Введите его здесь, и игра пустит вас в штаб.</p>
+        <form method="post" class="mc-form">{% csrf_token %}
+          <label>Код из Minecraft<input name="code" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX" minlength="16" maxlength="64" required></label>
+          <button class="mc-primary">Подтвердить вход</button>
+        </form>
+      {% elif linked %}<p class="mc-linked">Аккаунт Minecraft привязан</p>
+      {% else %}
+        <p>Зайдите на игровой сервер и введите <code>/dbug link</code>. Скопируйте код из чата. Он действует пять минут.</p>
+        <form method="post" class="mc-form">{% csrf_token %}
+          <label>Код из Minecraft<input name="code" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX" minlength="16" maxlength="64" required></label>
+          <button class="mc-primary">Привязать аккаунт</button>
+        </form>
+      {% endif %}
+    {% endif %}
+  </section>
+</main>
+</body></html>

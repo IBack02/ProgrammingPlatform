@@ -8,4 +8,5 @@ urlpatterns = [
     path("kyzylorda/", include("city_twin.urls")),
     path("", include("core.urls")),
     path("", include("tower.urls")),
+    path("", include("minecraft_bridge.urls")),
 ]

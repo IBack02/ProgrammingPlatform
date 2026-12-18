@@ -1,0 +1,6410 @@
+{
+  "formatVersion": 1,
+  "layoutId": "dbug-season-01-grid-v1",
+  "grid": {
+    "columns": 16,
+    "rows": 15,
+    "territorySize": 48,
+    "originX": -384,
+    "originZ": -368,
+    "floorY": 64
+  },
+  "territories": [
+    {
+      "id": "T-01-01",
+      "col": 0,
+      "row": 0,
+      "neighbors": [
+        "T-01-02",
+        "T-02-01"
+      ],
+      "bounds": {
+        "minX": -384,
+        "maxX": -337,
+        "minZ": -368,
+        "maxZ": -321
+      },
+      "plotAnchor": {
+        "x": -360,
+        "y": 64,
+        "z": -344
+      },
+      "kind": "reserve",
+      "reserveNumber": 1,
+      "hqAnchor": {
+        "x": -378,
+        "y": 64,
+        "z": -344
+      },
+      "hqWorkstationAnchor": {
+        "x": -353,
+        "y": 64,
+        "z": -344
+      }
+    },
+    {
+      "id": "T-01-02",
+      "col": 1,
+      "row": 0,
+      "neighbors": [
+        "T-01-01",
+        "T-01-03",
+        "T-02-02"
+      ],
+      "bounds": {
+        "minX": -336,
+        "maxX": -289,
+        "minZ": -368,
+        "maxZ": -321
+      },
+      "plotAnchor": {
+        "x": -312,
+        "y": 64,
+        "z": -344
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-01-03",
+      "col": 2,
+      "row": 0,
+      "neighbors": [
+        "T-01-02",
+        "T-01-04",
+        "T-02-03"
+      ],
+      "bounds": {
+        "minX": -288,
+        "maxX": -241,
+        "minZ": -368,
+        "maxZ": -321
+      },
+      "plotAnchor": {
+        "x": -264,
+        "y": 64,
+        "z": -344
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-01-04",
+      "col": 3,
+      "row": 0,
+      "neighbors": [
+        "T-01-03",
+        "T-01-05",
+        "T-02-04"
+      ],
+      "bounds": {
+        "minX": -240,
+        "maxX": -193,
+        "minZ": -368,
+        "maxZ": -321
+      },
+      "plotAnchor": {
+        "x": -216,
+        "y": 64,
+        "z": -344
+      },
+      "kind": "reserve",
+      "reserveNumber": 11,
+      "hqAnchor": {
+        "x": -234,
+        "y": 64,
+        "z": -344
+      },
+      "hqWorkstationAnchor": {
+        "x": -209,
+        "y": 64,
+        "z": -344
+      }
+    },
+    {
+      "id": "T-01-05",
+      "col": 4,
+      "row": 0,
+      "neighbors": [
+        "T-01-04",
+        "T-01-06",
+        "T-02-05"
+      ],
+      "bounds": {
+        "minX": -192,
+        "maxX": -145,
+        "minZ": -368,
+        "maxZ": -321
+      },
+      "plotAnchor": {
+        "x": -168,
+        "y": 64,
+        "z": -344
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-01-06",
+      "col": 5,
+      "row": 0,
+      "neighbors": [
+        "T-01-05",
+        "T-01-07",
+        "T-02-06"
+      ],
+      "bounds": {
+        "minX": -144,
+        "maxX": -97,
+        "minZ": -368,
+        "maxZ": -321
+      },
+      "plotAnchor": {
+        "x": -120,
+        "y": 64,
+        "z": -344
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-01-07",
+      "col": 6,
+      "row": 0,
+      "neighbors": [
+        "T-01-06",
+        "T-01-08",
+        "T-02-07"
+      ],
+      "bounds": {
+        "minX": -96,
+        "maxX": -49,
+        "minZ": -368,
+        "maxZ": -321
+      },
+      "plotAnchor": {
+        "x": -72,
+        "y": 64,
+        "z": -344
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-01-08",
+      "col": 7,
+      "row": 0,
+      "neighbors": [
+        "T-01-07",
+        "T-01-09",
+        "T-02-08"
+      ],
+      "bounds": {
+        "minX": -48,
+        "maxX": -1,
+        "minZ": -368,
+        "maxZ": -321
+      },
+      "plotAnchor": {
+        "x": -24,
+        "y": 64,
+        "z": -344
+      },
+      "kind": "reserve",
+      "reserveNumber": 5,
+      "hqAnchor": {
+        "x": -42,
+        "y": 64,
+        "z": -344
+      },
+      "hqWorkstationAnchor": {
+        "x": -17,
+        "y": 64,
+        "z": -344
+      }
+    },
+    {
+      "id": "T-01-09",
+      "col": 8,
+      "row": 0,
+      "neighbors": [
+        "T-01-08",
+        "T-01-10",
+        "T-02-09"
+      ],
+      "bounds": {
+        "minX": 0,
+        "maxX": 47,
+        "minZ": -368,
+        "maxZ": -321
+      },
+      "plotAnchor": {
+        "x": 24,
+        "y": 64,
+        "z": -344
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-01-10",
+      "col": 9,
+      "row": 0,
+      "neighbors": [
+        "T-01-09",
+        "T-01-11",
+        "T-02-10"
+      ],
+      "bounds": {
+        "minX": 48,
+        "maxX": 95,
+        "minZ": -368,
+        "maxZ": -321
+      },
+      "plotAnchor": {
+        "x": 72,
+        "y": 64,
+        "z": -344
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-01-11",
+      "col": 10,
+      "row": 0,
+      "neighbors": [
+        "T-01-10",
+        "T-01-12",
+        "T-02-11"
+      ],
+      "bounds": {
+        "minX": 96,
+        "maxX": 143,
+        "minZ": -368,
+        "maxZ": -321
+      },
+      "plotAnchor": {
+        "x": 120,
+        "y": 64,
+        "z": -344
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-01-12",
+      "col": 11,
+      "row": 0,
+      "neighbors": [
+        "T-01-11",
+        "T-01-13",
+        "T-02-12"
+      ],
+      "bounds": {
+        "minX": 144,
+        "maxX": 191,
+        "minZ": -368,
+        "maxZ": -321
+      },
+      "plotAnchor": {
+        "x": 168,
+        "y": 64,
+        "z": -344
+      },
+      "kind": "reserve",
+      "reserveNumber": 9,
+      "hqAnchor": {
+        "x": 150,
+        "y": 64,
+        "z": -344
+      },
+      "hqWorkstationAnchor": {
+        "x": 175,
+        "y": 64,
+        "z": -344
+      }
+    },
+    {
+      "id": "T-01-13",
+      "col": 12,
+      "row": 0,
+      "neighbors": [
+        "T-01-12",
+        "T-01-14",
+        "T-02-13"
+      ],
+      "bounds": {
+        "minX": 192,
+        "maxX": 239,
+        "minZ": -368,
+        "maxZ": -321
+      },
+      "plotAnchor": {
+        "x": 216,
+        "y": 64,
+        "z": -344
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-01-14",
+      "col": 13,
+      "row": 0,
+      "neighbors": [
+        "T-01-13",
+        "T-01-15",
+        "T-02-14"
+      ],
+      "bounds": {
+        "minX": 240,
+        "maxX": 287,
+        "minZ": -368,
+        "maxZ": -321
+      },
+      "plotAnchor": {
+        "x": 264,
+        "y": 64,
+        "z": -344
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-01-15",
+      "col": 14,
+      "row": 0,
+      "neighbors": [
+        "T-01-14",
+        "T-01-16",
+        "T-02-15"
+      ],
+      "bounds": {
+        "minX": 288,
+        "maxX": 335,
+        "minZ": -368,
+        "maxZ": -321
+      },
+      "plotAnchor": {
+        "x": 312,
+        "y": 64,
+        "z": -344
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-01-16",
+      "col": 15,
+      "row": 0,
+      "neighbors": [
+        "T-01-15",
+        "T-02-16"
+      ],
+      "bounds": {
+        "minX": 336,
+        "maxX": 383,
+        "minZ": -368,
+        "maxZ": -321
+      },
+      "plotAnchor": {
+        "x": 360,
+        "y": 64,
+        "z": -344
+      },
+      "kind": "reserve",
+      "reserveNumber": 3,
+      "hqAnchor": {
+        "x": 342,
+        "y": 64,
+        "z": -344
+      },
+      "hqWorkstationAnchor": {
+        "x": 367,
+        "y": 64,
+        "z": -344
+      }
+    },
+    {
+      "id": "T-02-01",
+      "col": 0,
+      "row": 1,
+      "neighbors": [
+        "T-01-01",
+        "T-02-02",
+        "T-03-01"
+      ],
+      "bounds": {
+        "minX": -384,
+        "maxX": -337,
+        "minZ": -320,
+        "maxZ": -273
+      },
+      "plotAnchor": {
+        "x": -360,
+        "y": 64,
+        "z": -296
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-02-02",
+      "col": 1,
+      "row": 1,
+      "neighbors": [
+        "T-01-02",
+        "T-02-01",
+        "T-02-03",
+        "T-03-02"
+      ],
+      "bounds": {
+        "minX": -336,
+        "maxX": -289,
+        "minZ": -320,
+        "maxZ": -273
+      },
+      "plotAnchor": {
+        "x": -312,
+        "y": 64,
+        "z": -296
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-02-03",
+      "col": 2,
+      "row": 1,
+      "neighbors": [
+        "T-01-03",
+        "T-02-02",
+        "T-02-04",
+        "T-03-03"
+      ],
+      "bounds": {
+        "minX": -288,
+        "maxX": -241,
+        "minZ": -320,
+        "maxZ": -273
+      },
+      "plotAnchor": {
+        "x": -264,
+        "y": 64,
+        "z": -296
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-02-04",
+      "col": 3,
+      "row": 1,
+      "neighbors": [
+        "T-01-04",
+        "T-02-03",
+        "T-02-05",
+        "T-03-04"
+      ],
+      "bounds": {
+        "minX": -240,
+        "maxX": -193,
+        "minZ": -320,
+        "maxZ": -273
+      },
+      "plotAnchor": {
+        "x": -216,
+        "y": 64,
+        "z": -296
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-02-05",
+      "col": 4,
+      "row": 1,
+      "neighbors": [
+        "T-01-05",
+        "T-02-04",
+        "T-02-06",
+        "T-03-05"
+      ],
+      "bounds": {
+        "minX": -192,
+        "maxX": -145,
+        "minZ": -320,
+        "maxZ": -273
+      },
+      "plotAnchor": {
+        "x": -168,
+        "y": 64,
+        "z": -296
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-02-06",
+      "col": 5,
+      "row": 1,
+      "neighbors": [
+        "T-01-06",
+        "T-02-05",
+        "T-02-07",
+        "T-03-06"
+      ],
+      "bounds": {
+        "minX": -144,
+        "maxX": -97,
+        "minZ": -320,
+        "maxZ": -273
+      },
+      "plotAnchor": {
+        "x": -120,
+        "y": 64,
+        "z": -296
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-02-07",
+      "col": 6,
+      "row": 1,
+      "neighbors": [
+        "T-01-07",
+        "T-02-06",
+        "T-02-08",
+        "T-03-07"
+      ],
+      "bounds": {
+        "minX": -96,
+        "maxX": -49,
+        "minZ": -320,
+        "maxZ": -273
+      },
+      "plotAnchor": {
+        "x": -72,
+        "y": 64,
+        "z": -296
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-02-08",
+      "col": 7,
+      "row": 1,
+      "neighbors": [
+        "T-01-08",
+        "T-02-07",
+        "T-02-09",
+        "T-03-08"
+      ],
+      "bounds": {
+        "minX": -48,
+        "maxX": -1,
+        "minZ": -320,
+        "maxZ": -273
+      },
+      "plotAnchor": {
+        "x": -24,
+        "y": 64,
+        "z": -296
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-02-09",
+      "col": 8,
+      "row": 1,
+      "neighbors": [
+        "T-01-09",
+        "T-02-08",
+        "T-02-10",
+        "T-03-09"
+      ],
+      "bounds": {
+        "minX": 0,
+        "maxX": 47,
+        "minZ": -320,
+        "maxZ": -273
+      },
+      "plotAnchor": {
+        "x": 24,
+        "y": 64,
+        "z": -296
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-02-10",
+      "col": 9,
+      "row": 1,
+      "neighbors": [
+        "T-01-10",
+        "T-02-09",
+        "T-02-11",
+        "T-03-10"
+      ],
+      "bounds": {
+        "minX": 48,
+        "maxX": 95,
+        "minZ": -320,
+        "maxZ": -273
+      },
+      "plotAnchor": {
+        "x": 72,
+        "y": 64,
+        "z": -296
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-02-11",
+      "col": 10,
+      "row": 1,
+      "neighbors": [
+        "T-01-11",
+        "T-02-10",
+        "T-02-12",
+        "T-03-11"
+      ],
+      "bounds": {
+        "minX": 96,
+        "maxX": 143,
+        "minZ": -320,
+        "maxZ": -273
+      },
+      "plotAnchor": {
+        "x": 120,
+        "y": 64,
+        "z": -296
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-02-12",
+      "col": 11,
+      "row": 1,
+      "neighbors": [
+        "T-01-12",
+        "T-02-11",
+        "T-02-13",
+        "T-03-12"
+      ],
+      "bounds": {
+        "minX": 144,
+        "maxX": 191,
+        "minZ": -320,
+        "maxZ": -273
+      },
+      "plotAnchor": {
+        "x": 168,
+        "y": 64,
+        "z": -296
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-02-13",
+      "col": 12,
+      "row": 1,
+      "neighbors": [
+        "T-01-13",
+        "T-02-12",
+        "T-02-14",
+        "T-03-13"
+      ],
+      "bounds": {
+        "minX": 192,
+        "maxX": 239,
+        "minZ": -320,
+        "maxZ": -273
+      },
+      "plotAnchor": {
+        "x": 216,
+        "y": 64,
+        "z": -296
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-02-14",
+      "col": 13,
+      "row": 1,
+      "neighbors": [
+        "T-01-14",
+        "T-02-13",
+        "T-02-15",
+        "T-03-14"
+      ],
+      "bounds": {
+        "minX": 240,
+        "maxX": 287,
+        "minZ": -320,
+        "maxZ": -273
+      },
+      "plotAnchor": {
+        "x": 264,
+        "y": 64,
+        "z": -296
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-02-15",
+      "col": 14,
+      "row": 1,
+      "neighbors": [
+        "T-01-15",
+        "T-02-14",
+        "T-02-16",
+        "T-03-15"
+      ],
+      "bounds": {
+        "minX": 288,
+        "maxX": 335,
+        "minZ": -320,
+        "maxZ": -273
+      },
+      "plotAnchor": {
+        "x": 312,
+        "y": 64,
+        "z": -296
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-02-16",
+      "col": 15,
+      "row": 1,
+      "neighbors": [
+        "T-01-16",
+        "T-02-15",
+        "T-03-16"
+      ],
+      "bounds": {
+        "minX": 336,
+        "maxX": 383,
+        "minZ": -320,
+        "maxZ": -273
+      },
+      "plotAnchor": {
+        "x": 360,
+        "y": 64,
+        "z": -296
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-03-01",
+      "col": 0,
+      "row": 2,
+      "neighbors": [
+        "T-02-01",
+        "T-03-02",
+        "T-04-01"
+      ],
+      "bounds": {
+        "minX": -384,
+        "maxX": -337,
+        "minZ": -272,
+        "maxZ": -225
+      },
+      "plotAnchor": {
+        "x": -360,
+        "y": 64,
+        "z": -248
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-03-02",
+      "col": 1,
+      "row": 2,
+      "neighbors": [
+        "T-02-02",
+        "T-03-01",
+        "T-03-03",
+        "T-04-02"
+      ],
+      "bounds": {
+        "minX": -336,
+        "maxX": -289,
+        "minZ": -272,
+        "maxZ": -225
+      },
+      "plotAnchor": {
+        "x": -312,
+        "y": 64,
+        "z": -248
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-03-03",
+      "col": 2,
+      "row": 2,
+      "neighbors": [
+        "T-02-03",
+        "T-03-02",
+        "T-03-04",
+        "T-04-03"
+      ],
+      "bounds": {
+        "minX": -288,
+        "maxX": -241,
+        "minZ": -272,
+        "maxZ": -225
+      },
+      "plotAnchor": {
+        "x": -264,
+        "y": 64,
+        "z": -248
+      },
+      "kind": "landmark",
+      "landmarkId": "athletics_academy"
+    },
+    {
+      "id": "T-03-04",
+      "col": 3,
+      "row": 2,
+      "neighbors": [
+        "T-02-04",
+        "T-03-03",
+        "T-03-05",
+        "T-04-04"
+      ],
+      "bounds": {
+        "minX": -240,
+        "maxX": -193,
+        "minZ": -272,
+        "maxZ": -225
+      },
+      "plotAnchor": {
+        "x": -216,
+        "y": 64,
+        "z": -248
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-03-05",
+      "col": 4,
+      "row": 2,
+      "neighbors": [
+        "T-02-05",
+        "T-03-04",
+        "T-03-06",
+        "T-04-05"
+      ],
+      "bounds": {
+        "minX": -192,
+        "maxX": -145,
+        "minZ": -272,
+        "maxZ": -225
+      },
+      "plotAnchor": {
+        "x": -168,
+        "y": 64,
+        "z": -248
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-03-06",
+      "col": 5,
+      "row": 2,
+      "neighbors": [
+        "T-02-06",
+        "T-03-05",
+        "T-03-07",
+        "T-04-06"
+      ],
+      "bounds": {
+        "minX": -144,
+        "maxX": -97,
+        "minZ": -272,
+        "maxZ": -225
+      },
+      "plotAnchor": {
+        "x": -120,
+        "y": 64,
+        "z": -248
+      },
+      "kind": "reserve",
+      "reserveNumber": 17,
+      "hqAnchor": {
+        "x": -138,
+        "y": 64,
+        "z": -248
+      },
+      "hqWorkstationAnchor": {
+        "x": -113,
+        "y": 64,
+        "z": -248
+      }
+    },
+    {
+      "id": "T-03-07",
+      "col": 6,
+      "row": 2,
+      "neighbors": [
+        "T-02-07",
+        "T-03-06",
+        "T-03-08",
+        "T-04-07"
+      ],
+      "bounds": {
+        "minX": -96,
+        "maxX": -49,
+        "minZ": -272,
+        "maxZ": -225
+      },
+      "plotAnchor": {
+        "x": -72,
+        "y": 64,
+        "z": -248
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-03-08",
+      "col": 7,
+      "row": 2,
+      "neighbors": [
+        "T-02-08",
+        "T-03-07",
+        "T-03-09",
+        "T-04-08"
+      ],
+      "bounds": {
+        "minX": -48,
+        "maxX": -1,
+        "minZ": -272,
+        "maxZ": -225
+      },
+      "plotAnchor": {
+        "x": -24,
+        "y": 64,
+        "z": -248
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-03-09",
+      "col": 8,
+      "row": 2,
+      "neighbors": [
+        "T-02-09",
+        "T-03-08",
+        "T-03-10",
+        "T-04-09"
+      ],
+      "bounds": {
+        "minX": 0,
+        "maxX": 47,
+        "minZ": -272,
+        "maxZ": -225
+      },
+      "plotAnchor": {
+        "x": 24,
+        "y": 64,
+        "z": -248
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-03-10",
+      "col": 9,
+      "row": 2,
+      "neighbors": [
+        "T-02-10",
+        "T-03-09",
+        "T-03-11",
+        "T-04-10"
+      ],
+      "bounds": {
+        "minX": 48,
+        "maxX": 95,
+        "minZ": -272,
+        "maxZ": -225
+      },
+      "plotAnchor": {
+        "x": 72,
+        "y": 64,
+        "z": -248
+      },
+      "kind": "reserve",
+      "reserveNumber": 18,
+      "hqAnchor": {
+        "x": 54,
+        "y": 64,
+        "z": -248
+      },
+      "hqWorkstationAnchor": {
+        "x": 79,
+        "y": 64,
+        "z": -248
+      }
+    },
+    {
+      "id": "T-03-11",
+      "col": 10,
+      "row": 2,
+      "neighbors": [
+        "T-02-11",
+        "T-03-10",
+        "T-03-12",
+        "T-04-11"
+      ],
+      "bounds": {
+        "minX": 96,
+        "maxX": 143,
+        "minZ": -272,
+        "maxZ": -225
+      },
+      "plotAnchor": {
+        "x": 120,
+        "y": 64,
+        "z": -248
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-03-12",
+      "col": 11,
+      "row": 2,
+      "neighbors": [
+        "T-02-12",
+        "T-03-11",
+        "T-03-13",
+        "T-04-12"
+      ],
+      "bounds": {
+        "minX": 144,
+        "maxX": 191,
+        "minZ": -272,
+        "maxZ": -225
+      },
+      "plotAnchor": {
+        "x": 168,
+        "y": 64,
+        "z": -248
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-03-13",
+      "col": 12,
+      "row": 2,
+      "neighbors": [
+        "T-02-13",
+        "T-03-12",
+        "T-03-14",
+        "T-04-13"
+      ],
+      "bounds": {
+        "minX": 192,
+        "maxX": 239,
+        "minZ": -272,
+        "maxZ": -225
+      },
+      "plotAnchor": {
+        "x": 216,
+        "y": 64,
+        "z": -248
+      },
+      "kind": "landmark",
+      "landmarkId": "research_archive"
+    },
+    {
+      "id": "T-03-14",
+      "col": 13,
+      "row": 2,
+      "neighbors": [
+        "T-02-14",
+        "T-03-13",
+        "T-03-15",
+        "T-04-14"
+      ],
+      "bounds": {
+        "minX": 240,
+        "maxX": 287,
+        "minZ": -272,
+        "maxZ": -225
+      },
+      "plotAnchor": {
+        "x": 264,
+        "y": 64,
+        "z": -248
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-03-15",
+      "col": 14,
+      "row": 2,
+      "neighbors": [
+        "T-02-15",
+        "T-03-14",
+        "T-03-16",
+        "T-04-15"
+      ],
+      "bounds": {
+        "minX": 288,
+        "maxX": 335,
+        "minZ": -272,
+        "maxZ": -225
+      },
+      "plotAnchor": {
+        "x": 312,
+        "y": 64,
+        "z": -248
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-03-16",
+      "col": 15,
+      "row": 2,
+      "neighbors": [
+        "T-02-16",
+        "T-03-15",
+        "T-04-16"
+      ],
+      "bounds": {
+        "minX": 336,
+        "maxX": 383,
+        "minZ": -272,
+        "maxZ": -225
+      },
+      "plotAnchor": {
+        "x": 360,
+        "y": 64,
+        "z": -248
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-04-01",
+      "col": 0,
+      "row": 3,
+      "neighbors": [
+        "T-03-01",
+        "T-04-02",
+        "T-05-01"
+      ],
+      "bounds": {
+        "minX": -384,
+        "maxX": -337,
+        "minZ": -224,
+        "maxZ": -177
+      },
+      "plotAnchor": {
+        "x": -360,
+        "y": 64,
+        "z": -200
+      },
+      "kind": "reserve",
+      "reserveNumber": 12,
+      "hqAnchor": {
+        "x": -378,
+        "y": 64,
+        "z": -200
+      },
+      "hqWorkstationAnchor": {
+        "x": -353,
+        "y": 64,
+        "z": -200
+      }
+    },
+    {
+      "id": "T-04-02",
+      "col": 1,
+      "row": 3,
+      "neighbors": [
+        "T-03-02",
+        "T-04-01",
+        "T-04-03",
+        "T-05-02"
+      ],
+      "bounds": {
+        "minX": -336,
+        "maxX": -289,
+        "minZ": -224,
+        "maxZ": -177
+      },
+      "plotAnchor": {
+        "x": -312,
+        "y": 64,
+        "z": -200
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-04-03",
+      "col": 2,
+      "row": 3,
+      "neighbors": [
+        "T-03-03",
+        "T-04-02",
+        "T-04-04",
+        "T-05-03"
+      ],
+      "bounds": {
+        "minX": -288,
+        "maxX": -241,
+        "minZ": -224,
+        "maxZ": -177
+      },
+      "plotAnchor": {
+        "x": -264,
+        "y": 64,
+        "z": -200
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-04-04",
+      "col": 3,
+      "row": 3,
+      "neighbors": [
+        "T-03-04",
+        "T-04-03",
+        "T-04-05",
+        "T-05-04"
+      ],
+      "bounds": {
+        "minX": -240,
+        "maxX": -193,
+        "minZ": -224,
+        "maxZ": -177
+      },
+      "plotAnchor": {
+        "x": -216,
+        "y": 64,
+        "z": -200
+      },
+      "kind": "reserve",
+      "reserveNumber": 27,
+      "hqAnchor": {
+        "x": -234,
+        "y": 64,
+        "z": -200
+      },
+      "hqWorkstationAnchor": {
+        "x": -209,
+        "y": 64,
+        "z": -200
+      }
+    },
+    {
+      "id": "T-04-05",
+      "col": 4,
+      "row": 3,
+      "neighbors": [
+        "T-03-05",
+        "T-04-04",
+        "T-04-06",
+        "T-05-05"
+      ],
+      "bounds": {
+        "minX": -192,
+        "maxX": -145,
+        "minZ": -224,
+        "maxZ": -177
+      },
+      "plotAnchor": {
+        "x": -168,
+        "y": 64,
+        "z": -200
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-04-06",
+      "col": 5,
+      "row": 3,
+      "neighbors": [
+        "T-03-06",
+        "T-04-05",
+        "T-04-07",
+        "T-05-06"
+      ],
+      "bounds": {
+        "minX": -144,
+        "maxX": -97,
+        "minZ": -224,
+        "maxZ": -177
+      },
+      "plotAnchor": {
+        "x": -120,
+        "y": 64,
+        "z": -200
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-04-07",
+      "col": 6,
+      "row": 3,
+      "neighbors": [
+        "T-03-07",
+        "T-04-06",
+        "T-04-08",
+        "T-05-07"
+      ],
+      "bounds": {
+        "minX": -96,
+        "maxX": -49,
+        "minZ": -224,
+        "maxZ": -177
+      },
+      "plotAnchor": {
+        "x": -72,
+        "y": 64,
+        "z": -200
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-04-08",
+      "col": 7,
+      "row": 3,
+      "neighbors": [
+        "T-03-08",
+        "T-04-07",
+        "T-04-09",
+        "T-05-08"
+      ],
+      "bounds": {
+        "minX": -48,
+        "maxX": -1,
+        "minZ": -224,
+        "maxZ": -177
+      },
+      "plotAnchor": {
+        "x": -24,
+        "y": 64,
+        "z": -200
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-04-09",
+      "col": 8,
+      "row": 3,
+      "neighbors": [
+        "T-03-09",
+        "T-04-08",
+        "T-04-10",
+        "T-05-09"
+      ],
+      "bounds": {
+        "minX": 0,
+        "maxX": 47,
+        "minZ": -224,
+        "maxZ": -177
+      },
+      "plotAnchor": {
+        "x": 24,
+        "y": 64,
+        "z": -200
+      },
+      "kind": "landmark",
+      "landmarkId": "master_builders_guild"
+    },
+    {
+      "id": "T-04-10",
+      "col": 9,
+      "row": 3,
+      "neighbors": [
+        "T-03-10",
+        "T-04-09",
+        "T-04-11",
+        "T-05-10"
+      ],
+      "bounds": {
+        "minX": 48,
+        "maxX": 95,
+        "minZ": -224,
+        "maxZ": -177
+      },
+      "plotAnchor": {
+        "x": 72,
+        "y": 64,
+        "z": -200
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-04-11",
+      "col": 10,
+      "row": 3,
+      "neighbors": [
+        "T-03-11",
+        "T-04-10",
+        "T-04-12",
+        "T-05-11"
+      ],
+      "bounds": {
+        "minX": 96,
+        "maxX": 143,
+        "minZ": -224,
+        "maxZ": -177
+      },
+      "plotAnchor": {
+        "x": 120,
+        "y": 64,
+        "z": -200
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-04-12",
+      "col": 11,
+      "row": 3,
+      "neighbors": [
+        "T-03-12",
+        "T-04-11",
+        "T-04-13",
+        "T-05-12"
+      ],
+      "bounds": {
+        "minX": 144,
+        "maxX": 191,
+        "minZ": -224,
+        "maxZ": -177
+      },
+      "plotAnchor": {
+        "x": 168,
+        "y": 64,
+        "z": -200
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-04-13",
+      "col": 12,
+      "row": 3,
+      "neighbors": [
+        "T-03-13",
+        "T-04-12",
+        "T-04-14",
+        "T-05-13"
+      ],
+      "bounds": {
+        "minX": 192,
+        "maxX": 239,
+        "minZ": -224,
+        "maxZ": -177
+      },
+      "plotAnchor": {
+        "x": 216,
+        "y": 64,
+        "z": -200
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-04-14",
+      "col": 13,
+      "row": 3,
+      "neighbors": [
+        "T-03-14",
+        "T-04-13",
+        "T-04-15",
+        "T-05-14"
+      ],
+      "bounds": {
+        "minX": 240,
+        "maxX": 287,
+        "minZ": -224,
+        "maxZ": -177
+      },
+      "plotAnchor": {
+        "x": 264,
+        "y": 64,
+        "z": -200
+      },
+      "kind": "reserve",
+      "reserveNumber": 13,
+      "hqAnchor": {
+        "x": 246,
+        "y": 64,
+        "z": -200
+      },
+      "hqWorkstationAnchor": {
+        "x": 271,
+        "y": 64,
+        "z": -200
+      }
+    },
+    {
+      "id": "T-04-15",
+      "col": 14,
+      "row": 3,
+      "neighbors": [
+        "T-03-15",
+        "T-04-14",
+        "T-04-16",
+        "T-05-15"
+      ],
+      "bounds": {
+        "minX": 288,
+        "maxX": 335,
+        "minZ": -224,
+        "maxZ": -177
+      },
+      "plotAnchor": {
+        "x": 312,
+        "y": 64,
+        "z": -200
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-04-16",
+      "col": 15,
+      "row": 3,
+      "neighbors": [
+        "T-03-16",
+        "T-04-15",
+        "T-05-16"
+      ],
+      "bounds": {
+        "minX": 336,
+        "maxX": 383,
+        "minZ": -224,
+        "maxZ": -177
+      },
+      "plotAnchor": {
+        "x": 360,
+        "y": 64,
+        "z": -200
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-05-01",
+      "col": 0,
+      "row": 4,
+      "neighbors": [
+        "T-04-01",
+        "T-05-02",
+        "T-06-01"
+      ],
+      "bounds": {
+        "minX": -384,
+        "maxX": -337,
+        "minZ": -176,
+        "maxZ": -129
+      },
+      "plotAnchor": {
+        "x": -360,
+        "y": 64,
+        "z": -152
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-05-02",
+      "col": 1,
+      "row": 4,
+      "neighbors": [
+        "T-04-02",
+        "T-05-01",
+        "T-05-03",
+        "T-06-02"
+      ],
+      "bounds": {
+        "minX": -336,
+        "maxX": -289,
+        "minZ": -176,
+        "maxZ": -129
+      },
+      "plotAnchor": {
+        "x": -312,
+        "y": 64,
+        "z": -152
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-05-03",
+      "col": 2,
+      "row": 4,
+      "neighbors": [
+        "T-04-03",
+        "T-05-02",
+        "T-05-04",
+        "T-06-03"
+      ],
+      "bounds": {
+        "minX": -288,
+        "maxX": -241,
+        "minZ": -176,
+        "maxZ": -129
+      },
+      "plotAnchor": {
+        "x": -264,
+        "y": 64,
+        "z": -152
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-05-04",
+      "col": 3,
+      "row": 4,
+      "neighbors": [
+        "T-04-04",
+        "T-05-03",
+        "T-05-05",
+        "T-06-04"
+      ],
+      "bounds": {
+        "minX": -240,
+        "maxX": -193,
+        "minZ": -176,
+        "maxZ": -129
+      },
+      "plotAnchor": {
+        "x": -216,
+        "y": 64,
+        "z": -152
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-05-05",
+      "col": 4,
+      "row": 4,
+      "neighbors": [
+        "T-04-05",
+        "T-05-04",
+        "T-05-06",
+        "T-06-05"
+      ],
+      "bounds": {
+        "minX": -192,
+        "maxX": -145,
+        "minZ": -176,
+        "maxZ": -129
+      },
+      "plotAnchor": {
+        "x": -168,
+        "y": 64,
+        "z": -152
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-05-06",
+      "col": 5,
+      "row": 4,
+      "neighbors": [
+        "T-04-06",
+        "T-05-05",
+        "T-05-07",
+        "T-06-06"
+      ],
+      "bounds": {
+        "minX": -144,
+        "maxX": -97,
+        "minZ": -176,
+        "maxZ": -129
+      },
+      "plotAnchor": {
+        "x": -120,
+        "y": 64,
+        "z": -152
+      },
+      "kind": "reserve",
+      "reserveNumber": 32,
+      "hqAnchor": {
+        "x": -138,
+        "y": 64,
+        "z": -152
+      },
+      "hqWorkstationAnchor": {
+        "x": -113,
+        "y": 64,
+        "z": -152
+      }
+    },
+    {
+      "id": "T-05-07",
+      "col": 6,
+      "row": 4,
+      "neighbors": [
+        "T-04-07",
+        "T-05-06",
+        "T-05-08",
+        "T-06-07"
+      ],
+      "bounds": {
+        "minX": -96,
+        "maxX": -49,
+        "minZ": -176,
+        "maxZ": -129
+      },
+      "plotAnchor": {
+        "x": -72,
+        "y": 64,
+        "z": -152
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-05-08",
+      "col": 7,
+      "row": 4,
+      "neighbors": [
+        "T-04-08",
+        "T-05-07",
+        "T-05-09",
+        "T-06-08"
+      ],
+      "bounds": {
+        "minX": -48,
+        "maxX": -1,
+        "minZ": -176,
+        "maxZ": -129
+      },
+      "plotAnchor": {
+        "x": -24,
+        "y": 64,
+        "z": -152
+      },
+      "kind": "reserve",
+      "reserveNumber": 25,
+      "hqAnchor": {
+        "x": -42,
+        "y": 64,
+        "z": -152
+      },
+      "hqWorkstationAnchor": {
+        "x": -17,
+        "y": 64,
+        "z": -152
+      }
+    },
+    {
+      "id": "T-05-09",
+      "col": 8,
+      "row": 4,
+      "neighbors": [
+        "T-04-09",
+        "T-05-08",
+        "T-05-10",
+        "T-06-09"
+      ],
+      "bounds": {
+        "minX": 0,
+        "maxX": 47,
+        "minZ": -176,
+        "maxZ": -129
+      },
+      "plotAnchor": {
+        "x": 24,
+        "y": 64,
+        "z": -152
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-05-10",
+      "col": 9,
+      "row": 4,
+      "neighbors": [
+        "T-04-10",
+        "T-05-09",
+        "T-05-11",
+        "T-06-10"
+      ],
+      "bounds": {
+        "minX": 48,
+        "maxX": 95,
+        "minZ": -176,
+        "maxZ": -129
+      },
+      "plotAnchor": {
+        "x": 72,
+        "y": 64,
+        "z": -152
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-05-11",
+      "col": 10,
+      "row": 4,
+      "neighbors": [
+        "T-04-11",
+        "T-05-10",
+        "T-05-12",
+        "T-06-11"
+      ],
+      "bounds": {
+        "minX": 96,
+        "maxX": 143,
+        "minZ": -176,
+        "maxZ": -129
+      },
+      "plotAnchor": {
+        "x": 120,
+        "y": 64,
+        "z": -152
+      },
+      "kind": "reserve",
+      "reserveNumber": 30,
+      "hqAnchor": {
+        "x": 102,
+        "y": 64,
+        "z": -152
+      },
+      "hqWorkstationAnchor": {
+        "x": 127,
+        "y": 64,
+        "z": -152
+      }
+    },
+    {
+      "id": "T-05-12",
+      "col": 11,
+      "row": 4,
+      "neighbors": [
+        "T-04-12",
+        "T-05-11",
+        "T-05-13",
+        "T-06-12"
+      ],
+      "bounds": {
+        "minX": 144,
+        "maxX": 191,
+        "minZ": -176,
+        "maxZ": -129
+      },
+      "plotAnchor": {
+        "x": 168,
+        "y": 64,
+        "z": -152
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-05-13",
+      "col": 12,
+      "row": 4,
+      "neighbors": [
+        "T-04-13",
+        "T-05-12",
+        "T-05-14",
+        "T-06-13"
+      ],
+      "bounds": {
+        "minX": 192,
+        "maxX": 239,
+        "minZ": -176,
+        "maxZ": -129
+      },
+      "plotAnchor": {
+        "x": 216,
+        "y": 64,
+        "z": -152
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-05-14",
+      "col": 13,
+      "row": 4,
+      "neighbors": [
+        "T-04-14",
+        "T-05-13",
+        "T-05-15",
+        "T-06-14"
+      ],
+      "bounds": {
+        "minX": 240,
+        "maxX": 287,
+        "minZ": -176,
+        "maxZ": -129
+      },
+      "plotAnchor": {
+        "x": 264,
+        "y": 64,
+        "z": -152
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-05-15",
+      "col": 14,
+      "row": 4,
+      "neighbors": [
+        "T-04-15",
+        "T-05-14",
+        "T-05-16",
+        "T-06-15"
+      ],
+      "bounds": {
+        "minX": 288,
+        "maxX": 335,
+        "minZ": -176,
+        "maxZ": -129
+      },
+      "plotAnchor": {
+        "x": 312,
+        "y": 64,
+        "z": -152
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-05-16",
+      "col": 15,
+      "row": 4,
+      "neighbors": [
+        "T-04-16",
+        "T-05-15",
+        "T-06-16"
+      ],
+      "bounds": {
+        "minX": 336,
+        "maxX": 383,
+        "minZ": -176,
+        "maxZ": -129
+      },
+      "plotAnchor": {
+        "x": 360,
+        "y": 64,
+        "z": -152
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-06-01",
+      "col": 0,
+      "row": 5,
+      "neighbors": [
+        "T-05-01",
+        "T-06-02",
+        "T-07-01"
+      ],
+      "bounds": {
+        "minX": -384,
+        "maxX": -337,
+        "minZ": -128,
+        "maxZ": -81
+      },
+      "plotAnchor": {
+        "x": -360,
+        "y": 64,
+        "z": -104
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-06-02",
+      "col": 1,
+      "row": 5,
+      "neighbors": [
+        "T-05-02",
+        "T-06-01",
+        "T-06-03",
+        "T-07-02"
+      ],
+      "bounds": {
+        "minX": -336,
+        "maxX": -289,
+        "minZ": -128,
+        "maxZ": -81
+      },
+      "plotAnchor": {
+        "x": -312,
+        "y": 64,
+        "z": -104
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-06-03",
+      "col": 2,
+      "row": 5,
+      "neighbors": [
+        "T-05-03",
+        "T-06-02",
+        "T-06-04",
+        "T-07-03"
+      ],
+      "bounds": {
+        "minX": -288,
+        "maxX": -241,
+        "minZ": -128,
+        "maxZ": -81
+      },
+      "plotAnchor": {
+        "x": -264,
+        "y": 64,
+        "z": -104
+      },
+      "kind": "reserve",
+      "reserveNumber": 19,
+      "hqAnchor": {
+        "x": -282,
+        "y": 64,
+        "z": -104
+      },
+      "hqWorkstationAnchor": {
+        "x": -257,
+        "y": 64,
+        "z": -104
+      }
+    },
+    {
+      "id": "T-06-04",
+      "col": 3,
+      "row": 5,
+      "neighbors": [
+        "T-05-04",
+        "T-06-03",
+        "T-06-05",
+        "T-07-04"
+      ],
+      "bounds": {
+        "minX": -240,
+        "maxX": -193,
+        "minZ": -128,
+        "maxZ": -81
+      },
+      "plotAnchor": {
+        "x": -216,
+        "y": 64,
+        "z": -104
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-06-05",
+      "col": 4,
+      "row": 5,
+      "neighbors": [
+        "T-05-05",
+        "T-06-04",
+        "T-06-06",
+        "T-07-05"
+      ],
+      "bounds": {
+        "minX": -192,
+        "maxX": -145,
+        "minZ": -128,
+        "maxZ": -81
+      },
+      "plotAnchor": {
+        "x": -168,
+        "y": 64,
+        "z": -104
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-06-06",
+      "col": 5,
+      "row": 5,
+      "neighbors": [
+        "T-05-06",
+        "T-06-05",
+        "T-06-07",
+        "T-07-06"
+      ],
+      "bounds": {
+        "minX": -144,
+        "maxX": -97,
+        "minZ": -128,
+        "maxZ": -81
+      },
+      "plotAnchor": {
+        "x": -120,
+        "y": 64,
+        "z": -104
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-06-07",
+      "col": 6,
+      "row": 5,
+      "neighbors": [
+        "T-05-07",
+        "T-06-06",
+        "T-06-08",
+        "T-07-07"
+      ],
+      "bounds": {
+        "minX": -96,
+        "maxX": -49,
+        "minZ": -128,
+        "maxZ": -81
+      },
+      "plotAnchor": {
+        "x": -72,
+        "y": 64,
+        "z": -104
+      },
+      "kind": "reserve",
+      "reserveNumber": 36,
+      "hqAnchor": {
+        "x": -90,
+        "y": 64,
+        "z": -104
+      },
+      "hqWorkstationAnchor": {
+        "x": -65,
+        "y": 64,
+        "z": -104
+      }
+    },
+    {
+      "id": "T-06-08",
+      "col": 7,
+      "row": 5,
+      "neighbors": [
+        "T-05-08",
+        "T-06-07",
+        "T-06-09",
+        "T-07-08"
+      ],
+      "bounds": {
+        "minX": -48,
+        "maxX": -1,
+        "minZ": -128,
+        "maxZ": -81
+      },
+      "plotAnchor": {
+        "x": -24,
+        "y": 64,
+        "z": -104
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-06-09",
+      "col": 8,
+      "row": 5,
+      "neighbors": [
+        "T-05-09",
+        "T-06-08",
+        "T-06-10",
+        "T-07-09"
+      ],
+      "bounds": {
+        "minX": 0,
+        "maxX": 47,
+        "minZ": -128,
+        "maxZ": -81
+      },
+      "plotAnchor": {
+        "x": 24,
+        "y": 64,
+        "z": -104
+      },
+      "kind": "reserve",
+      "reserveNumber": 37,
+      "hqAnchor": {
+        "x": 6,
+        "y": 64,
+        "z": -104
+      },
+      "hqWorkstationAnchor": {
+        "x": 31,
+        "y": 64,
+        "z": -104
+      }
+    },
+    {
+      "id": "T-06-10",
+      "col": 9,
+      "row": 5,
+      "neighbors": [
+        "T-05-10",
+        "T-06-09",
+        "T-06-11",
+        "T-07-10"
+      ],
+      "bounds": {
+        "minX": 48,
+        "maxX": 95,
+        "minZ": -128,
+        "maxZ": -81
+      },
+      "plotAnchor": {
+        "x": 72,
+        "y": 64,
+        "z": -104
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-06-11",
+      "col": 10,
+      "row": 5,
+      "neighbors": [
+        "T-05-11",
+        "T-06-10",
+        "T-06-12",
+        "T-07-11"
+      ],
+      "bounds": {
+        "minX": 96,
+        "maxX": 143,
+        "minZ": -128,
+        "maxZ": -81
+      },
+      "plotAnchor": {
+        "x": 120,
+        "y": 64,
+        "z": -104
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-06-12",
+      "col": 11,
+      "row": 5,
+      "neighbors": [
+        "T-05-12",
+        "T-06-11",
+        "T-06-13",
+        "T-07-12"
+      ],
+      "bounds": {
+        "minX": 144,
+        "maxX": 191,
+        "minZ": -128,
+        "maxZ": -81
+      },
+      "plotAnchor": {
+        "x": 168,
+        "y": 64,
+        "z": -104
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-06-13",
+      "col": 12,
+      "row": 5,
+      "neighbors": [
+        "T-05-13",
+        "T-06-12",
+        "T-06-14",
+        "T-07-13"
+      ],
+      "bounds": {
+        "minX": 192,
+        "maxX": 239,
+        "minZ": -128,
+        "maxZ": -81
+      },
+      "plotAnchor": {
+        "x": 216,
+        "y": 64,
+        "z": -104
+      },
+      "kind": "reserve",
+      "reserveNumber": 31,
+      "hqAnchor": {
+        "x": 198,
+        "y": 64,
+        "z": -104
+      },
+      "hqWorkstationAnchor": {
+        "x": 223,
+        "y": 64,
+        "z": -104
+      }
+    },
+    {
+      "id": "T-06-14",
+      "col": 13,
+      "row": 5,
+      "neighbors": [
+        "T-05-14",
+        "T-06-13",
+        "T-06-15",
+        "T-07-14"
+      ],
+      "bounds": {
+        "minX": 240,
+        "maxX": 287,
+        "minZ": -128,
+        "maxZ": -81
+      },
+      "plotAnchor": {
+        "x": 264,
+        "y": 64,
+        "z": -104
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-06-15",
+      "col": 14,
+      "row": 5,
+      "neighbors": [
+        "T-05-15",
+        "T-06-14",
+        "T-06-16",
+        "T-07-15"
+      ],
+      "bounds": {
+        "minX": 288,
+        "maxX": 335,
+        "minZ": -128,
+        "maxZ": -81
+      },
+      "plotAnchor": {
+        "x": 312,
+        "y": 64,
+        "z": -104
+      },
+      "kind": "reserve",
+      "reserveNumber": 21,
+      "hqAnchor": {
+        "x": 294,
+        "y": 64,
+        "z": -104
+      },
+      "hqWorkstationAnchor": {
+        "x": 319,
+        "y": 64,
+        "z": -104
+      }
+    },
+    {
+      "id": "T-06-16",
+      "col": 15,
+      "row": 5,
+      "neighbors": [
+        "T-05-16",
+        "T-06-15",
+        "T-07-16"
+      ],
+      "bounds": {
+        "minX": 336,
+        "maxX": 383,
+        "minZ": -128,
+        "maxZ": -81
+      },
+      "plotAnchor": {
+        "x": 360,
+        "y": 64,
+        "z": -104
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-07-01",
+      "col": 0,
+      "row": 6,
+      "neighbors": [
+        "T-06-01",
+        "T-07-02",
+        "T-08-01"
+      ],
+      "bounds": {
+        "minX": -384,
+        "maxX": -337,
+        "minZ": -80,
+        "maxZ": -33
+      },
+      "plotAnchor": {
+        "x": -360,
+        "y": 64,
+        "z": -56
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-07-02",
+      "col": 1,
+      "row": 6,
+      "neighbors": [
+        "T-06-02",
+        "T-07-01",
+        "T-07-03",
+        "T-08-02"
+      ],
+      "bounds": {
+        "minX": -336,
+        "maxX": -289,
+        "minZ": -80,
+        "maxZ": -33
+      },
+      "plotAnchor": {
+        "x": -312,
+        "y": 64,
+        "z": -56
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-07-03",
+      "col": 2,
+      "row": 6,
+      "neighbors": [
+        "T-06-03",
+        "T-07-02",
+        "T-07-04",
+        "T-08-03"
+      ],
+      "bounds": {
+        "minX": -288,
+        "maxX": -241,
+        "minZ": -80,
+        "maxZ": -33
+      },
+      "plotAnchor": {
+        "x": -264,
+        "y": 64,
+        "z": -56
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-07-04",
+      "col": 3,
+      "row": 6,
+      "neighbors": [
+        "T-06-04",
+        "T-07-03",
+        "T-07-05",
+        "T-08-04"
+      ],
+      "bounds": {
+        "minX": -240,
+        "maxX": -193,
+        "minZ": -80,
+        "maxZ": -33
+      },
+      "plotAnchor": {
+        "x": -216,
+        "y": 64,
+        "z": -56
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-07-05",
+      "col": 4,
+      "row": 6,
+      "neighbors": [
+        "T-06-05",
+        "T-07-04",
+        "T-07-06",
+        "T-08-05"
+      ],
+      "bounds": {
+        "minX": -192,
+        "maxX": -145,
+        "minZ": -80,
+        "maxZ": -33
+      },
+      "plotAnchor": {
+        "x": -168,
+        "y": 64,
+        "z": -56
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-07-06",
+      "col": 5,
+      "row": 6,
+      "neighbors": [
+        "T-06-06",
+        "T-07-05",
+        "T-07-07",
+        "T-08-06"
+      ],
+      "bounds": {
+        "minX": -144,
+        "maxX": -97,
+        "minZ": -80,
+        "maxZ": -33
+      },
+      "plotAnchor": {
+        "x": -120,
+        "y": 64,
+        "z": -56
+      },
+      "kind": "reserve",
+      "reserveNumber": 38,
+      "hqAnchor": {
+        "x": -138,
+        "y": 64,
+        "z": -56
+      },
+      "hqWorkstationAnchor": {
+        "x": -113,
+        "y": 64,
+        "z": -56
+      }
+    },
+    {
+      "id": "T-07-07",
+      "col": 6,
+      "row": 6,
+      "neighbors": [
+        "T-06-07",
+        "T-07-06",
+        "T-07-08",
+        "T-08-07"
+      ],
+      "bounds": {
+        "minX": -96,
+        "maxX": -49,
+        "minZ": -80,
+        "maxZ": -33
+      },
+      "plotAnchor": {
+        "x": -72,
+        "y": 64,
+        "z": -56
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-07-08",
+      "col": 7,
+      "row": 6,
+      "neighbors": [
+        "T-06-08",
+        "T-07-07",
+        "T-07-09",
+        "T-08-08"
+      ],
+      "bounds": {
+        "minX": -48,
+        "maxX": -1,
+        "minZ": -80,
+        "maxZ": -33
+      },
+      "plotAnchor": {
+        "x": -24,
+        "y": 64,
+        "z": -56
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-07-09",
+      "col": 8,
+      "row": 6,
+      "neighbors": [
+        "T-06-09",
+        "T-07-08",
+        "T-07-10",
+        "T-08-09"
+      ],
+      "bounds": {
+        "minX": 0,
+        "maxX": 47,
+        "minZ": -80,
+        "maxZ": -33
+      },
+      "plotAnchor": {
+        "x": 24,
+        "y": 64,
+        "z": -56
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-07-10",
+      "col": 9,
+      "row": 6,
+      "neighbors": [
+        "T-06-10",
+        "T-07-09",
+        "T-07-11",
+        "T-08-10"
+      ],
+      "bounds": {
+        "minX": 48,
+        "maxX": 95,
+        "minZ": -80,
+        "maxZ": -33
+      },
+      "plotAnchor": {
+        "x": 72,
+        "y": 64,
+        "z": -56
+      },
+      "kind": "reserve",
+      "reserveNumber": 35,
+      "hqAnchor": {
+        "x": 54,
+        "y": 64,
+        "z": -56
+      },
+      "hqWorkstationAnchor": {
+        "x": 79,
+        "y": 64,
+        "z": -56
+      }
+    },
+    {
+      "id": "T-07-11",
+      "col": 10,
+      "row": 6,
+      "neighbors": [
+        "T-06-11",
+        "T-07-10",
+        "T-07-12",
+        "T-08-11"
+      ],
+      "bounds": {
+        "minX": 96,
+        "maxX": 143,
+        "minZ": -80,
+        "maxZ": -33
+      },
+      "plotAnchor": {
+        "x": 120,
+        "y": 64,
+        "z": -56
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-07-12",
+      "col": 11,
+      "row": 6,
+      "neighbors": [
+        "T-06-12",
+        "T-07-11",
+        "T-07-13",
+        "T-08-12"
+      ],
+      "bounds": {
+        "minX": 144,
+        "maxX": 191,
+        "minZ": -80,
+        "maxZ": -33
+      },
+      "plotAnchor": {
+        "x": 168,
+        "y": 64,
+        "z": -56
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-07-13",
+      "col": 12,
+      "row": 6,
+      "neighbors": [
+        "T-06-13",
+        "T-07-12",
+        "T-07-14",
+        "T-08-13"
+      ],
+      "bounds": {
+        "minX": 192,
+        "maxX": 239,
+        "minZ": -80,
+        "maxZ": -33
+      },
+      "plotAnchor": {
+        "x": 216,
+        "y": 64,
+        "z": -56
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-07-14",
+      "col": 13,
+      "row": 6,
+      "neighbors": [
+        "T-06-14",
+        "T-07-13",
+        "T-07-15",
+        "T-08-14"
+      ],
+      "bounds": {
+        "minX": 240,
+        "maxX": 287,
+        "minZ": -80,
+        "maxZ": -33
+      },
+      "plotAnchor": {
+        "x": 264,
+        "y": 64,
+        "z": -56
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-07-15",
+      "col": 14,
+      "row": 6,
+      "neighbors": [
+        "T-06-15",
+        "T-07-14",
+        "T-07-16",
+        "T-08-15"
+      ],
+      "bounds": {
+        "minX": 288,
+        "maxX": 335,
+        "minZ": -80,
+        "maxZ": -33
+      },
+      "plotAnchor": {
+        "x": 312,
+        "y": 64,
+        "z": -56
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-07-16",
+      "col": 15,
+      "row": 6,
+      "neighbors": [
+        "T-06-16",
+        "T-07-15",
+        "T-08-16"
+      ],
+      "bounds": {
+        "minX": 336,
+        "maxX": 383,
+        "minZ": -80,
+        "maxZ": -33
+      },
+      "plotAnchor": {
+        "x": 360,
+        "y": 64,
+        "z": -56
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-08-01",
+      "col": 0,
+      "row": 7,
+      "neighbors": [
+        "T-07-01",
+        "T-08-02",
+        "T-09-01"
+      ],
+      "bounds": {
+        "minX": -384,
+        "maxX": -337,
+        "minZ": -32,
+        "maxZ": 15
+      },
+      "plotAnchor": {
+        "x": -360,
+        "y": 64,
+        "z": -8
+      },
+      "kind": "reserve",
+      "reserveNumber": 6,
+      "hqAnchor": {
+        "x": -378,
+        "y": 64,
+        "z": -8
+      },
+      "hqWorkstationAnchor": {
+        "x": -353,
+        "y": 64,
+        "z": -8
+      }
+    },
+    {
+      "id": "T-08-02",
+      "col": 1,
+      "row": 7,
+      "neighbors": [
+        "T-07-02",
+        "T-08-01",
+        "T-08-03",
+        "T-09-02"
+      ],
+      "bounds": {
+        "minX": -336,
+        "maxX": -289,
+        "minZ": -32,
+        "maxZ": 15
+      },
+      "plotAnchor": {
+        "x": -312,
+        "y": 64,
+        "z": -8
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-08-03",
+      "col": 2,
+      "row": 7,
+      "neighbors": [
+        "T-07-03",
+        "T-08-02",
+        "T-08-04",
+        "T-09-03"
+      ],
+      "bounds": {
+        "minX": -288,
+        "maxX": -241,
+        "minZ": -32,
+        "maxZ": 15
+      },
+      "plotAnchor": {
+        "x": -264,
+        "y": 64,
+        "z": -8
+      },
+      "kind": "landmark",
+      "landmarkId": "training_camp"
+    },
+    {
+      "id": "T-08-04",
+      "col": 3,
+      "row": 7,
+      "neighbors": [
+        "T-07-04",
+        "T-08-03",
+        "T-08-05",
+        "T-09-04"
+      ],
+      "bounds": {
+        "minX": -240,
+        "maxX": -193,
+        "minZ": -32,
+        "maxZ": 15
+      },
+      "plotAnchor": {
+        "x": -216,
+        "y": 64,
+        "z": -8
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-08-05",
+      "col": 4,
+      "row": 7,
+      "neighbors": [
+        "T-07-05",
+        "T-08-04",
+        "T-08-06",
+        "T-09-05"
+      ],
+      "bounds": {
+        "minX": -192,
+        "maxX": -145,
+        "minZ": -32,
+        "maxZ": 15
+      },
+      "plotAnchor": {
+        "x": -168,
+        "y": 64,
+        "z": -8
+      },
+      "kind": "reserve",
+      "reserveNumber": 26,
+      "hqAnchor": {
+        "x": -186,
+        "y": 64,
+        "z": -8
+      },
+      "hqWorkstationAnchor": {
+        "x": -161,
+        "y": 64,
+        "z": -8
+      }
+    },
+    {
+      "id": "T-08-06",
+      "col": 5,
+      "row": 7,
+      "neighbors": [
+        "T-07-06",
+        "T-08-05",
+        "T-08-07",
+        "T-09-06"
+      ],
+      "bounds": {
+        "minX": -144,
+        "maxX": -97,
+        "minZ": -32,
+        "maxZ": 15
+      },
+      "plotAnchor": {
+        "x": -120,
+        "y": 64,
+        "z": -8
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-08-07",
+      "col": 6,
+      "row": 7,
+      "neighbors": [
+        "T-07-07",
+        "T-08-06",
+        "T-08-08",
+        "T-09-07"
+      ],
+      "bounds": {
+        "minX": -96,
+        "maxX": -49,
+        "minZ": -32,
+        "maxZ": 15
+      },
+      "plotAnchor": {
+        "x": -72,
+        "y": 64,
+        "z": -8
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-08-08",
+      "col": 7,
+      "row": 7,
+      "neighbors": [
+        "T-07-08",
+        "T-08-07",
+        "T-08-09",
+        "T-09-08"
+      ],
+      "bounds": {
+        "minX": -48,
+        "maxX": -1,
+        "minZ": -32,
+        "maxZ": 15
+      },
+      "plotAnchor": {
+        "x": -24,
+        "y": 64,
+        "z": -8
+      },
+      "kind": "reserve",
+      "reserveNumber": 33,
+      "hqAnchor": {
+        "x": -42,
+        "y": 64,
+        "z": -8
+      },
+      "hqWorkstationAnchor": {
+        "x": -17,
+        "y": 64,
+        "z": -8
+      }
+    },
+    {
+      "id": "T-08-09",
+      "col": 8,
+      "row": 7,
+      "neighbors": [
+        "T-07-09",
+        "T-08-08",
+        "T-08-10",
+        "T-09-09"
+      ],
+      "bounds": {
+        "minX": 0,
+        "maxX": 47,
+        "minZ": -32,
+        "maxZ": 15
+      },
+      "plotAnchor": {
+        "x": 24,
+        "y": 64,
+        "z": -8
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-08-10",
+      "col": 9,
+      "row": 7,
+      "neighbors": [
+        "T-07-10",
+        "T-08-09",
+        "T-08-11",
+        "T-09-10"
+      ],
+      "bounds": {
+        "minX": 48,
+        "maxX": 95,
+        "minZ": -32,
+        "maxZ": 15
+      },
+      "plotAnchor": {
+        "x": 72,
+        "y": 64,
+        "z": -8
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-08-11",
+      "col": 10,
+      "row": 7,
+      "neighbors": [
+        "T-07-11",
+        "T-08-10",
+        "T-08-12",
+        "T-09-11"
+      ],
+      "bounds": {
+        "minX": 96,
+        "maxX": 143,
+        "minZ": -32,
+        "maxZ": 15
+      },
+      "plotAnchor": {
+        "x": 120,
+        "y": 64,
+        "z": -8
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-08-12",
+      "col": 11,
+      "row": 7,
+      "neighbors": [
+        "T-07-12",
+        "T-08-11",
+        "T-08-13",
+        "T-09-12"
+      ],
+      "bounds": {
+        "minX": 144,
+        "maxX": 191,
+        "minZ": -32,
+        "maxZ": 15
+      },
+      "plotAnchor": {
+        "x": 168,
+        "y": 64,
+        "z": -8
+      },
+      "kind": "reserve",
+      "reserveNumber": 23,
+      "hqAnchor": {
+        "x": 150,
+        "y": 64,
+        "z": -8
+      },
+      "hqWorkstationAnchor": {
+        "x": 175,
+        "y": 64,
+        "z": -8
+      }
+    },
+    {
+      "id": "T-08-13",
+      "col": 12,
+      "row": 7,
+      "neighbors": [
+        "T-07-13",
+        "T-08-12",
+        "T-08-14",
+        "T-09-13"
+      ],
+      "bounds": {
+        "minX": 192,
+        "maxX": 239,
+        "minZ": -32,
+        "maxZ": 15
+      },
+      "plotAnchor": {
+        "x": 216,
+        "y": 64,
+        "z": -8
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-08-14",
+      "col": 13,
+      "row": 7,
+      "neighbors": [
+        "T-07-14",
+        "T-08-13",
+        "T-08-15",
+        "T-09-14"
+      ],
+      "bounds": {
+        "minX": 240,
+        "maxX": 287,
+        "minZ": -32,
+        "maxZ": 15
+      },
+      "plotAnchor": {
+        "x": 264,
+        "y": 64,
+        "z": -8
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-08-15",
+      "col": 14,
+      "row": 7,
+      "neighbors": [
+        "T-07-15",
+        "T-08-14",
+        "T-08-16",
+        "T-09-15"
+      ],
+      "bounds": {
+        "minX": 288,
+        "maxX": 335,
+        "minZ": -32,
+        "maxZ": 15
+      },
+      "plotAnchor": {
+        "x": 312,
+        "y": 64,
+        "z": -8
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-08-16",
+      "col": 15,
+      "row": 7,
+      "neighbors": [
+        "T-07-16",
+        "T-08-15",
+        "T-09-16"
+      ],
+      "bounds": {
+        "minX": 336,
+        "maxX": 383,
+        "minZ": -32,
+        "maxZ": 15
+      },
+      "plotAnchor": {
+        "x": 360,
+        "y": 64,
+        "z": -8
+      },
+      "kind": "reserve",
+      "reserveNumber": 7,
+      "hqAnchor": {
+        "x": 342,
+        "y": 64,
+        "z": -8
+      },
+      "hqWorkstationAnchor": {
+        "x": 367,
+        "y": 64,
+        "z": -8
+      }
+    },
+    {
+      "id": "T-09-01",
+      "col": 0,
+      "row": 8,
+      "neighbors": [
+        "T-08-01",
+        "T-09-02",
+        "T-10-01"
+      ],
+      "bounds": {
+        "minX": -384,
+        "maxX": -337,
+        "minZ": 16,
+        "maxZ": 63
+      },
+      "plotAnchor": {
+        "x": -360,
+        "y": 64,
+        "z": 40
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-09-02",
+      "col": 1,
+      "row": 8,
+      "neighbors": [
+        "T-08-02",
+        "T-09-01",
+        "T-09-03",
+        "T-10-02"
+      ],
+      "bounds": {
+        "minX": -336,
+        "maxX": -289,
+        "minZ": 16,
+        "maxZ": 63
+      },
+      "plotAnchor": {
+        "x": -312,
+        "y": 64,
+        "z": 40
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-09-03",
+      "col": 2,
+      "row": 8,
+      "neighbors": [
+        "T-08-03",
+        "T-09-02",
+        "T-09-04",
+        "T-10-03"
+      ],
+      "bounds": {
+        "minX": -288,
+        "maxX": -241,
+        "minZ": 16,
+        "maxZ": 63
+      },
+      "plotAnchor": {
+        "x": -264,
+        "y": 64,
+        "z": 40
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-09-04",
+      "col": 3,
+      "row": 8,
+      "neighbors": [
+        "T-08-04",
+        "T-09-03",
+        "T-09-05",
+        "T-10-04"
+      ],
+      "bounds": {
+        "minX": -240,
+        "maxX": -193,
+        "minZ": 16,
+        "maxZ": 63
+      },
+      "plotAnchor": {
+        "x": -216,
+        "y": 64,
+        "z": 40
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-09-05",
+      "col": 4,
+      "row": 8,
+      "neighbors": [
+        "T-08-05",
+        "T-09-04",
+        "T-09-06",
+        "T-10-05"
+      ],
+      "bounds": {
+        "minX": -192,
+        "maxX": -145,
+        "minZ": 16,
+        "maxZ": 63
+      },
+      "plotAnchor": {
+        "x": -168,
+        "y": 64,
+        "z": 40
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-09-06",
+      "col": 5,
+      "row": 8,
+      "neighbors": [
+        "T-08-06",
+        "T-09-05",
+        "T-09-07",
+        "T-10-06"
+      ],
+      "bounds": {
+        "minX": -144,
+        "maxX": -97,
+        "minZ": 16,
+        "maxZ": 63
+      },
+      "plotAnchor": {
+        "x": -120,
+        "y": 64,
+        "z": 40
+      },
+      "kind": "reserve",
+      "reserveNumber": 39,
+      "hqAnchor": {
+        "x": -138,
+        "y": 64,
+        "z": 40
+      },
+      "hqWorkstationAnchor": {
+        "x": -113,
+        "y": 64,
+        "z": 40
+      }
+    },
+    {
+      "id": "T-09-07",
+      "col": 6,
+      "row": 8,
+      "neighbors": [
+        "T-08-07",
+        "T-09-06",
+        "T-09-08",
+        "T-10-07"
+      ],
+      "bounds": {
+        "minX": -96,
+        "maxX": -49,
+        "minZ": 16,
+        "maxZ": 63
+      },
+      "plotAnchor": {
+        "x": -72,
+        "y": 64,
+        "z": 40
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-09-08",
+      "col": 7,
+      "row": 8,
+      "neighbors": [
+        "T-08-08",
+        "T-09-07",
+        "T-09-09",
+        "T-10-08"
+      ],
+      "bounds": {
+        "minX": -48,
+        "maxX": -1,
+        "minZ": 16,
+        "maxZ": 63
+      },
+      "plotAnchor": {
+        "x": -24,
+        "y": 64,
+        "z": 40
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-09-09",
+      "col": 8,
+      "row": 8,
+      "neighbors": [
+        "T-08-09",
+        "T-09-08",
+        "T-09-10",
+        "T-10-09"
+      ],
+      "bounds": {
+        "minX": 0,
+        "maxX": 47,
+        "minZ": 16,
+        "maxZ": 63
+      },
+      "plotAnchor": {
+        "x": 24,
+        "y": 64,
+        "z": 40
+      },
+      "kind": "landmark",
+      "landmarkId": "legendary_vault"
+    },
+    {
+      "id": "T-09-10",
+      "col": 9,
+      "row": 8,
+      "neighbors": [
+        "T-08-10",
+        "T-09-09",
+        "T-09-11",
+        "T-10-10"
+      ],
+      "bounds": {
+        "minX": 48,
+        "maxX": 95,
+        "minZ": 16,
+        "maxZ": 63
+      },
+      "plotAnchor": {
+        "x": 72,
+        "y": 64,
+        "z": 40
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-09-11",
+      "col": 10,
+      "row": 8,
+      "neighbors": [
+        "T-08-11",
+        "T-09-10",
+        "T-09-12",
+        "T-10-11"
+      ],
+      "bounds": {
+        "minX": 96,
+        "maxX": 143,
+        "minZ": 16,
+        "maxZ": 63
+      },
+      "plotAnchor": {
+        "x": 120,
+        "y": 64,
+        "z": 40
+      },
+      "kind": "reserve",
+      "reserveNumber": 40,
+      "hqAnchor": {
+        "x": 102,
+        "y": 64,
+        "z": 40
+      },
+      "hqWorkstationAnchor": {
+        "x": 127,
+        "y": 64,
+        "z": 40
+      }
+    },
+    {
+      "id": "T-09-12",
+      "col": 11,
+      "row": 8,
+      "neighbors": [
+        "T-08-12",
+        "T-09-11",
+        "T-09-13",
+        "T-10-12"
+      ],
+      "bounds": {
+        "minX": 144,
+        "maxX": 191,
+        "minZ": 16,
+        "maxZ": 63
+      },
+      "plotAnchor": {
+        "x": 168,
+        "y": 64,
+        "z": 40
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-09-13",
+      "col": 12,
+      "row": 8,
+      "neighbors": [
+        "T-08-13",
+        "T-09-12",
+        "T-09-14",
+        "T-10-13"
+      ],
+      "bounds": {
+        "minX": 192,
+        "maxX": 239,
+        "minZ": 16,
+        "maxZ": 63
+      },
+      "plotAnchor": {
+        "x": 216,
+        "y": 64,
+        "z": 40
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-09-14",
+      "col": 13,
+      "row": 8,
+      "neighbors": [
+        "T-08-14",
+        "T-09-13",
+        "T-09-15",
+        "T-10-14"
+      ],
+      "bounds": {
+        "minX": 240,
+        "maxX": 287,
+        "minZ": 16,
+        "maxZ": 63
+      },
+      "plotAnchor": {
+        "x": 264,
+        "y": 64,
+        "z": 40
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-09-15",
+      "col": 14,
+      "row": 8,
+      "neighbors": [
+        "T-08-15",
+        "T-09-14",
+        "T-09-16",
+        "T-10-15"
+      ],
+      "bounds": {
+        "minX": 288,
+        "maxX": 335,
+        "minZ": 16,
+        "maxZ": 63
+      },
+      "plotAnchor": {
+        "x": 312,
+        "y": 64,
+        "z": 40
+      },
+      "kind": "landmark",
+      "landmarkId": "scout_post"
+    },
+    {
+      "id": "T-09-16",
+      "col": 15,
+      "row": 8,
+      "neighbors": [
+        "T-08-16",
+        "T-09-15",
+        "T-10-16"
+      ],
+      "bounds": {
+        "minX": 336,
+        "maxX": 383,
+        "minZ": 16,
+        "maxZ": 63
+      },
+      "plotAnchor": {
+        "x": 360,
+        "y": 64,
+        "z": 40
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-10-01",
+      "col": 0,
+      "row": 9,
+      "neighbors": [
+        "T-09-01",
+        "T-10-02",
+        "T-11-01"
+      ],
+      "bounds": {
+        "minX": -384,
+        "maxX": -337,
+        "minZ": 64,
+        "maxZ": 111
+      },
+      "plotAnchor": {
+        "x": -360,
+        "y": 64,
+        "z": 88
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-10-02",
+      "col": 1,
+      "row": 9,
+      "neighbors": [
+        "T-09-02",
+        "T-10-01",
+        "T-10-03",
+        "T-11-02"
+      ],
+      "bounds": {
+        "minX": -336,
+        "maxX": -289,
+        "minZ": 64,
+        "maxZ": 111
+      },
+      "plotAnchor": {
+        "x": -312,
+        "y": 64,
+        "z": 88
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-10-03",
+      "col": 2,
+      "row": 9,
+      "neighbors": [
+        "T-09-03",
+        "T-10-02",
+        "T-10-04",
+        "T-11-03"
+      ],
+      "bounds": {
+        "minX": -288,
+        "maxX": -241,
+        "minZ": 64,
+        "maxZ": 111
+      },
+      "plotAnchor": {
+        "x": -264,
+        "y": 64,
+        "z": 88
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-10-04",
+      "col": 3,
+      "row": 9,
+      "neighbors": [
+        "T-09-04",
+        "T-10-03",
+        "T-10-05",
+        "T-11-04"
+      ],
+      "bounds": {
+        "minX": -240,
+        "maxX": -193,
+        "minZ": 64,
+        "maxZ": 111
+      },
+      "plotAnchor": {
+        "x": -216,
+        "y": 64,
+        "z": 88
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-10-05",
+      "col": 4,
+      "row": 9,
+      "neighbors": [
+        "T-09-05",
+        "T-10-04",
+        "T-10-06",
+        "T-11-05"
+      ],
+      "bounds": {
+        "minX": -192,
+        "maxX": -145,
+        "minZ": 64,
+        "maxZ": 111
+      },
+      "plotAnchor": {
+        "x": -168,
+        "y": 64,
+        "z": 88
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-10-06",
+      "col": 5,
+      "row": 9,
+      "neighbors": [
+        "T-09-06",
+        "T-10-05",
+        "T-10-07",
+        "T-11-06"
+      ],
+      "bounds": {
+        "minX": -144,
+        "maxX": -97,
+        "minZ": 64,
+        "maxZ": 111
+      },
+      "plotAnchor": {
+        "x": -120,
+        "y": 64,
+        "z": 88
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-10-07",
+      "col": 6,
+      "row": 9,
+      "neighbors": [
+        "T-09-07",
+        "T-10-06",
+        "T-10-08",
+        "T-11-07"
+      ],
+      "bounds": {
+        "minX": -96,
+        "maxX": -49,
+        "minZ": 64,
+        "maxZ": 111
+      },
+      "plotAnchor": {
+        "x": -72,
+        "y": 64,
+        "z": 88
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-10-08",
+      "col": 7,
+      "row": 9,
+      "neighbors": [
+        "T-09-08",
+        "T-10-07",
+        "T-10-09",
+        "T-11-08"
+      ],
+      "bounds": {
+        "minX": -48,
+        "maxX": -1,
+        "minZ": 64,
+        "maxZ": 111
+      },
+      "plotAnchor": {
+        "x": -24,
+        "y": 64,
+        "z": 88
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-10-09",
+      "col": 8,
+      "row": 9,
+      "neighbors": [
+        "T-09-09",
+        "T-10-08",
+        "T-10-10",
+        "T-11-09"
+      ],
+      "bounds": {
+        "minX": 0,
+        "maxX": 47,
+        "minZ": 64,
+        "maxZ": 111
+      },
+      "plotAnchor": {
+        "x": 24,
+        "y": 64,
+        "z": 88
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-10-10",
+      "col": 9,
+      "row": 9,
+      "neighbors": [
+        "T-09-10",
+        "T-10-09",
+        "T-10-11",
+        "T-11-10"
+      ],
+      "bounds": {
+        "minX": 48,
+        "maxX": 95,
+        "minZ": 64,
+        "maxZ": 111
+      },
+      "plotAnchor": {
+        "x": 72,
+        "y": 64,
+        "z": 88
+      },
+      "kind": "reserve",
+      "reserveNumber": 34,
+      "hqAnchor": {
+        "x": 54,
+        "y": 64,
+        "z": 88
+      },
+      "hqWorkstationAnchor": {
+        "x": 79,
+        "y": 64,
+        "z": 88
+      }
+    },
+    {
+      "id": "T-10-11",
+      "col": 10,
+      "row": 9,
+      "neighbors": [
+        "T-09-11",
+        "T-10-10",
+        "T-10-12",
+        "T-11-11"
+      ],
+      "bounds": {
+        "minX": 96,
+        "maxX": 143,
+        "minZ": 64,
+        "maxZ": 111
+      },
+      "plotAnchor": {
+        "x": 120,
+        "y": 64,
+        "z": 88
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-10-12",
+      "col": 11,
+      "row": 9,
+      "neighbors": [
+        "T-09-12",
+        "T-10-11",
+        "T-10-13",
+        "T-11-12"
+      ],
+      "bounds": {
+        "minX": 144,
+        "maxX": 191,
+        "minZ": 64,
+        "maxZ": 111
+      },
+      "plotAnchor": {
+        "x": 168,
+        "y": 64,
+        "z": 88
+      },
+      "kind": "landmark",
+      "landmarkId": "land_exchange"
+    },
+    {
+      "id": "T-10-13",
+      "col": 12,
+      "row": 9,
+      "neighbors": [
+        "T-09-13",
+        "T-10-12",
+        "T-10-14",
+        "T-11-13"
+      ],
+      "bounds": {
+        "minX": 192,
+        "maxX": 239,
+        "minZ": 64,
+        "maxZ": 111
+      },
+      "plotAnchor": {
+        "x": 216,
+        "y": 64,
+        "z": 88
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-10-14",
+      "col": 13,
+      "row": 9,
+      "neighbors": [
+        "T-09-14",
+        "T-10-13",
+        "T-10-15",
+        "T-11-14"
+      ],
+      "bounds": {
+        "minX": 240,
+        "maxX": 287,
+        "minZ": 64,
+        "maxZ": 111
+      },
+      "plotAnchor": {
+        "x": 264,
+        "y": 64,
+        "z": 88
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-10-15",
+      "col": 14,
+      "row": 9,
+      "neighbors": [
+        "T-09-15",
+        "T-10-14",
+        "T-10-16",
+        "T-11-15"
+      ],
+      "bounds": {
+        "minX": 288,
+        "maxX": 335,
+        "minZ": 64,
+        "maxZ": 111
+      },
+      "plotAnchor": {
+        "x": 312,
+        "y": 64,
+        "z": 88
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-10-16",
+      "col": 15,
+      "row": 9,
+      "neighbors": [
+        "T-09-16",
+        "T-10-15",
+        "T-11-16"
+      ],
+      "bounds": {
+        "minX": 336,
+        "maxX": 383,
+        "minZ": 64,
+        "maxZ": 111
+      },
+      "plotAnchor": {
+        "x": 360,
+        "y": 64,
+        "z": 88
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-11-01",
+      "col": 0,
+      "row": 10,
+      "neighbors": [
+        "T-10-01",
+        "T-11-02",
+        "T-12-01"
+      ],
+      "bounds": {
+        "minX": -384,
+        "maxX": -337,
+        "minZ": 112,
+        "maxZ": 159
+      },
+      "plotAnchor": {
+        "x": -360,
+        "y": 64,
+        "z": 136
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-11-02",
+      "col": 1,
+      "row": 10,
+      "neighbors": [
+        "T-10-02",
+        "T-11-01",
+        "T-11-03",
+        "T-12-02"
+      ],
+      "bounds": {
+        "minX": -336,
+        "maxX": -289,
+        "minZ": 112,
+        "maxZ": 159
+      },
+      "plotAnchor": {
+        "x": -312,
+        "y": 64,
+        "z": 136
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-11-03",
+      "col": 2,
+      "row": 10,
+      "neighbors": [
+        "T-10-03",
+        "T-11-02",
+        "T-11-04",
+        "T-12-03"
+      ],
+      "bounds": {
+        "minX": -288,
+        "maxX": -241,
+        "minZ": 112,
+        "maxZ": 159
+      },
+      "plotAnchor": {
+        "x": -264,
+        "y": 64,
+        "z": 136
+      },
+      "kind": "reserve",
+      "reserveNumber": 14,
+      "hqAnchor": {
+        "x": -282,
+        "y": 64,
+        "z": 136
+      },
+      "hqWorkstationAnchor": {
+        "x": -257,
+        "y": 64,
+        "z": 136
+      }
+    },
+    {
+      "id": "T-11-04",
+      "col": 3,
+      "row": 10,
+      "neighbors": [
+        "T-10-04",
+        "T-11-03",
+        "T-11-05",
+        "T-12-04"
+      ],
+      "bounds": {
+        "minX": -240,
+        "maxX": -193,
+        "minZ": 112,
+        "maxZ": 159
+      },
+      "plotAnchor": {
+        "x": -216,
+        "y": 64,
+        "z": 136
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-11-05",
+      "col": 4,
+      "row": 10,
+      "neighbors": [
+        "T-10-05",
+        "T-11-04",
+        "T-11-06",
+        "T-12-05"
+      ],
+      "bounds": {
+        "minX": -192,
+        "maxX": -145,
+        "minZ": 112,
+        "maxZ": 159
+      },
+      "plotAnchor": {
+        "x": -168,
+        "y": 64,
+        "z": 136
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-11-06",
+      "col": 5,
+      "row": 10,
+      "neighbors": [
+        "T-10-06",
+        "T-11-05",
+        "T-11-07",
+        "T-12-06"
+      ],
+      "bounds": {
+        "minX": -144,
+        "maxX": -97,
+        "minZ": 112,
+        "maxZ": 159
+      },
+      "plotAnchor": {
+        "x": -120,
+        "y": 64,
+        "z": 136
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-11-07",
+      "col": 6,
+      "row": 10,
+      "neighbors": [
+        "T-10-07",
+        "T-11-06",
+        "T-11-08",
+        "T-12-07"
+      ],
+      "bounds": {
+        "minX": -96,
+        "maxX": -49,
+        "minZ": 112,
+        "maxZ": 159
+      },
+      "plotAnchor": {
+        "x": -72,
+        "y": 64,
+        "z": 136
+      },
+      "kind": "reserve",
+      "reserveNumber": 24,
+      "hqAnchor": {
+        "x": -90,
+        "y": 64,
+        "z": 136
+      },
+      "hqWorkstationAnchor": {
+        "x": -65,
+        "y": 64,
+        "z": 136
+      }
+    },
+    {
+      "id": "T-11-08",
+      "col": 7,
+      "row": 10,
+      "neighbors": [
+        "T-10-08",
+        "T-11-07",
+        "T-11-09",
+        "T-12-08"
+      ],
+      "bounds": {
+        "minX": -48,
+        "maxX": -1,
+        "minZ": 112,
+        "maxZ": 159
+      },
+      "plotAnchor": {
+        "x": -24,
+        "y": 64,
+        "z": 136
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-11-09",
+      "col": 8,
+      "row": 10,
+      "neighbors": [
+        "T-10-09",
+        "T-11-08",
+        "T-11-10",
+        "T-12-09"
+      ],
+      "bounds": {
+        "minX": 0,
+        "maxX": 47,
+        "minZ": 112,
+        "maxZ": 159
+      },
+      "plotAnchor": {
+        "x": 24,
+        "y": 64,
+        "z": 136
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-11-10",
+      "col": 9,
+      "row": 10,
+      "neighbors": [
+        "T-10-10",
+        "T-11-09",
+        "T-11-11",
+        "T-12-10"
+      ],
+      "bounds": {
+        "minX": 48,
+        "maxX": 95,
+        "minZ": 112,
+        "maxZ": 159
+      },
+      "plotAnchor": {
+        "x": 72,
+        "y": 64,
+        "z": 136
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-11-11",
+      "col": 10,
+      "row": 10,
+      "neighbors": [
+        "T-10-11",
+        "T-11-10",
+        "T-11-12",
+        "T-12-11"
+      ],
+      "bounds": {
+        "minX": 96,
+        "maxX": 143,
+        "minZ": 112,
+        "maxZ": 159
+      },
+      "plotAnchor": {
+        "x": 120,
+        "y": 64,
+        "z": 136
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-11-12",
+      "col": 11,
+      "row": 10,
+      "neighbors": [
+        "T-10-12",
+        "T-11-11",
+        "T-11-13",
+        "T-12-12"
+      ],
+      "bounds": {
+        "minX": 144,
+        "maxX": 191,
+        "minZ": 112,
+        "maxZ": 159
+      },
+      "plotAnchor": {
+        "x": 168,
+        "y": 64,
+        "z": 136
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-11-13",
+      "col": 12,
+      "row": 10,
+      "neighbors": [
+        "T-10-13",
+        "T-11-12",
+        "T-11-14",
+        "T-12-13"
+      ],
+      "bounds": {
+        "minX": 192,
+        "maxX": 239,
+        "minZ": 112,
+        "maxZ": 159
+      },
+      "plotAnchor": {
+        "x": 216,
+        "y": 64,
+        "z": 136
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-11-14",
+      "col": 13,
+      "row": 10,
+      "neighbors": [
+        "T-10-14",
+        "T-11-13",
+        "T-11-15",
+        "T-12-14"
+      ],
+      "bounds": {
+        "minX": 240,
+        "maxX": 287,
+        "minZ": 112,
+        "maxZ": 159
+      },
+      "plotAnchor": {
+        "x": 264,
+        "y": 64,
+        "z": 136
+      },
+      "kind": "reserve",
+      "reserveNumber": 15,
+      "hqAnchor": {
+        "x": 246,
+        "y": 64,
+        "z": 136
+      },
+      "hqWorkstationAnchor": {
+        "x": 271,
+        "y": 64,
+        "z": 136
+      }
+    },
+    {
+      "id": "T-11-15",
+      "col": 14,
+      "row": 10,
+      "neighbors": [
+        "T-10-15",
+        "T-11-14",
+        "T-11-16",
+        "T-12-15"
+      ],
+      "bounds": {
+        "minX": 288,
+        "maxX": 335,
+        "minZ": 112,
+        "maxZ": 159
+      },
+      "plotAnchor": {
+        "x": 312,
+        "y": 64,
+        "z": 136
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-11-16",
+      "col": 15,
+      "row": 10,
+      "neighbors": [
+        "T-10-16",
+        "T-11-15",
+        "T-12-16"
+      ],
+      "bounds": {
+        "minX": 336,
+        "maxX": 383,
+        "minZ": 112,
+        "maxZ": 159
+      },
+      "plotAnchor": {
+        "x": 360,
+        "y": 64,
+        "z": 136
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-12-01",
+      "col": 0,
+      "row": 11,
+      "neighbors": [
+        "T-11-01",
+        "T-12-02",
+        "T-13-01"
+      ],
+      "bounds": {
+        "minX": -384,
+        "maxX": -337,
+        "minZ": 160,
+        "maxZ": 207
+      },
+      "plotAnchor": {
+        "x": -360,
+        "y": 64,
+        "z": 184
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-12-02",
+      "col": 1,
+      "row": 11,
+      "neighbors": [
+        "T-11-02",
+        "T-12-01",
+        "T-12-03",
+        "T-13-02"
+      ],
+      "bounds": {
+        "minX": -336,
+        "maxX": -289,
+        "minZ": 160,
+        "maxZ": 207
+      },
+      "plotAnchor": {
+        "x": -312,
+        "y": 64,
+        "z": 184
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-12-03",
+      "col": 2,
+      "row": 11,
+      "neighbors": [
+        "T-11-03",
+        "T-12-02",
+        "T-12-04",
+        "T-13-03"
+      ],
+      "bounds": {
+        "minX": -288,
+        "maxX": -241,
+        "minZ": 160,
+        "maxZ": 207
+      },
+      "plotAnchor": {
+        "x": -264,
+        "y": 64,
+        "z": 184
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-12-04",
+      "col": 3,
+      "row": 11,
+      "neighbors": [
+        "T-11-04",
+        "T-12-03",
+        "T-12-05",
+        "T-13-04"
+      ],
+      "bounds": {
+        "minX": -240,
+        "maxX": -193,
+        "minZ": 160,
+        "maxZ": 207
+      },
+      "plotAnchor": {
+        "x": -216,
+        "y": 64,
+        "z": 184
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-12-05",
+      "col": 4,
+      "row": 11,
+      "neighbors": [
+        "T-11-05",
+        "T-12-04",
+        "T-12-06",
+        "T-13-05"
+      ],
+      "bounds": {
+        "minX": -192,
+        "maxX": -145,
+        "minZ": 160,
+        "maxZ": 207
+      },
+      "plotAnchor": {
+        "x": -168,
+        "y": 64,
+        "z": 184
+      },
+      "kind": "reserve",
+      "reserveNumber": 28,
+      "hqAnchor": {
+        "x": -186,
+        "y": 64,
+        "z": 184
+      },
+      "hqWorkstationAnchor": {
+        "x": -161,
+        "y": 64,
+        "z": 184
+      }
+    },
+    {
+      "id": "T-12-06",
+      "col": 5,
+      "row": 11,
+      "neighbors": [
+        "T-11-06",
+        "T-12-05",
+        "T-12-07",
+        "T-13-06"
+      ],
+      "bounds": {
+        "minX": -144,
+        "maxX": -97,
+        "minZ": 160,
+        "maxZ": 207
+      },
+      "plotAnchor": {
+        "x": -120,
+        "y": 64,
+        "z": 184
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-12-07",
+      "col": 6,
+      "row": 11,
+      "neighbors": [
+        "T-11-07",
+        "T-12-06",
+        "T-12-08",
+        "T-13-07"
+      ],
+      "bounds": {
+        "minX": -96,
+        "maxX": -49,
+        "minZ": 160,
+        "maxZ": 207
+      },
+      "plotAnchor": {
+        "x": -72,
+        "y": 64,
+        "z": 184
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-12-08",
+      "col": 7,
+      "row": 11,
+      "neighbors": [
+        "T-11-08",
+        "T-12-07",
+        "T-12-09",
+        "T-13-08"
+      ],
+      "bounds": {
+        "minX": -48,
+        "maxX": -1,
+        "minZ": 160,
+        "maxZ": 207
+      },
+      "plotAnchor": {
+        "x": -24,
+        "y": 64,
+        "z": 184
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-12-09",
+      "col": 8,
+      "row": 11,
+      "neighbors": [
+        "T-11-09",
+        "T-12-08",
+        "T-12-10",
+        "T-13-09"
+      ],
+      "bounds": {
+        "minX": 0,
+        "maxX": 47,
+        "minZ": 160,
+        "maxZ": 207
+      },
+      "plotAnchor": {
+        "x": 24,
+        "y": 64,
+        "z": 184
+      },
+      "kind": "landmark",
+      "landmarkId": "innovation_center"
+    },
+    {
+      "id": "T-12-10",
+      "col": 9,
+      "row": 11,
+      "neighbors": [
+        "T-11-10",
+        "T-12-09",
+        "T-12-11",
+        "T-13-10"
+      ],
+      "bounds": {
+        "minX": 48,
+        "maxX": 95,
+        "minZ": 160,
+        "maxZ": 207
+      },
+      "plotAnchor": {
+        "x": 72,
+        "y": 64,
+        "z": 184
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-12-11",
+      "col": 10,
+      "row": 11,
+      "neighbors": [
+        "T-11-11",
+        "T-12-10",
+        "T-12-12",
+        "T-13-11"
+      ],
+      "bounds": {
+        "minX": 96,
+        "maxX": 143,
+        "minZ": 160,
+        "maxZ": 207
+      },
+      "plotAnchor": {
+        "x": 120,
+        "y": 64,
+        "z": 184
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-12-12",
+      "col": 11,
+      "row": 11,
+      "neighbors": [
+        "T-11-12",
+        "T-12-11",
+        "T-12-13",
+        "T-13-12"
+      ],
+      "bounds": {
+        "minX": 144,
+        "maxX": 191,
+        "minZ": 160,
+        "maxZ": 207
+      },
+      "plotAnchor": {
+        "x": 168,
+        "y": 64,
+        "z": 184
+      },
+      "kind": "reserve",
+      "reserveNumber": 29,
+      "hqAnchor": {
+        "x": 150,
+        "y": 64,
+        "z": 184
+      },
+      "hqWorkstationAnchor": {
+        "x": 175,
+        "y": 64,
+        "z": 184
+      }
+    },
+    {
+      "id": "T-12-13",
+      "col": 12,
+      "row": 11,
+      "neighbors": [
+        "T-11-13",
+        "T-12-12",
+        "T-12-14",
+        "T-13-13"
+      ],
+      "bounds": {
+        "minX": 192,
+        "maxX": 239,
+        "minZ": 160,
+        "maxZ": 207
+      },
+      "plotAnchor": {
+        "x": 216,
+        "y": 64,
+        "z": 184
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-12-14",
+      "col": 13,
+      "row": 11,
+      "neighbors": [
+        "T-11-14",
+        "T-12-13",
+        "T-12-15",
+        "T-13-14"
+      ],
+      "bounds": {
+        "minX": 240,
+        "maxX": 287,
+        "minZ": 160,
+        "maxZ": 207
+      },
+      "plotAnchor": {
+        "x": 264,
+        "y": 64,
+        "z": 184
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-12-15",
+      "col": 14,
+      "row": 11,
+      "neighbors": [
+        "T-11-15",
+        "T-12-14",
+        "T-12-16",
+        "T-13-15"
+      ],
+      "bounds": {
+        "minX": 288,
+        "maxX": 335,
+        "minZ": 160,
+        "maxZ": 207
+      },
+      "plotAnchor": {
+        "x": 312,
+        "y": 64,
+        "z": 184
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-12-16",
+      "col": 15,
+      "row": 11,
+      "neighbors": [
+        "T-11-16",
+        "T-12-15",
+        "T-13-16"
+      ],
+      "bounds": {
+        "minX": 336,
+        "maxX": 383,
+        "minZ": 160,
+        "maxZ": 207
+      },
+      "plotAnchor": {
+        "x": 360,
+        "y": 64,
+        "z": 184
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-13-01",
+      "col": 0,
+      "row": 12,
+      "neighbors": [
+        "T-12-01",
+        "T-13-02",
+        "T-14-01"
+      ],
+      "bounds": {
+        "minX": -384,
+        "maxX": -337,
+        "minZ": 208,
+        "maxZ": 255
+      },
+      "plotAnchor": {
+        "x": -360,
+        "y": 64,
+        "z": 232
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-13-02",
+      "col": 1,
+      "row": 12,
+      "neighbors": [
+        "T-12-02",
+        "T-13-01",
+        "T-13-03",
+        "T-14-02"
+      ],
+      "bounds": {
+        "minX": -336,
+        "maxX": -289,
+        "minZ": 208,
+        "maxZ": 255
+      },
+      "plotAnchor": {
+        "x": -312,
+        "y": 64,
+        "z": 232
+      },
+      "kind": "reserve",
+      "reserveNumber": 22,
+      "hqAnchor": {
+        "x": -330,
+        "y": 64,
+        "z": 232
+      },
+      "hqWorkstationAnchor": {
+        "x": -305,
+        "y": 64,
+        "z": 232
+      }
+    },
+    {
+      "id": "T-13-03",
+      "col": 2,
+      "row": 12,
+      "neighbors": [
+        "T-12-03",
+        "T-13-02",
+        "T-13-04",
+        "T-14-03"
+      ],
+      "bounds": {
+        "minX": -288,
+        "maxX": -241,
+        "minZ": 208,
+        "maxZ": 255
+      },
+      "plotAnchor": {
+        "x": -264,
+        "y": 64,
+        "z": 232
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-13-04",
+      "col": 3,
+      "row": 12,
+      "neighbors": [
+        "T-12-04",
+        "T-13-03",
+        "T-13-05",
+        "T-14-04"
+      ],
+      "bounds": {
+        "minX": -240,
+        "maxX": -193,
+        "minZ": 208,
+        "maxZ": 255
+      },
+      "plotAnchor": {
+        "x": -216,
+        "y": 64,
+        "z": 232
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-13-05",
+      "col": 4,
+      "row": 12,
+      "neighbors": [
+        "T-12-05",
+        "T-13-04",
+        "T-13-06",
+        "T-14-05"
+      ],
+      "bounds": {
+        "minX": -192,
+        "maxX": -145,
+        "minZ": 208,
+        "maxZ": 255
+      },
+      "plotAnchor": {
+        "x": -168,
+        "y": 64,
+        "z": 232
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-13-06",
+      "col": 5,
+      "row": 12,
+      "neighbors": [
+        "T-12-06",
+        "T-13-05",
+        "T-13-07",
+        "T-14-06"
+      ],
+      "bounds": {
+        "minX": -144,
+        "maxX": -97,
+        "minZ": 208,
+        "maxZ": 255
+      },
+      "plotAnchor": {
+        "x": -120,
+        "y": 64,
+        "z": 232
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-13-07",
+      "col": 6,
+      "row": 12,
+      "neighbors": [
+        "T-12-07",
+        "T-13-06",
+        "T-13-08",
+        "T-14-07"
+      ],
+      "bounds": {
+        "minX": -96,
+        "maxX": -49,
+        "minZ": 208,
+        "maxZ": 255
+      },
+      "plotAnchor": {
+        "x": -72,
+        "y": 64,
+        "z": 232
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-13-08",
+      "col": 7,
+      "row": 12,
+      "neighbors": [
+        "T-12-08",
+        "T-13-07",
+        "T-13-09",
+        "T-14-08"
+      ],
+      "bounds": {
+        "minX": -48,
+        "maxX": -1,
+        "minZ": 208,
+        "maxZ": 255
+      },
+      "plotAnchor": {
+        "x": -24,
+        "y": 64,
+        "z": 232
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-13-09",
+      "col": 8,
+      "row": 12,
+      "neighbors": [
+        "T-12-09",
+        "T-13-08",
+        "T-13-10",
+        "T-14-09"
+      ],
+      "bounds": {
+        "minX": 0,
+        "maxX": 47,
+        "minZ": 208,
+        "maxZ": 255
+      },
+      "plotAnchor": {
+        "x": 24,
+        "y": 64,
+        "z": 232
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-13-10",
+      "col": 9,
+      "row": 12,
+      "neighbors": [
+        "T-12-10",
+        "T-13-09",
+        "T-13-11",
+        "T-14-10"
+      ],
+      "bounds": {
+        "minX": 48,
+        "maxX": 95,
+        "minZ": 208,
+        "maxZ": 255
+      },
+      "plotAnchor": {
+        "x": 72,
+        "y": 64,
+        "z": 232
+      },
+      "kind": "reserve",
+      "reserveNumber": 20,
+      "hqAnchor": {
+        "x": 54,
+        "y": 64,
+        "z": 232
+      },
+      "hqWorkstationAnchor": {
+        "x": 79,
+        "y": 64,
+        "z": 232
+      }
+    },
+    {
+      "id": "T-13-11",
+      "col": 10,
+      "row": 12,
+      "neighbors": [
+        "T-12-11",
+        "T-13-10",
+        "T-13-12",
+        "T-14-11"
+      ],
+      "bounds": {
+        "minX": 96,
+        "maxX": 143,
+        "minZ": 208,
+        "maxZ": 255
+      },
+      "plotAnchor": {
+        "x": 120,
+        "y": 64,
+        "z": 232
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-13-12",
+      "col": 11,
+      "row": 12,
+      "neighbors": [
+        "T-12-12",
+        "T-13-11",
+        "T-13-13",
+        "T-14-12"
+      ],
+      "bounds": {
+        "minX": 144,
+        "maxX": 191,
+        "minZ": 208,
+        "maxZ": 255
+      },
+      "plotAnchor": {
+        "x": 168,
+        "y": 64,
+        "z": 232
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-13-13",
+      "col": 12,
+      "row": 12,
+      "neighbors": [
+        "T-12-13",
+        "T-13-12",
+        "T-13-14",
+        "T-14-13"
+      ],
+      "bounds": {
+        "minX": 192,
+        "maxX": 239,
+        "minZ": 208,
+        "maxZ": 255
+      },
+      "plotAnchor": {
+        "x": 216,
+        "y": 64,
+        "z": 232
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-13-14",
+      "col": 13,
+      "row": 12,
+      "neighbors": [
+        "T-12-14",
+        "T-13-13",
+        "T-13-15",
+        "T-14-14"
+      ],
+      "bounds": {
+        "minX": 240,
+        "maxX": 287,
+        "minZ": 208,
+        "maxZ": 255
+      },
+      "plotAnchor": {
+        "x": 264,
+        "y": 64,
+        "z": 232
+      },
+      "kind": "landmark",
+      "landmarkId": "media_tower"
+    },
+    {
+      "id": "T-13-15",
+      "col": 14,
+      "row": 12,
+      "neighbors": [
+        "T-12-15",
+        "T-13-14",
+        "T-13-16",
+        "T-14-15"
+      ],
+      "bounds": {
+        "minX": 288,
+        "maxX": 335,
+        "minZ": 208,
+        "maxZ": 255
+      },
+      "plotAnchor": {
+        "x": 312,
+        "y": 64,
+        "z": 232
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-13-16",
+      "col": 15,
+      "row": 12,
+      "neighbors": [
+        "T-12-16",
+        "T-13-15",
+        "T-14-16"
+      ],
+      "bounds": {
+        "minX": 336,
+        "maxX": 383,
+        "minZ": 208,
+        "maxZ": 255
+      },
+      "plotAnchor": {
+        "x": 360,
+        "y": 64,
+        "z": 232
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-14-01",
+      "col": 0,
+      "row": 13,
+      "neighbors": [
+        "T-13-01",
+        "T-14-02",
+        "T-15-01"
+      ],
+      "bounds": {
+        "minX": -384,
+        "maxX": -337,
+        "minZ": 256,
+        "maxZ": 303
+      },
+      "plotAnchor": {
+        "x": -360,
+        "y": 64,
+        "z": 280
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-14-02",
+      "col": 1,
+      "row": 13,
+      "neighbors": [
+        "T-13-02",
+        "T-14-01",
+        "T-14-03",
+        "T-15-02"
+      ],
+      "bounds": {
+        "minX": -336,
+        "maxX": -289,
+        "minZ": 256,
+        "maxZ": 303
+      },
+      "plotAnchor": {
+        "x": -312,
+        "y": 64,
+        "z": 280
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-14-03",
+      "col": 2,
+      "row": 13,
+      "neighbors": [
+        "T-13-03",
+        "T-14-02",
+        "T-14-04",
+        "T-15-03"
+      ],
+      "bounds": {
+        "minX": -288,
+        "maxX": -241,
+        "minZ": 256,
+        "maxZ": 303
+      },
+      "plotAnchor": {
+        "x": -264,
+        "y": 64,
+        "z": 280
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-14-04",
+      "col": 3,
+      "row": 13,
+      "neighbors": [
+        "T-13-04",
+        "T-14-03",
+        "T-14-05",
+        "T-15-04"
+      ],
+      "bounds": {
+        "minX": -240,
+        "maxX": -193,
+        "minZ": 256,
+        "maxZ": 303
+      },
+      "plotAnchor": {
+        "x": -216,
+        "y": 64,
+        "z": 280
+      },
+      "kind": "reserve",
+      "reserveNumber": 16,
+      "hqAnchor": {
+        "x": -234,
+        "y": 64,
+        "z": 280
+      },
+      "hqWorkstationAnchor": {
+        "x": -209,
+        "y": 64,
+        "z": 280
+      }
+    },
+    {
+      "id": "T-14-05",
+      "col": 4,
+      "row": 13,
+      "neighbors": [
+        "T-13-05",
+        "T-14-04",
+        "T-14-06",
+        "T-15-05"
+      ],
+      "bounds": {
+        "minX": -192,
+        "maxX": -145,
+        "minZ": 256,
+        "maxZ": 303
+      },
+      "plotAnchor": {
+        "x": -168,
+        "y": 64,
+        "z": 280
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-14-06",
+      "col": 5,
+      "row": 13,
+      "neighbors": [
+        "T-13-06",
+        "T-14-05",
+        "T-14-07",
+        "T-15-06"
+      ],
+      "bounds": {
+        "minX": -144,
+        "maxX": -97,
+        "minZ": 256,
+        "maxZ": 303
+      },
+      "plotAnchor": {
+        "x": -120,
+        "y": 64,
+        "z": 280
+      },
+      "kind": "landmark",
+      "landmarkId": "engineering_hub"
+    },
+    {
+      "id": "T-14-07",
+      "col": 6,
+      "row": 13,
+      "neighbors": [
+        "T-13-07",
+        "T-14-06",
+        "T-14-08",
+        "T-15-07"
+      ],
+      "bounds": {
+        "minX": -96,
+        "maxX": -49,
+        "minZ": 256,
+        "maxZ": 303
+      },
+      "plotAnchor": {
+        "x": -72,
+        "y": 64,
+        "z": 280
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-14-08",
+      "col": 7,
+      "row": 13,
+      "neighbors": [
+        "T-13-08",
+        "T-14-07",
+        "T-14-09",
+        "T-15-08"
+      ],
+      "bounds": {
+        "minX": -48,
+        "maxX": -1,
+        "minZ": 256,
+        "maxZ": 303
+      },
+      "plotAnchor": {
+        "x": -24,
+        "y": 64,
+        "z": 280
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-14-09",
+      "col": 8,
+      "row": 13,
+      "neighbors": [
+        "T-13-09",
+        "T-14-08",
+        "T-14-10",
+        "T-15-09"
+      ],
+      "bounds": {
+        "minX": 0,
+        "maxX": 47,
+        "minZ": 256,
+        "maxZ": 303
+      },
+      "plotAnchor": {
+        "x": 24,
+        "y": 64,
+        "z": 280
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-14-10",
+      "col": 9,
+      "row": 13,
+      "neighbors": [
+        "T-13-10",
+        "T-14-09",
+        "T-14-11",
+        "T-15-10"
+      ],
+      "bounds": {
+        "minX": 48,
+        "maxX": 95,
+        "minZ": 256,
+        "maxZ": 303
+      },
+      "plotAnchor": {
+        "x": 72,
+        "y": 64,
+        "z": 280
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-14-11",
+      "col": 10,
+      "row": 13,
+      "neighbors": [
+        "T-13-11",
+        "T-14-10",
+        "T-14-12",
+        "T-15-11"
+      ],
+      "bounds": {
+        "minX": 96,
+        "maxX": 143,
+        "minZ": 256,
+        "maxZ": 303
+      },
+      "plotAnchor": {
+        "x": 120,
+        "y": 64,
+        "z": 280
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-14-12",
+      "col": 11,
+      "row": 13,
+      "neighbors": [
+        "T-13-12",
+        "T-14-11",
+        "T-14-13",
+        "T-15-12"
+      ],
+      "bounds": {
+        "minX": 144,
+        "maxX": 191,
+        "minZ": 256,
+        "maxZ": 303
+      },
+      "plotAnchor": {
+        "x": 168,
+        "y": 64,
+        "z": 280
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-14-13",
+      "col": 12,
+      "row": 13,
+      "neighbors": [
+        "T-13-13",
+        "T-14-12",
+        "T-14-14",
+        "T-15-13"
+      ],
+      "bounds": {
+        "minX": 192,
+        "maxX": 239,
+        "minZ": 256,
+        "maxZ": 303
+      },
+      "plotAnchor": {
+        "x": 216,
+        "y": 64,
+        "z": 280
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-14-14",
+      "col": 13,
+      "row": 13,
+      "neighbors": [
+        "T-13-14",
+        "T-14-13",
+        "T-14-15",
+        "T-15-14"
+      ],
+      "bounds": {
+        "minX": 240,
+        "maxX": 287,
+        "minZ": 256,
+        "maxZ": 303
+      },
+      "plotAnchor": {
+        "x": 264,
+        "y": 64,
+        "z": 280
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-14-15",
+      "col": 14,
+      "row": 13,
+      "neighbors": [
+        "T-13-15",
+        "T-14-14",
+        "T-14-16",
+        "T-15-15"
+      ],
+      "bounds": {
+        "minX": 288,
+        "maxX": 335,
+        "minZ": 256,
+        "maxZ": 303
+      },
+      "plotAnchor": {
+        "x": 312,
+        "y": 64,
+        "z": 280
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-14-16",
+      "col": 15,
+      "row": 13,
+      "neighbors": [
+        "T-13-16",
+        "T-14-15",
+        "T-15-16"
+      ],
+      "bounds": {
+        "minX": 336,
+        "maxX": 383,
+        "minZ": 256,
+        "maxZ": 303
+      },
+      "plotAnchor": {
+        "x": 360,
+        "y": 64,
+        "z": 280
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-15-01",
+      "col": 0,
+      "row": 14,
+      "neighbors": [
+        "T-14-01",
+        "T-15-02"
+      ],
+      "bounds": {
+        "minX": -384,
+        "maxX": -337,
+        "minZ": 304,
+        "maxZ": 351
+      },
+      "plotAnchor": {
+        "x": -360,
+        "y": 64,
+        "z": 328
+      },
+      "kind": "reserve",
+      "reserveNumber": 4,
+      "hqAnchor": {
+        "x": -378,
+        "y": 64,
+        "z": 328
+      },
+      "hqWorkstationAnchor": {
+        "x": -353,
+        "y": 64,
+        "z": 328
+      }
+    },
+    {
+      "id": "T-15-02",
+      "col": 1,
+      "row": 14,
+      "neighbors": [
+        "T-14-02",
+        "T-15-01",
+        "T-15-03"
+      ],
+      "bounds": {
+        "minX": -336,
+        "maxX": -289,
+        "minZ": 304,
+        "maxZ": 351
+      },
+      "plotAnchor": {
+        "x": -312,
+        "y": 64,
+        "z": 328
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-15-03",
+      "col": 2,
+      "row": 14,
+      "neighbors": [
+        "T-14-03",
+        "T-15-02",
+        "T-15-04"
+      ],
+      "bounds": {
+        "minX": -288,
+        "maxX": -241,
+        "minZ": 304,
+        "maxZ": 351
+      },
+      "plotAnchor": {
+        "x": -264,
+        "y": 64,
+        "z": 328
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-15-04",
+      "col": 3,
+      "row": 14,
+      "neighbors": [
+        "T-14-04",
+        "T-15-03",
+        "T-15-05"
+      ],
+      "bounds": {
+        "minX": -240,
+        "maxX": -193,
+        "minZ": 304,
+        "maxZ": 351
+      },
+      "plotAnchor": {
+        "x": -216,
+        "y": 64,
+        "z": 328
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-15-05",
+      "col": 4,
+      "row": 14,
+      "neighbors": [
+        "T-14-05",
+        "T-15-04",
+        "T-15-06"
+      ],
+      "bounds": {
+        "minX": -192,
+        "maxX": -145,
+        "minZ": 304,
+        "maxZ": 351
+      },
+      "plotAnchor": {
+        "x": -168,
+        "y": 64,
+        "z": 328
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-15-06",
+      "col": 5,
+      "row": 14,
+      "neighbors": [
+        "T-14-06",
+        "T-15-05",
+        "T-15-07"
+      ],
+      "bounds": {
+        "minX": -144,
+        "maxX": -97,
+        "minZ": 304,
+        "maxZ": 351
+      },
+      "plotAnchor": {
+        "x": -120,
+        "y": 64,
+        "z": 328
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-15-07",
+      "col": 6,
+      "row": 14,
+      "neighbors": [
+        "T-14-07",
+        "T-15-06",
+        "T-15-08"
+      ],
+      "bounds": {
+        "minX": -96,
+        "maxX": -49,
+        "minZ": 304,
+        "maxZ": 351
+      },
+      "plotAnchor": {
+        "x": -72,
+        "y": 64,
+        "z": 328
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-15-08",
+      "col": 7,
+      "row": 14,
+      "neighbors": [
+        "T-14-08",
+        "T-15-07",
+        "T-15-09"
+      ],
+      "bounds": {
+        "minX": -48,
+        "maxX": -1,
+        "minZ": 304,
+        "maxZ": 351
+      },
+      "plotAnchor": {
+        "x": -24,
+        "y": 64,
+        "z": 328
+      },
+      "kind": "reserve",
+      "reserveNumber": 8,
+      "hqAnchor": {
+        "x": -42,
+        "y": 64,
+        "z": 328
+      },
+      "hqWorkstationAnchor": {
+        "x": -17,
+        "y": 64,
+        "z": 328
+      }
+    },
+    {
+      "id": "T-15-09",
+      "col": 8,
+      "row": 14,
+      "neighbors": [
+        "T-14-09",
+        "T-15-08",
+        "T-15-10"
+      ],
+      "bounds": {
+        "minX": 0,
+        "maxX": 47,
+        "minZ": 304,
+        "maxZ": 351
+      },
+      "plotAnchor": {
+        "x": 24,
+        "y": 64,
+        "z": 328
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-15-10",
+      "col": 9,
+      "row": 14,
+      "neighbors": [
+        "T-14-10",
+        "T-15-09",
+        "T-15-11"
+      ],
+      "bounds": {
+        "minX": 48,
+        "maxX": 95,
+        "minZ": 304,
+        "maxZ": 351
+      },
+      "plotAnchor": {
+        "x": 72,
+        "y": 64,
+        "z": 328
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-15-11",
+      "col": 10,
+      "row": 14,
+      "neighbors": [
+        "T-14-11",
+        "T-15-10",
+        "T-15-12"
+      ],
+      "bounds": {
+        "minX": 96,
+        "maxX": 143,
+        "minZ": 304,
+        "maxZ": 351
+      },
+      "plotAnchor": {
+        "x": 120,
+        "y": 64,
+        "z": 328
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-15-12",
+      "col": 11,
+      "row": 14,
+      "neighbors": [
+        "T-14-12",
+        "T-15-11",
+        "T-15-13"
+      ],
+      "bounds": {
+        "minX": 144,
+        "maxX": 191,
+        "minZ": 304,
+        "maxZ": 351
+      },
+      "plotAnchor": {
+        "x": 168,
+        "y": 64,
+        "z": 328
+      },
+      "kind": "reserve",
+      "reserveNumber": 10,
+      "hqAnchor": {
+        "x": 150,
+        "y": 64,
+        "z": 328
+      },
+      "hqWorkstationAnchor": {
+        "x": 175,
+        "y": 64,
+        "z": 328
+      }
+    },
+    {
+      "id": "T-15-13",
+      "col": 12,
+      "row": 14,
+      "neighbors": [
+        "T-14-13",
+        "T-15-12",
+        "T-15-14"
+      ],
+      "bounds": {
+        "minX": 192,
+        "maxX": 239,
+        "minZ": 304,
+        "maxZ": 351
+      },
+      "plotAnchor": {
+        "x": 216,
+        "y": 64,
+        "z": 328
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-15-14",
+      "col": 13,
+      "row": 14,
+      "neighbors": [
+        "T-14-14",
+        "T-15-13",
+        "T-15-15"
+      ],
+      "bounds": {
+        "minX": 240,
+        "maxX": 287,
+        "minZ": 304,
+        "maxZ": 351
+      },
+      "plotAnchor": {
+        "x": 264,
+        "y": 64,
+        "z": 328
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-15-15",
+      "col": 14,
+      "row": 14,
+      "neighbors": [
+        "T-14-15",
+        "T-15-14",
+        "T-15-16"
+      ],
+      "bounds": {
+        "minX": 288,
+        "maxX": 335,
+        "minZ": 304,
+        "maxZ": 351
+      },
+      "plotAnchor": {
+        "x": 312,
+        "y": 64,
+        "z": 328
+      },
+      "kind": "neutral"
+    },
+    {
+      "id": "T-15-16",
+      "col": 15,
+      "row": 14,
+      "neighbors": [
+        "T-14-16",
+        "T-15-15"
+      ],
+      "bounds": {
+        "minX": 336,
+        "maxX": 383,
+        "minZ": 304,
+        "maxZ": 351
+      },
+      "plotAnchor": {
+        "x": 360,
+        "y": 64,
+        "z": 328
+      },
+      "kind": "reserve",
+      "reserveNumber": 2,
+      "hqAnchor": {
+        "x": 342,
+        "y": 64,
+        "z": 328
+      },
+      "hqWorkstationAnchor": {
+        "x": 367,
+        "y": 64,
+        "z": 328
+      }
+    }
+  ],
+  "reserveSites": [
+    {
+      "number": 1,
+      "territoryId": "T-01-01",
+      "flagId": "F-01"
+    },
+    {
+      "number": 2,
+      "territoryId": "T-15-16",
+      "flagId": "F-02"
+    },
+    {
+      "number": 3,
+      "territoryId": "T-01-16",
+      "flagId": "F-03"
+    },
+    {
+      "number": 4,
+      "territoryId": "T-15-01",
+      "flagId": "F-04"
+    },
+    {
+      "number": 5,
+      "territoryId": "T-01-08",
+      "flagId": "F-05"
+    },
+    {
+      "number": 6,
+      "territoryId": "T-08-01",
+      "flagId": "F-06"
+    },
+    {
+      "number": 7,
+      "territoryId": "T-08-16",
+      "flagId": "F-07"
+    },
+    {
+      "number": 8,
+      "territoryId": "T-15-08",
+      "flagId": "F-08"
+    },
+    {
+      "number": 9,
+      "territoryId": "T-01-12",
+      "flagId": "F-09"
+    },
+    {
+      "number": 10,
+      "territoryId": "T-15-12",
+      "flagId": "F-10"
+    },
+    {
+      "number": 11,
+      "territoryId": "T-01-04",
+      "flagId": "F-11"
+    },
+    {
+      "number": 12,
+      "territoryId": "T-04-01",
+      "flagId": "F-12"
+    },
+    {
+      "number": 13,
+      "territoryId": "T-04-14",
+      "flagId": "F-13"
+    },
+    {
+      "number": 14,
+      "territoryId": "T-11-03",
+      "flagId": "F-14"
+    },
+    {
+      "number": 15,
+      "territoryId": "T-11-14",
+      "flagId": "F-15"
+    },
+    {
+      "number": 16,
+      "territoryId": "T-14-04",
+      "flagId": "F-16"
+    },
+    {
+      "number": 17,
+      "territoryId": "T-03-06",
+      "flagId": "F-17"
+    },
+    {
+      "number": 18,
+      "territoryId": "T-03-10",
+      "flagId": "F-18"
+    },
+    {
+      "number": 19,
+      "territoryId": "T-06-03",
+      "flagId": "F-19"
+    },
+    {
+      "number": 20,
+      "territoryId": "T-13-10",
+      "flagId": "F-20"
+    },
+    {
+      "number": 21,
+      "territoryId": "T-06-15",
+      "flagId": "F-21"
+    },
+    {
+      "number": 22,
+      "territoryId": "T-13-02",
+      "flagId": "F-22"
+    },
+    {
+      "number": 23,
+      "territoryId": "T-08-12",
+      "flagId": "F-23"
+    },
+    {
+      "number": 24,
+      "territoryId": "T-11-07",
+      "flagId": "F-24"
+    },
+    {
+      "number": 25,
+      "territoryId": "T-05-08",
+      "flagId": "F-25"
+    },
+    {
+      "number": 26,
+      "territoryId": "T-08-05",
+      "flagId": "F-26"
+    },
+    {
+      "number": 27,
+      "territoryId": "T-04-04",
+      "flagId": "F-27"
+    },
+    {
+      "number": 28,
+      "territoryId": "T-12-05",
+      "flagId": "F-28"
+    },
+    {
+      "number": 29,
+      "territoryId": "T-12-12",
+      "flagId": "F-29"
+    },
+    {
+      "number": 30,
+      "territoryId": "T-05-11",
+      "flagId": "F-30"
+    },
+    {
+      "number": 31,
+      "territoryId": "T-06-13",
+      "flagId": "F-31"
+    },
+    {
+      "number": 32,
+      "territoryId": "T-05-06",
+      "flagId": "F-32"
+    },
+    {
+      "number": 33,
+      "territoryId": "T-08-08",
+      "flagId": "F-33"
+    },
+    {
+      "number": 34,
+      "territoryId": "T-10-10",
+      "flagId": "F-34"
+    },
+    {
+      "number": 35,
+      "territoryId": "T-07-10",
+      "flagId": "F-35"
+    },
+    {
+      "number": 36,
+      "territoryId": "T-06-07",
+      "flagId": "F-36"
+    },
+    {
+      "number": 37,
+      "territoryId": "T-06-09",
+      "flagId": "F-37"
+    },
+    {
+      "number": 38,
+      "territoryId": "T-07-06",
+      "flagId": "F-38"
+    },
+    {
+      "number": 39,
+      "territoryId": "T-09-06",
+      "flagId": "F-39"
+    },
+    {
+      "number": 40,
+      "territoryId": "T-09-11",
+      "flagId": "F-40"
+    }
+  ],
+  "flagPatterns": {
+    "vertical_stripe": [
+      "00100",
+      "00100",
+      "00100",
+      "00100",
+      "00100"
+    ],
+    "horizontal_stripe": [
+      "00000",
+      "00000",
+      "11111",
+      "00000",
+      "00000"
+    ],
+    "cross": [
+      "00100",
+      "00100",
+      "11111",
+      "00100",
+      "00100"
+    ],
+    "saltire": [
+      "10001",
+      "01010",
+      "00100",
+      "01010",
+      "10001"
+    ],
+    "northwest_corner": [
+      "11000",
+      "11000",
+      "00000",
+      "00000",
+      "00000"
+    ],
+    "border": [
+      "11111",
+      "10001",
+      "10001",
+      "10001",
+      "11111"
+    ]
+  },
+  "flags": [
+    {
+      "id": "F-01",
+      "baseWool": "minecraft:pink_wool",
+      "accentWool": "minecraft:black_wool",
+      "pattern": "vertical_stripe"
+    },
+    {
+      "id": "F-02",
+      "baseWool": "minecraft:white_wool",
+      "accentWool": "minecraft:blue_wool",
+      "pattern": "horizontal_stripe"
+    },
+    {
+      "id": "F-03",
+      "baseWool": "minecraft:yellow_wool",
+      "accentWool": "minecraft:black_wool",
+      "pattern": "cross"
+    },
+    {
+      "id": "F-04",
+      "baseWool": "minecraft:light_gray_wool",
+      "accentWool": "minecraft:blue_wool",
+      "pattern": "saltire"
+    },
+    {
+      "id": "F-05",
+      "baseWool": "minecraft:yellow_wool",
+      "accentWool": "minecraft:purple_wool",
+      "pattern": "northwest_corner"
+    },
+    {
+      "id": "F-06",
+      "baseWool": "minecraft:light_blue_wool",
+      "accentWool": "minecraft:blue_wool",
+      "pattern": "border"
+    },
+    {
+      "id": "F-07",
+      "baseWool": "minecraft:pink_wool",
+      "accentWool": "minecraft:gray_wool",
+      "pattern": "vertical_stripe"
+    },
+    {
+      "id": "F-08",
+      "baseWool": "minecraft:yellow_wool",
+      "accentWool": "minecraft:magenta_wool",
+      "pattern": "horizontal_stripe"
+    },
+    {
+      "id": "F-09",
+      "baseWool": "minecraft:lime_wool",
+      "accentWool": "minecraft:red_wool",
+      "pattern": "cross"
+    },
+    {
+      "id": "F-10",
+      "baseWool": "minecraft:white_wool",
+      "accentWool": "minecraft:magenta_wool",
+      "pattern": "saltire"
+    },
+    {
+      "id": "F-11",
+      "baseWool": "minecraft:yellow_wool",
+      "accentWool": "minecraft:brown_wool",
+      "pattern": "northwest_corner"
+    },
+    {
+      "id": "F-12",
+      "baseWool": "minecraft:light_gray_wool",
+      "accentWool": "minecraft:gray_wool",
+      "pattern": "border"
+    },
+    {
+      "id": "F-13",
+      "baseWool": "minecraft:yellow_wool",
+      "accentWool": "minecraft:red_wool",
+      "pattern": "vertical_stripe"
+    },
+    {
+      "id": "F-14",
+      "baseWool": "minecraft:lime_wool",
+      "accentWool": "minecraft:brown_wool",
+      "pattern": "horizontal_stripe"
+    },
+    {
+      "id": "F-15",
+      "baseWool": "minecraft:light_blue_wool",
+      "accentWool": "minecraft:black_wool",
+      "pattern": "cross"
+    },
+    {
+      "id": "F-16",
+      "baseWool": "minecraft:white_wool",
+      "accentWool": "minecraft:green_wool",
+      "pattern": "saltire"
+    },
+    {
+      "id": "F-17",
+      "baseWool": "minecraft:orange_wool",
+      "accentWool": "minecraft:blue_wool",
+      "pattern": "northwest_corner"
+    },
+    {
+      "id": "F-18",
+      "baseWool": "minecraft:white_wool",
+      "accentWool": "minecraft:black_wool",
+      "pattern": "border"
+    },
+    {
+      "id": "F-19",
+      "baseWool": "minecraft:pink_wool",
+      "accentWool": "minecraft:brown_wool",
+      "pattern": "vertical_stripe"
+    },
+    {
+      "id": "F-20",
+      "baseWool": "minecraft:green_wool",
+      "accentWool": "minecraft:black_wool",
+      "pattern": "horizontal_stripe"
+    },
+    {
+      "id": "F-21",
+      "baseWool": "minecraft:white_wool",
+      "accentWool": "minecraft:brown_wool",
+      "pattern": "cross"
+    },
+    {
+      "id": "F-22",
+      "baseWool": "minecraft:yellow_wool",
+      "accentWool": "minecraft:green_wool",
+      "pattern": "saltire"
+    },
+    {
+      "id": "F-23",
+      "baseWool": "minecraft:white_wool",
+      "accentWool": "minecraft:cyan_wool",
+      "pattern": "northwest_corner"
+    },
+    {
+      "id": "F-24",
+      "baseWool": "minecraft:lime_wool",
+      "accentWool": "minecraft:purple_wool",
+      "pattern": "border"
+    },
+    {
+      "id": "F-25",
+      "baseWool": "minecraft:orange_wool",
+      "accentWool": "minecraft:black_wool",
+      "pattern": "vertical_stripe"
+    },
+    {
+      "id": "F-26",
+      "baseWool": "minecraft:white_wool",
+      "accentWool": "minecraft:gray_wool",
+      "pattern": "horizontal_stripe"
+    },
+    {
+      "id": "F-27",
+      "baseWool": "minecraft:yellow_wool",
+      "accentWool": "minecraft:blue_wool",
+      "pattern": "cross"
+    },
+    {
+      "id": "F-28",
+      "baseWool": "minecraft:cyan_wool",
+      "accentWool": "minecraft:black_wool",
+      "pattern": "saltire"
+    },
+    {
+      "id": "F-29",
+      "baseWool": "minecraft:yellow_wool",
+      "accentWool": "minecraft:gray_wool",
+      "pattern": "northwest_corner"
+    },
+    {
+      "id": "F-30",
+      "baseWool": "minecraft:pink_wool",
+      "accentWool": "minecraft:blue_wool",
+      "pattern": "border"
+    },
+    {
+      "id": "F-31",
+      "baseWool": "minecraft:magenta_wool",
+      "accentWool": "minecraft:black_wool",
+      "pattern": "vertical_stripe"
+    },
+    {
+      "id": "F-32",
+      "baseWool": "minecraft:lime_wool",
+      "accentWool": "minecraft:gray_wool",
+      "pattern": "horizontal_stripe"
+    },
+    {
+      "id": "F-33",
+      "baseWool": "minecraft:pink_wool",
+      "accentWool": "minecraft:red_wool",
+      "pattern": "cross"
+    },
+    {
+      "id": "F-34",
+      "baseWool": "minecraft:light_blue_wool",
+      "accentWool": "minecraft:gray_wool",
+      "pattern": "saltire"
+    },
+    {
+      "id": "F-35",
+      "baseWool": "minecraft:lime_wool",
+      "accentWool": "minecraft:blue_wool",
+      "pattern": "northwest_corner"
+    },
+    {
+      "id": "F-36",
+      "baseWool": "minecraft:light_gray_wool",
+      "accentWool": "minecraft:black_wool",
+      "pattern": "border"
+    },
+    {
+      "id": "F-37",
+      "baseWool": "minecraft:white_wool",
+      "accentWool": "minecraft:red_wool",
+      "pattern": "vertical_stripe"
+    },
+    {
+      "id": "F-38",
+      "baseWool": "minecraft:pink_wool",
+      "accentWool": "minecraft:purple_wool",
+      "pattern": "horizontal_stripe"
+    },
+    {
+      "id": "F-39",
+      "baseWool": "minecraft:lime_wool",
+      "accentWool": "minecraft:black_wool",
+      "pattern": "cross"
+    },
+    {
+      "id": "F-40",
+      "baseWool": "minecraft:white_wool",
+      "accentWool": "minecraft:purple_wool",
+      "pattern": "saltire"
+    }
+  ]
+}

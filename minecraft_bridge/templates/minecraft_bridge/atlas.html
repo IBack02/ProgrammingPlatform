@@ -1,0 +1,64 @@
+{% load static %}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Атлас земель · dBug × Minecraft</title>
+<link rel="stylesheet" href="{% static 'minecraft_bridge/atlas.css' %}?v={{ assets }}">
+<script src="{% static 'minecraft_bridge/atlas.js' %}?v={{ assets }}" defer></script>
+</head>
+<body data-data="data?v={{ version }}" data-state="state" data-teacher="{{ teacher|yesno:'1,0' }}">
+<header>
+<div class="brand"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M2 11 20 1l18 10v22L20 43 2 33" fill="#256a60"/><path d="M2 11 20 21v22L2 33" fill="#40b997"/><path d="M2 11 20 1l18 10-18 10" fill="#95f5ba"/><path d="m8 18 7 4v4l-7-4zm13 10 7-4v4l-7 4zm7-8 7-4v4l-7 4z" fill="#11252b"/><path d="m9 10 6-3 6 3-6 3z" fill="#5ece9e"/></svg>
+<div><a class="back" href="{{ back }}">← {{ back_text }}</a><h1>Атлас земель</h1></div></div>
+<nav class="pages" aria-label="Разделы атласа"><a href="#map" id="pageMap" aria-current="page">Карта</a><a href="#guide" id="pageGuide">Персонажи и здания</a></nav>
+<div class="world"><b id="phase">Загрузка…</b><span class="seed" id="seed"></span></div>
+</header>
+<main id="mapPage"><section aria-label="Карта мира">
+<div class="tools">
+<div class="row switch" role="group" aria-label="Слой карты"><button id="surface" aria-pressed="true">Рельеф</button><button id="elevation" aria-pressed="false">Высоты</button><button id="owners" aria-pressed="false">Владения</button></div>
+<button id="grid" aria-pressed="true">Сетка</button>
+<div class="zoom"><button id="minus" aria-label="Отдалить" title="Отдалить">−</button><output id="zoom">100%</output>
+<button id="plus" aria-label="Приблизить" title="Приблизить">+</button>
+<button id="fit" aria-label="Показать всю карту" title="Показать всю карту"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></button></div>
+</div>
+<div class="stage">
+<canvas id="map" tabindex="0" aria-label="Выберите участок мышью или стрелками. Колесо меняет масштаб. Клавиша Home показывает всю карту."></canvas>
+<div class="compass">С<svg viewBox="0 0 20 28"><path fill="#a4ffdf" d="M10 0 1 25l9-8"/><path fill="#419d85" d="m10 0 9 25-9-8"/></svg></div>
+<div id="tip" hidden></div><div id="scale"><span id="rulerText"></span><div id="ruler"></div></div>
+<p id="loading">Загружаю карту…</p>
+</div>
+<div class="legend"><div class="keys" id="keys"></div><span id="scaleKey"></span></div>
+</section>
+<aside>
+<div id="selection" aria-live="polite">
+<div class="detail"><div><span id="kind" class="tag"></span><h2 id="title"></h2><span id="selectedId"></span></div><canvas width="300" height="220" id="mini"></canvas></div>
+<p id="description"></p>
+<ul id="facts"></ul>
+<div class="coords"><div><small id="xyzLabel"></small><br><span id="xyz"></span></div><button id="copy" aria-label="Копировать координаты"><svg width="15" height="16" viewBox="0 0 15 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="10" rx="1"/><path d="M10 3V1H1v10h2"/></svg><span id="copyText">Копировать</span></button></div>
+<div class="row"><div id="second"></div><button id="focus">Приблизить</button></div>
+</div>
+<label class="search">
+<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6.6" cy="6.6" r="5.4"/><path d="m10.5 10.5 4.7 4.7"/></svg>
+<input type="search" id="search" placeholder="Поиск: M12, имя, здание" aria-label="Найти участок"></label>
+<nav class="filters" aria-label="Список объектов"><button id="special" class="active">Особые</button><button id="starts">Штабы</button><button id="holders">Владельцы</button><button id="all">Все</button></nav>
+<div id="list"></div>
+<footnote id="live">Связь с сезоном…</footnote>
+</aside>
+</main>
+<main id="guidePage" hidden>
+<div class="guide">
+<section class="intro"><h2>Персонажи и здания</h2>
+<p>Доход персонажа в сутки равен сумме «вес здания × характеристика», делённой на 200, и умноженной на множитель уровня здания. Чем лучше характеристики героя совпадают с весами здания, тем больше Кубоидов он приносит.</p></section>
+<section><div class="head"><h3>Персонажи</h3><div class="row switch" role="group" aria-label="Редкость" id="rarityFilter"></div></div>
+<div id="heroes" class="heroes"></div></section>
+<section><h3>Здания и характеристики</h3><p class="hint">Веса показывают, какую долю каждой характеристики здание превращает в доход. В каждой строке сумма 100%.</p>
+<div class="scroll"><table id="buildings" class="weights"></table></div></section>
+<section><div class="head"><h3>Совместимость: Кубоидов в сутки</h3><div class="row switch" role="group" aria-label="Уровень здания" id="levelSwitch"></div></div>
+<p class="hint">Без бонусов уникальных построек. Жирным выделено лучшее здание для героя, рамкой — лучший герой для здания.</p>
+<div class="scroll"><table id="matrix" class="matrix"></table></div></section>
+<section class="two"><div><h3>Уровни зданий</h3><div class="scroll"><table id="levels" class="plain"></table></div></div>
+<div><h3>Редкость</h3><div class="scroll"><table id="rarities" class="plain"></table></div></div></section>
+<section><h3>Уникальные постройки</h3><div id="landmarks" class="landmarks"></div></section>
+</div>
+</main>
+{{ guide|json_script:"atlas-guide" }}
+</body></html>

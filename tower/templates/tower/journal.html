@@ -23,6 +23,7 @@
     <a href="?tab=market&amp;section=sell"><span>{{ T.journal_duplicates }}</span><strong>{{ duplicate_count }}</strong></a>
   </div>
   <nav class="journal-tabs" aria-label="{{ T.tower_title }}">
+    {% if minecraft_enabled %}<a href="{% url 'minecraft_student' %}">Minecraft</a><a href="{% url 'minecraft_atlas' %}">Атлас земель</a>{% endif %}
     <a href="?tab=collection" {% if active_tab == 'collection' %}aria-current="page"{% endif %}>{{ T.journal_collection }}</a>
     <a href="?tab=packs" {% if active_tab == 'packs' %}aria-current="page"{% endif %}>{{ T.journal_packs }}</a>
     <a href="?tab=market" {% if active_tab == 'market' %}aria-current="page"{% endif %}>{{ T.journal_market }}</a>

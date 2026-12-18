@@ -3,3 +3,5 @@
 /artifacts/tower/collection-preview/runtime/
 /artifacts/tower/character-sets/runtime/
 /artifacts/tower/backups/
+# Local SQLite season of minecraft_bridge (Postgres schema "minecraft" in production).
+/minecraft-season/
