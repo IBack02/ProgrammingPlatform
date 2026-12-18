@@ -147,6 +147,9 @@ class SwitchAndSeasonTests(DbugInkBase):
         current = self.paper.get(f"{API}/current").json()
         self.assertEqual(current["seasonId"], season)
         self.assertEqual(current["phase"]["mode"], "development")
+        # A token pasted into the dashboard with a trailing line break still matches.
+        with patch.dict(os.environ, {"DBUG_PLUGIN_TOKEN": PAPER_TOKEN + "\r\n"}):
+            self.assertEqual(self.paper.get(f"{API}/current").status_code, 200)
 
     def test_another_worker_process_follows_the_launch(self):
         other_worker = service._build_engine(service.season_store())  # same store, separate engine

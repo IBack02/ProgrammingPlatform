@@ -47,7 +47,8 @@ def endpoint(view):
 
 
 def require_paper_token(request):
-    expected = os.environ.get("DBUG_PLUGIN_TOKEN", "")
+    # A token pasted into the hosting dashboard may end with a space or a line break.
+    expected = os.environ.get("DBUG_PLUGIN_TOKEN", "").strip()
     supplied = request.headers.get("Authorization", "")
     if len(expected) < 24 or not hmac.compare_digest(supplied.encode(), f"Bearer {expected}".encode()):
         raise Problem(401, "UNAUTHENTICATED", "Требуется токен игрового сервера.")

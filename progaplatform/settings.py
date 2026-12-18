@@ -91,13 +91,14 @@ TOWER_MANUAL_AWARD_LIMIT = int(os.environ.get("TOWER_MANUAL_AWARD_LIMIT", "10000
 TOWER_ADMIN_ADJUSTMENT_LIMIT = int(os.environ.get("TOWER_ADMIN_ADJUSTMENT_LIMIT", "1000000"))
 # Minecraft season (minecraft_bridge, docs/minecraft/DEPLOY.md). Off until the Paper server token is set:
 # DBUG_PLUGIN_TOKEN is read from the environment on every Paper request and never stored here.
-MINECRAFT_ENABLED = os.environ.get("MINECRAFT_ENABLED", "false").lower() == "true"
+# Values pasted into the Render dashboard may carry spaces or a line break; 1/yes/on also count as true.
+MINECRAFT_ENABLED = os.environ.get("MINECRAFT_ENABLED", "false").strip().lower() in {"true", "1", "yes", "on"}
 MINECRAFT_PUBLIC_BASE = os.environ.get("MINECRAFT_PUBLIC_BASE", "https://dbug.ink").rstrip("/")
 MINECRAFT_SERVER_ADDRESS = os.environ.get("MINECRAFT_SERVER_ADDRESS", "").strip()
 MINECRAFT_SEASON_SCHEMA = os.environ.get("MINECRAFT_SEASON_SCHEMA", "minecraft")
 MINECRAFT_SEASON_DIR = os.environ.get("MINECRAFT_SEASON_DIR", "")
 # Unlicensed (offline) Minecraft names can be borrowed, so every login is confirmed with a journal code.
-MINECRAFT_LINK_EVERY_LOGIN = os.environ.get("MINECRAFT_LINK_EVERY_LOGIN", "true").lower() == "true"
+MINECRAFT_LINK_EVERY_LOGIN = os.environ.get("MINECRAFT_LINK_EVERY_LOGIN", "true").strip().lower() not in {"false", "0", "no", "off"}
 X_FRAME_OPTIONS = "DENY"
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
 SIGNED_COOKIE_LEGACY_SALT_FALLBACK = False
