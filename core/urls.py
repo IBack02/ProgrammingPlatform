@@ -1,6 +1,6 @@
 from django.urls import path
 from django.views.generic import RedirectView
-from . import error_reports, exam_reports, exam_views, exam_work_export, game_views, guest_views, lesson_plan, lesson_views, module_import, module_order, peer_views, views
+from . import error_reports, exam_reports, exam_views, exam_work_export, game_views, guest_views, lesson_plan, lesson_views, module_import, module_order, peer_views, quick_lesson, views
 
 urlpatterns = [
     path("guest/<uuid:token>/", guest_views.guest_entry, name="guest_entry"),
@@ -49,6 +49,9 @@ urlpatterns = [
     path("teacher/login/", views.teacher_login_page, name="teacher_login_page"),
     path("teacher/change-pin/", views.teacher_change_pin_page, name="teacher_change_pin_page"),
     path("teacher/", views.teacher_dashboard_page, name="teacher_dashboard_page"),
+    path("teacher/analytics/", views.teacher_analytics_page, name="teacher_analytics_page"),
+    path("api/teacher/quick-lesson/", quick_lesson.teacher_quick_lesson_start, name="teacher_quick_lesson_start"),
+    path("api/teacher/quick-lesson/<int:job_id>/", quick_lesson.teacher_quick_lesson_status, name="teacher_quick_lesson_status"),
     path("teacher/sessions/", views.teacher_sessions_page, name="teacher_sessions_page"),
     path("teacher/classes/", views.teacher_classes_page, name="teacher_classes_page"),
     path("teacher/students/", views.teacher_students_page, name="teacher_students_page"),

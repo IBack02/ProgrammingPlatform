@@ -202,7 +202,7 @@ class PeerAssessmentFlowTests(TestCase):
         self.assertContains(reviewer_profile, self.author.full_name)
         self.assertContains(reviewer_profile, review.comment)
 
-        dashboard = self.teacher_client.get("/teacher/")
+        dashboard = self.teacher_client.get("/teacher/analytics/")
         self.assertEqual(dashboard.status_code, 200)
         self.assertIn(
             f'"exam_ids": [{self.exam.id}]',
@@ -506,7 +506,7 @@ class PeerAssessmentFlowTests(TestCase):
         self.assertEqual(exam_chart["teacher_percentages"], [80.0])
         self.assertEqual(exam_chart["peer_percentages"], [60.0])
 
-        teacher_dashboard = self.teacher_client.get("/teacher/")
+        teacher_dashboard = self.teacher_client.get("/teacher/analytics/")
         self.assertEqual(teacher_dashboard.status_code, 200)
         teacher_chart = teacher_dashboard.context["exam_chart_json"]
         self.assertEqual(teacher_chart["labels"], [self.exam.title])

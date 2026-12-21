@@ -3,374 +3,341 @@
 {% block subtitle %}{{ T.dashboard_subtitle }}{% endblock %}
 
 {% block content %}
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-
 <style>
-  .dash-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-  @media (max-width: 1100px) {
-    .dash-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 640px) {
-    .dash-grid { grid-template-columns: 1fr; }
-  }
-
-  .stat-card {
-    background: linear-gradient(180deg, #ffffff, #f9fbff);
-    border: 1px solid #e5e7eb;
-    border-radius: 14px;
-    padding: 14px;
-    box-shadow: 0 10px 20px rgba(17,24,39,.06);
-    transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
-  }
-  .stat-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 24px rgba(17,24,39,.08);
-    border-color: #bfdbfe;
-  }
-
-  .stat-label {
-    font-size: 12px;
-    color: #6b7280;
-    margin-bottom: 6px;
-  }
-  .stat-value {
-    font-size: 24px;
-    font-weight: 900;
-    color: #111827;
-  }
-
-  .section-title {
-    font-weight: 900;
-    margin-bottom: 8px;
-  }
-  .small-muted {
-    font-size: 12px;
-    color: #6b7280;
-  }
-
-  .filter-row {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .control {
-    padding: 8px 10px;
-    border-radius: 10px;
-    border: 1px solid #e5e7eb;
-    background: #fff;
-  }
-
-  .analytics-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin-top: 12px;
-  }
-  .chart-switch { display:inline-flex;gap:4px;padding:4px;border:1px solid #e5e7eb;border-radius:12px;background:#f8fafc; }
-  .chart-switch button { border:0;border-radius:8px;padding:7px 10px;background:transparent;color:#475569;font:inherit;font-size:12px;font-weight:800;cursor:pointer; }
-  .chart-switch button.active { background:#0f172a;color:#fff;box-shadow:0 4px 10px rgba(15,23,42,.16); }
-  .chart-wrap { height:360px;margin-top:12px;position:relative; }
-  .chart-wrap canvas { width:100% !important;height:100% !important; }
-
-  .student-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-  }
-  @media (max-width: 980px) {
-    .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 640px) {
-    .student-grid { grid-template-columns: 1fr; }
-  }
-
-  .student-card {
-    cursor: pointer;
-    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
-  }
-  .student-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 28px rgba(17,24,39,.08);
-    border-color: #bfdbfe;
-  }
-
-  .student-name {
-    font-weight: 900;
-    color: #111827;
-  }
-
-  .pill {
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 999px;
-    border: 1px solid #e5e7eb;
-    color: #111827;
-    background: #f9fafb;
-  }
-
-  .bars {
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .bar-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-  .bar-label {
-    width: 110px;
-    font-size: 12px;
-    color: #6b7280;
-    flex-shrink: 0;
-  }
-  .bar-track {
-    flex: 1;
-    height: 10px;
-    background: #eef2ff;
-    border-radius: 999px;
-    overflow: hidden;
-  }
-  .bar-fill {
-    height: 100%;
-    width: 0%;
-    background: #0ea5e9;
-    transition: width .25s ease;
-  }
-
-  .empty-box {
-    border: 1px dashed #d1d5db;
-    border-radius: 12px;
-    padding: 16px;
-    color: #6b7280;
-    background: #fafafa;
-  }
+  .home-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:12px;align-items:start}
+  @media (max-width:900px){.home-grid{grid-template-columns:1fr}}
+  .home-title{margin:0 0 4px;font-size:18px;font-weight:900}
+  .ql-form{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .ql-label{display:block;font-size:13px;font-weight:800;color:#334155;margin-bottom:6px;padding:0}
+  .ql-prompt{width:100%;box-sizing:border-box;min-height:112px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;line-height:1.45;resize:vertical;background:#fff}
+  .ql-prompt:focus{outline:2px solid #38bdf8;outline-offset:1px;border-color:#0ea5e9}
+  .ql-examples{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+  .ql-chip{appearance:none;border:1px solid #e2e8f0;background:#f8fafc;border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;cursor:pointer;color:#334155}
+  .ql-chip:hover,.ql-chip:focus-visible{border-color:#0ea5e9}
+  .ql-fieldset{border:0;margin:0;padding:0;min-width:0}
+  .ui-choice-cards.ql-kinds{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media (max-width:640px){.ui-choice-cards.ql-kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .ql-kinds label span{font-size:12px;color:#64748b;line-height:1.35}
+  .ql-kinds label:has(input:focus-visible){outline:2px solid #38bdf8;outline-offset:2px}
+  .ql-row{display:flex;flex-wrap:wrap;gap:12px}
+  .ql-row label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800;color:#334155}
+  .ql-row select{min-width:170px;padding:8px 10px;border-radius:10px;border:1px solid #e5e7eb;background:#fff;font:inherit;font-weight:400}
+  .ql-classes summary{cursor:pointer;font-size:13px;font-weight:800;color:#334155}
+  .ql-classes .ui-check-list{margin-top:8px}
+  .ql-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .btn-primary{appearance:none;border:0;border-radius:12px;padding:11px 20px;background:#0284c7;color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 14px rgba(2,132,199,.25)}
+  .btn-primary:hover{background:#0369a1}
+  .btn-primary:disabled{opacity:.6;cursor:progress}
+  .ql-message{font-size:13px;font-weight:700;color:#b91c1c}
+  .ql-jobs{display:flex;flex-direction:column;gap:8px}
+  .ql-jobs:not(:empty){margin-top:14px}
+  .ql-job{border:1px solid #bae6fd;border-radius:12px;padding:12px 14px;background:#f0f9ff}
+  .ql-job[data-status="completed"]{border-color:#bbf7d0;background:#f0fdf4}
+  .ql-job[data-status="failed"]{border-color:#fecaca;background:#fef2f2}
+  .ql-job-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .ql-job-title{font-weight:800;overflow-wrap:anywhere}
+  .ql-job-text{font-size:13px;margin-top:4px;color:#334155}
+  .ql-job-prompt{font-size:12px;color:#64748b;margin-top:4px;overflow-wrap:anywhere}
+  .ql-job-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .ql-dismiss{appearance:none;border:0;background:none;color:#64748b;font:inherit;font-size:12px;cursor:pointer;padding:2px 4px}
+  .ql-spinner{display:inline-block;width:13px;height:13px;border:2px solid #bae6fd;border-top-color:#0284c7;border-radius:50%;animation:ql-spin .8s linear infinite;vertical-align:-2px;margin-right:7px}
+  @keyframes ql-spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){.ql-spinner{animation:none}}
+  .side-stack{display:flex;flex-direction:column;gap:12px}
+  .side-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .side-head h2{margin:0;font-size:16px;font-weight:900}
+  .side-head a{font-size:13px}
+  .recent-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .recent-item{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border:1px solid #e5e7eb;border-radius:10px}
+  .recent-title{font-weight:800;overflow-wrap:anywhere}
+  .recent-meta{display:flex;gap:8px;align-items:center;font-size:12px;color:#64748b;flex-wrap:wrap}
+  .status-pill{font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid #e2e8f0;background:#f8fafc;color:#334155}
+  .status-pill.running{border-color:#bbf7d0;background:#dcfce7;color:#166534}
+  .recent-links{display:flex;gap:12px;font-size:13px;flex-wrap:wrap}
+  html[data-theme="dark"] .ql-prompt,
+  html[data-theme="dark"] .ql-chip,
+  html[data-theme="dark"] .recent-item,
+  html[data-theme="dark"] .status-pill,
+  html[data-theme="dark"] .ql-job{background:var(--theme-deep-soft);border-color:var(--theme-surface-soft);color:var(--theme-text)}
+  html[data-theme="dark"] .ql-job[data-status="completed"]{border-color:#3f7a52}
+  html[data-theme="dark"] .ql-job[data-status="failed"]{border-color:#8a3b3b}
+  html[data-theme="dark"] :where(.ql-label,.ql-row label,.ql-classes summary,.ql-job-text){color:var(--theme-text)}
+  html[data-theme="dark"] :where(.ql-kinds label span,.ql-job-prompt,.recent-meta,.ql-dismiss){color:var(--theme-muted)}
+  html[data-theme="dark"] .btn-primary{background:var(--theme-accent);color:#111}
+  html[data-theme="dark"] .ql-message{color:#fca5a5}
 </style>
 
-<div class="dash-grid" style="margin-bottom:12px;">
-  <div class="stat-card">
-    <div class="stat-label">{{ T.students_in_view }}</div>
-    <div class="stat-value">{{ student_cards|length }}</div>
-  </div>
+<div class="home-grid">
+  <section class="card" aria-labelledby="quickLessonTitle">
+    <h2 class="home-title" id="quickLessonTitle">{{ T.quick_lesson_title }}</h2>
+    <div class="ui-hint">{{ T.quick_lesson_hint }}</div>
 
-  <div class="stat-card">
-    <div class="stat-label">{{ T.classes_available }}</div>
-    <div class="stat-value">{{ classes|length }}</div>
-  </div>
-
-</div>
-
-<div class="card" style="margin-bottom:12px;">
-  <div class="section-title">{{ T.filters }}</div>
-  <form method="get" class="filter-row">
-    <div class="filter-row" style="gap:8px;">
-      <div class="small-muted"><b>{{ T.class_filter }}:</b></div>
-      <select name="class_id" class="control">
-        <option value="">{{ T.all_classes }}</option>
-        {% for c in classes %}
-          <option value="{{ c.id }}" {% if selected_class_id == c.id %}selected{% endif %}>{{ c.name }}</option>
-        {% endfor %}
-      </select>
-    </div>
-
-    <button class="btn" type="submit">{{ T.apply }}</button>
-  </form>
-</div>
-
-<div class="analytics-grid">
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+    <form id="quickLessonForm" class="ql-form" novalidate>
       <div>
-        <div class="section-title" id="chartTitle">{{ T.exam_performance }}</div>
-        <div class="small-muted" id="scaleNote"></div>
+        <label class="ql-label" for="qlPrompt">{{ T.quick_lesson_prompt_label }}</label>
+        <textarea id="qlPrompt" class="ql-prompt" maxlength="3000" placeholder="{{ T.quick_lesson_prompt_placeholder }}"></textarea>
+        <div class="ql-examples" id="qlExamples"><span class="ui-hint">{{ T.quick_lesson_examples_label }}</span></div>
       </div>
-      <div class="chart-switch">
-        <button type="button" id="examChartButton" class="active">{{ T.exams }}</button>
-        <button type="button" id="programmingChartButton">{{ T.programming_performance }}</button>
-      </div>
-    </div>
-    <div class="chart-wrap">
-      <canvas id="sessionChart"></canvas>
-    </div>
-  </div>
 
-</div>
-
-<div class="card" style="margin-top:12px;">
-  <div class="section-title" id="cardsTitle">{{ T.exam_student_indicators }}</div>
-
-  {% if student_cards %}
-    <div class="student-grid" id="studentsGrid">
-      {% for s in student_cards %}
-        <div class="card student-card" data-student-id="{{ s.id }}">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
-            <div>
-              <div class="student-name">{{ s.name }}</div>
-              <div class="small-muted">{{ s.class_name }} • <span class="programming-count" hidden>{{ T.sessions_count_short }}: {{ s.sessions_count }}</span><span class="exam-count">{{ T.exams }}: {{ s.exam_count }}</span></div>
-            </div>
-            <span class="pill">{{ T.open }}</span>
-          </div>
-
-          <div class="bars programming-metrics" hidden>
-            <div class="bar-row">
-              <div class="bar-label">{{ T.avg_attempts }}</div>
-              <div class="bar-track"><div class="bar-fill" data-val="{{ s.avg_total }}"></div></div>
-              <div class="small-muted">{{ s.avg_total }}</div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-label">{{ T.avg_accepted }}</div>
-              <div class="bar-track"><div class="bar-fill" data-val="{{ s.avg_accepted }}"></div></div>
-              <div class="small-muted">{{ s.avg_accepted }}</div>
-            </div>
-            <div class="bar-row">
-              <div class="bar-label">{{ T.avg_ai_requests }}</div>
-              <div class="bar-track"><div class="bar-fill" data-val="{{ s.avg_hints }}"></div></div>
-              <div class="small-muted">{{ s.avg_hints }}</div>
-            </div>
-          </div>
-          <div class="bars exam-metrics">
-            <div class="bar-row"><div class="bar-label">{{ T.exams }}</div><div class="small-muted">{{ s.exam_count }}</div></div>
-            <div class="bar-row"><div class="bar-label">{{ T.exam_teacher_score_percent }}</div><div class="bar-track"><div class="bar-fill percent-fill" data-val="{{ s.avg_teacher_percent|default_if_none:0 }}"></div></div><div class="small-muted">{% if s.avg_teacher_percent != None %}{{ s.avg_teacher_percent }}%{% else %}—{% endif %}</div></div>
-            <div class="bar-row"><div class="bar-label">{{ T.exam_peer_score_percent }}</div><div class="bar-track"><div class="bar-fill percent-fill" data-val="{{ s.avg_peer_percent|default_if_none:0 }}"></div></div><div class="small-muted">{% if s.avg_peer_percent != None %}{{ s.avg_peer_percent }}%{% else %}—{% endif %}</div></div>
-          </div>
+      <fieldset class="ql-fieldset">
+        <legend class="ql-label">{{ T.quick_lesson_include }}</legend>
+        <div class="ui-choice-cards ql-kinds">
+          <label><input type="checkbox" name="include" value="theory" checked><b>{{ T.quick_lesson_kind_theory }}</b><span>{{ T.quick_lesson_kind_theory_hint }}</span></label>
+          <label><input type="checkbox" name="include" value="quiz" checked><b>{{ T.quick_lesson_kind_quiz }}</b><span>{{ T.quick_lesson_kind_quiz_hint }}</span></label>
+          <label><input type="checkbox" name="include" value="coding" checked><b>{{ T.quick_lesson_kind_coding }}</b><span>{{ T.quick_lesson_kind_coding_hint }}</span></label>
+          <label><input type="checkbox" name="include" value="game"><b>{{ T.quick_lesson_kind_game }}</b><span>{{ T.quick_lesson_kind_game_hint }}</span></label>
         </div>
-      {% endfor %}
-    </div>
-  {% else %}
-    <div class="empty-box">{{ T.no_student_analytics }}</div>
-  {% endif %}
+      </fieldset>
+
+      <div class="ql-row">
+        <label>{{ T.quick_lesson_content_language }}
+          <select id="qlLanguage">
+            <option value="ru" {% if ui_lang == 'ru' %}selected{% endif %}>{{ T.russian }}</option>
+            <option value="kk" {% if ui_lang == 'kk' %}selected{% endif %}>{{ T.kazakh }}</option>
+            <option value="en" {% if ui_lang == 'en' %}selected{% endif %}>{{ T.english }}</option>
+          </select>
+        </label>
+        <label>{{ T.quick_lesson_programming_language }}
+          <select id="qlProgramming">
+            <option value="python" selected>Python</option>
+            <option value="cpp">C++</option>
+          </select>
+        </label>
+      </div>
+
+      {% if quick_classes %}
+      <details class="ql-classes">
+        <summary>{{ T.quick_lesson_classes }}</summary>
+        <div class="ui-check-list">
+          {% for c in quick_classes %}
+            <label><input type="checkbox" name="class_ids" value="{{ c.id }}"><span>{{ c.name }}</span></label>
+          {% endfor %}
+        </div>
+      </details>
+      {% endif %}
+
+      <div class="ql-actions">
+        <button class="btn-primary" type="submit" id="qlSubmit">{{ T.quick_lesson_submit }}</button>
+        <span class="ql-message" id="qlMessage" role="alert"></span>
+      </div>
+    </form>
+
+    <div class="ql-jobs" id="qlJobs" aria-live="polite"></div>
+  </section>
+
+  <aside class="side-stack">
+    <section class="card" aria-labelledby="recentLessonsTitle">
+      <div class="side-head">
+        <h2 id="recentLessonsTitle">{{ T.recent_lessons }}</h2>
+        <a href="/teacher/sessions/">{{ T.all_sessions }} →</a>
+      </div>
+      {% if recent_sessions %}
+        <ul class="recent-list">
+          {% for s in recent_sessions %}
+            <li class="recent-item">
+              <div class="recent-title">{{ s.title }}</div>
+              <div class="recent-meta">
+                <span class="status-pill {{ s.status }}">{% if s.status == "running" %}{{ T.running }}{% elif s.status == "draft" %}{{ T.draft }}{% else %}{{ T.stopped }}{% endif %}</span>
+                <span>{{ s.updated_at|date:"d.m.Y H:i" }}</span>
+              </div>
+              <div class="recent-links">
+                <a href="/teacher/modules/?session_id={{ s.id }}">{{ T.modules }}</a>
+                <a href="/teacher/sessions/{{ s.id }}/lesson/">{{ T.quick_lesson_run }}</a>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="ui-empty" style="margin-top:10px">{{ T.recent_lessons_empty }}</div>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <a class="btn" href="/teacher/analytics/">{{ T.analytics_open }} →</a>
+      <div class="ui-hint" style="margin-top:8px">{{ T.analytics_open_hint }}</div>
+    </section>
+  </aside>
 </div>
 
-{{ session_chart_json|json_script:"teacher-session-chart-data" }}
-{{ exam_chart_json|json_script:"teacher-exam-chart-data" }}
+{{ quick_jobs|json_script:"quick-lesson-jobs" }}
 <script>
-  const UI = {
-    chartNoteScaled: "{{ T.chart_note_scaled|escapejs }}",
-    totalSubmissions: "{{ T.total_submissions|escapejs }}",
-    acceptedSubmissions: "{{ T.accepted_submissions|escapejs }}",
-    assistantRequests: "{{ T.assistant_requests|escapejs }}",
-    examPerformance: "{{ T.exam_performance|escapejs }}",
-    programmingPerformance: "{{ T.submissions_by_session|escapejs }}",
-    teacherScore: "{{ T.exam_teacher_score_percent|escapejs }}",
-    peerScore: "{{ T.exam_peer_score_percent|escapejs }}",
-    examCards: "{{ T.exam_student_indicators|escapejs }}",
-    programmingCards: "{{ T.students_avg_per_session|escapejs }}"
+(() => {
+  const L = {
+    examples: "{{ T.quick_lesson_examples|escapejs }}",
+    working: "{{ T.quick_lesson_working|escapejs }}",
+    ready: "{{ T.quick_lesson_ready|escapejs }}",
+    modulesCount: "{{ T.quick_lesson_modules_count|escapejs }}",
+    reviewNote: "{{ T.quick_lesson_review_note|escapejs }}",
+    openEditor: "{{ T.quick_lesson_open_editor|escapejs }}",
+    run: "{{ T.quick_lesson_run|escapejs }}",
+    failed: "{{ T.quick_lesson_failed|escapejs }}",
+    retry: "{{ T.quick_lesson_retry|escapejs }}",
+    dismiss: "{{ T.quick_lesson_dismiss|escapejs }}",
+    networkError: "{{ T.quick_lesson_network_error|escapejs }}",
+    promptShort: "{{ T.quick_lesson_error_prompt_short|escapejs }}",
+    includeRequired: "{{ T.quick_lesson_error_include|escapejs }}",
+    unavailable: "{{ T.quick_lesson_error_unavailable|escapejs }}",
+  };
+  const DISMISSED_KEY = "quick-lesson-dismissed";
+  const form = document.getElementById("quickLessonForm");
+  const promptEl = document.getElementById("qlPrompt");
+  const submitBtn = document.getElementById("qlSubmit");
+  const messageEl = document.getElementById("qlMessage");
+  const jobsEl = document.getElementById("qlJobs");
+  const startedAt = new Map();
+
+  const csrfToken = () => {
+    const row = document.cookie.split("; ").find((item) => item.startsWith("csrftoken="));
+    return row ? decodeURIComponent(row.split("=")[1]) : "";
+  };
+  const dismissed = () => {
+    try { return JSON.parse(localStorage.getItem(DISMISSED_KEY) || "[]"); } catch (_) { return []; }
+  };
+  const dismiss = (id) => {
+    try { localStorage.setItem(DISMISSED_KEY, JSON.stringify([id, ...dismissed()].slice(0, 20))); } catch (_) { /* optional */ }
+  };
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
   };
 
-  const chartData = JSON.parse(document.getElementById("teacher-session-chart-data").textContent);
-  const examChartData = JSON.parse(document.getElementById("teacher-exam-chart-data").textContent);
-  const selectedClassId = "{{ selected_class_id|default_if_none:''|escapejs }}";
-  let dashboardChart = null;
-  let chartMode = "exam";
-  const shortLabel = value => { const text=String(value||""); return text.length>22 ? `${text.slice(0,21)}…` : text; };
-
-  const scaleNote = document.getElementById("scaleNote");
-  if (chartData.scale_factor && chartData.scale_factor !== 1) {
-    scaleNote.textContent = UI.chartNoteScaled.replace("{scale}", chartData.scale_factor);
-  } else {
-    scaleNote.textContent = "";
-  }
-
-  const programmingDatasets = [
-    {
-      label: chartData.scale_factor && chartData.scale_factor !== 1
-        ? `${UI.totalSubmissions} (÷${chartData.scale_factor})`
-        : UI.totalSubmissions,
-      data: chartData.datasets.totals || [],
-      borderWidth: 1,
-    }
-  ];
-
-  programmingDatasets.push({
-    label: UI.acceptedSubmissions,
-    data: chartData.datasets.accepted || [],
-    borderWidth: 1,
-  });
-
-  programmingDatasets.push({
-    label: UI.assistantRequests,
-    data: chartData.datasets.hints || [],
-    borderWidth: 1,
-  });
-
-  function renderDashboardChart(){
-    const isExam=chartMode==="exam";
-    const source=isExam?examChartData:chartData;
-    const datasets=isExam?[
-      {label:UI.teacherScore,data:source.teacher_percentages||[],borderColor:"#2563eb",backgroundColor:"#2563eb",tension:.25,spanGaps:true},
-      {label:UI.peerScore,data:source.peer_percentages||[],borderColor:"#dc2626",backgroundColor:"#dc2626",tension:.25,spanGaps:true}
-    ]:programmingDatasets;
-    document.getElementById("chartTitle").textContent=isExam?UI.examPerformance:UI.programmingPerformance;
-    document.getElementById("cardsTitle").textContent=isExam?UI.examCards:UI.programmingCards;
-    document.getElementById("scaleNote").style.display=isExam?"none":"block";
-    document.getElementById("examChartButton").classList.toggle("active",isExam);
-    document.getElementById("programmingChartButton").classList.toggle("active",!isExam);
-    document.querySelectorAll(".exam-metrics").forEach(row=>row.hidden=!isExam);
-    document.querySelectorAll(".programming-metrics").forEach(row=>row.hidden=isExam);
-    document.querySelectorAll(".exam-count").forEach(row=>row.hidden=!isExam);
-    document.querySelectorAll(".programming-count").forEach(row=>row.hidden=isExam);
-    applyCardBars(isExam);
-    if(dashboardChart)dashboardChart.destroy();
-    dashboardChart=new Chart(document.getElementById("sessionChart"), {
-      plugins: [window.siteThemeChartPlugin],
-      type:isExam?"line":"bar",
-      data:{labels:source.labels||[],datasets},
-      options: {
-        responsive: true,
-        maintainAspectRatio:false,
-        interaction:{mode:"index",intersect:false},
-        onClick:(_event,elements)=>{
-          if(!isExam||!elements.length)return;
-          const examId=source.exam_ids?.[elements[0].index];
-          if(!examId)return;
-          const classQuery=selectedClassId?`?class_id=${encodeURIComponent(selectedClassId)}`:"";
-          window.location.href=`/teacher/exams/${examId}/analytics/${classQuery}`;
-        },
-        onHover:(event,elements)=>{if(event.native?.target)event.native.target.style.cursor=isExam&&elements.length?"pointer":"default";},
-        plugins: {
-          legend: { position: "top" },
-          tooltip: { mode: "index", intersect: false,
-            callbacks:{title:items=>items.length?String(source.labels?.[items[0].dataIndex]||""):""}
-          }
-        },
-        scales: {
-          x: { stacked:false,ticks:{maxRotation:20,minRotation:0,autoSkip:true,callback:function(value){return shortLabel(this.getLabelForValue(value));}} },
-          y: { beginAtZero:true,max:isExam?100:undefined }
-        }
-      }
+  L.examples.split("|").filter(Boolean).forEach((topic) => {
+    const chip = el("button", "ql-chip", topic);
+    chip.type = "button";
+    chip.addEventListener("click", () => {
+      const current = promptEl.value.trim();
+      promptEl.value = current ? `${current}. ${topic}` : topic;
+      promptEl.focus();
     });
-  }
-  document.getElementById("examChartButton").onclick=()=>{chartMode="exam";renderDashboardChart();};
-  document.getElementById("programmingChartButton").onclick=()=>{chartMode="programming";renderDashboardChart();};
-  renderDashboardChart();
+    document.getElementById("qlExamples").appendChild(chip);
+  });
 
-  function applyCardBars(isExam){
-    if(isExam){
-      document.querySelectorAll(".exam-metrics .percent-fill").forEach(fill=>{
-        fill.style.width=Math.max(0,Math.min(100,parseFloat(fill.dataset.val||"0")))+"%";
+  function renderJob(job, note) {
+    let card = jobsEl.querySelector(`[data-job-id="${job.id}"]`);
+    if (!card) {
+      card = el("div", "ql-job");
+      card.dataset.jobId = job.id;
+      jobsEl.prepend(card);
+    }
+    card.dataset.status = job.status;
+    card.replaceChildren();
+    const head = el("div", "ql-job-head");
+    const body = el("div");
+    head.appendChild(body);
+
+    if (job.status === "pending") {
+      const title = el("div", "ql-job-title");
+      title.appendChild(el("span", "ql-spinner"));
+      title.append(L.working);
+      body.appendChild(title);
+      if (note) body.appendChild(el("div", "ql-job-text", note));
+    } else if (job.status === "completed") {
+      body.appendChild(el("div", "ql-job-title", `✓ ${L.ready}: ${job.session.title}`));
+      body.appendChild(el("div", "ql-job-text", `${L.modulesCount.replace("{count}", job.module_count)} · ${L.reviewNote}`));
+      const links = el("div", "ql-job-links");
+      const editor = el("a", "btn", L.openEditor);
+      editor.href = job.editor_url;
+      const lesson = el("a", "btn", L.run);
+      lesson.href = job.lesson_url;
+      links.append(editor, lesson);
+      body.appendChild(links);
+    } else {
+      body.appendChild(el("div", "ql-job-title", L.failed));
+      body.appendChild(el("div", "ql-job-text", job.error || L.unavailable));
+      const links = el("div", "ql-job-links");
+      const retry = el("button", "btn", L.retry);
+      retry.type = "button";
+      retry.addEventListener("click", () => {
+        promptEl.value = job.prompt || "";
+        promptEl.focus();
       });
-      return;
+      links.appendChild(retry);
+      body.appendChild(links);
     }
-    const fills=Array.from(document.querySelectorAll(".programming-metrics .bar-fill"));
-    const maxValue=Math.max(...fills.map(fill=>parseFloat(fill.dataset.val||"0")).filter(Number.isFinite),1);
-    fills.forEach(fill=>{
-      const value=parseFloat(fill.dataset.val||"0");
-      fill.style.width=Math.max(0,Math.min(100,(value/maxValue)*100))+"%";
-    });
+    if (job.prompt) body.appendChild(el("div", "ql-job-prompt", `«${job.prompt}»`));
+
+    if (job.status !== "pending") {
+      const close = el("button", "ql-dismiss", L.dismiss);
+      close.type = "button";
+      close.addEventListener("click", () => { dismiss(job.id); card.remove(); });
+      head.appendChild(close);
+    }
+    card.appendChild(head);
   }
 
-  document.querySelectorAll(".student-card").forEach(card => {
-    card.addEventListener("click", () => {
-      const id = card.dataset.studentId;
-      window.location.href = `/teacher/students/${id}/analytics/?mode=${encodeURIComponent(chartMode)}`;
-    });
+  function schedulePoll(job) {
+    if (!startedAt.has(job.id)) startedAt.set(job.id, Date.now());
+    const elapsed = Date.now() - startedAt.get(job.id);
+    setTimeout(() => poll(job), elapsed < 60000 ? 4000 : 8000);
+  }
+
+  async function poll(job) {
+    try {
+      const response = await fetch(`/api/teacher/quick-lesson/${job.id}/`, {
+        credentials: "same-origin",
+        headers: {"Accept": "application/json"},
+      });
+      if (response.status === 404) {
+        jobsEl.querySelector(`[data-job-id="${job.id}"]`)?.remove();
+        return;
+      }
+      const data = await response.json();
+      if (!response.ok || !data.ok) throw new Error(data.error || String(response.status));
+      renderJob(data.job);
+      if (data.job.status === "pending") schedulePoll(data.job);
+    } catch (_) {
+      renderJob(job, L.networkError);
+      setTimeout(() => poll(job), 10000);
+    }
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    messageEl.textContent = "";
+    const prompt = promptEl.value.trim();
+    const include = [...form.querySelectorAll('input[name="include"]:checked')].map((input) => input.value);
+    if (prompt.length < 10) { messageEl.textContent = L.promptShort; promptEl.focus(); return; }
+    if (!include.length) { messageEl.textContent = L.includeRequired; return; }
+
+    submitBtn.disabled = true;
+    try {
+      const response = await fetch("/api/teacher/quick-lesson/", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: {"Content-Type": "application/json", "Accept": "application/json", "X-CSRFToken": csrfToken()},
+        body: JSON.stringify({
+          prompt,
+          include,
+          language: document.getElementById("qlLanguage").value,
+          programming_language: document.getElementById("qlProgramming").value,
+          class_ids: [...form.querySelectorAll('input[name="class_ids"]:checked')].map((input) => Number(input.value)),
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.ok) {
+        messageEl.textContent = data.error || L.unavailable;
+        return;
+      }
+      promptEl.value = "";
+      renderJob(data.job);
+      schedulePoll(data.job);
+    } catch (_) {
+      messageEl.textContent = L.unavailable;
+    } finally {
+      submitBtn.disabled = false;
+    }
   });
+
+  const hidden = new Set(dismissed());
+  JSON.parse(document.getElementById("quick-lesson-jobs").textContent)
+    .filter((job) => job.status === "pending" || !hidden.has(job.id))
+    .reverse()
+    .forEach((job) => {
+      renderJob(job);
+      if (job.status === "pending") schedulePoll(job);
+    });
+})();
 </script>
 {% endblock %}

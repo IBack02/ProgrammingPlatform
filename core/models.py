@@ -1423,3 +1423,39 @@ class ServerErrorReport(models.Model):
 
     def __str__(self):
         return f"[{self.status_code}] {self.method} {self.path} ×{self.occurrences}"
+
+
+class QuickLessonJob(models.Model):
+    """One AI "quick lesson" request: the OpenAI background response and the lesson it became."""
+
+    class Status(models.TextChoices):
+        PENDING = "pending", "Pending"
+        COMPLETED = "completed", "Completed"
+        FAILED = "failed", "Failed"
+
+    teacher = models.ForeignKey(Teacher, on_delete=models.CASCADE, related_name="quick_lesson_jobs")
+    prompt = models.TextField()
+    options = models.JSONField(default=dict, blank=True)
+    model_name = models.CharField(max_length=64, blank=True, default="")
+    service_tier = models.CharField(max_length=16, blank=True, default="")
+    response_id = models.CharField(max_length=128, unique=True)
+    attempts = models.PositiveSmallIntegerField(default=1)
+    status = models.CharField(max_length=16, choices=Status.choices, default=Status.PENDING)
+    error = models.CharField(max_length=32, blank=True, default="")
+    session = models.ForeignKey(
+        Session, on_delete=models.SET_NULL, null=True, blank=True, related_name="quick_lesson_jobs"
+    )
+    module_count = models.PositiveSmallIntegerField(default=0)
+    tokens_in = models.PositiveIntegerField(null=True, blank=True)
+    tokens_out = models.PositiveIntegerField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    finished_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        verbose_name = "Quick lesson job"
+        verbose_name_plural = "Quick lesson jobs"
+        ordering = ["-created_at", "-id"]
+        indexes = [models.Index(fields=["teacher", "status"], name="quick_lesson_teacher_idx")]
+
+    def __str__(self):
+        return f"{self.teacher_id}: {self.status} {self.created_at:%Y-%m-%d %H:%M}"

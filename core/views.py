@@ -2704,9 +2704,31 @@ def teacher_login_page(request: HttpRequest):
 @teacher_required
 @ensure_csrf_cookie
 def teacher_dashboard_page(request: HttpRequest):
+    """Light start page: quick lesson builder and recent lessons, no analytics queries."""
+    from .quick_lesson import dashboard_jobs
+
+    teacher = _get_logged_in_teacher(request)
+    labels = UI_TRANSLATIONS[get_ui_lang(request)]
+    recent_sessions = (
+        Session.objects.filter(author=teacher)
+        .order_by("-updated_at")
+        .only("id", "title", "status", "updated_at")[:6]
+    )
+    classes = ClassGroup.objects.filter(owner=teacher).order_by("name").only("id", "name")
+    return render(request, "core/teacher/dashboard.html", {
+        "active": "dashboard",
+        "recent_sessions": recent_sessions,
+        "quick_classes": classes,
+        "quick_jobs": dashboard_jobs(teacher, labels),
+    })
+
+
+@teacher_required
+@ensure_csrf_cookie
+def teacher_analytics_page(request: HttpRequest):
     context = _build_dashboard_analytics_context(request)
     context["active"] = "dashboard"
-    return render(request, "core/teacher/dashboard.html", context)
+    return render(request, "core/teacher/analytics.html", context)
 
 
 @teacher_required

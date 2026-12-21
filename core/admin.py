@@ -323,3 +323,23 @@ class ServerErrorReportAdmin(admin.ModelAdmin):
             ),
         }
         return super().changelist_view(request, extra_context=extra_context)
+
+
+from .models import QuickLessonJob  # noqa: E402
+
+
+@admin.register(QuickLessonJob)
+class QuickLessonJobAdmin(admin.ModelAdmin):
+    """Read-only log of AI quick lessons: model, tier and token usage for cost tracking."""
+
+    list_display = ("created_at", "teacher", "status", "error", "model_name", "service_tier", "attempts", "tokens_in", "tokens_out", "session")
+    list_filter = ("status", "service_tier", "model_name")
+    search_fields = ("prompt", "teacher__full_name", "response_id")
+    list_select_related = ("teacher", "session")
+    readonly_fields = [field.name for field in QuickLessonJob._meta.fields]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
