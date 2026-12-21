@@ -295,6 +295,41 @@ for _lang, _labels in {
     JOURNAL_TEXT[_lang].update(_labels)
 
 
+# school-v5: guaranteed epic and legendary drops; the rising legendary chance resets only after a legendary.
+for _lang, _labels in {
+    "ru": {
+        "legendary_pack_chance": "Шанс легендарного персонажа в следующем паке",
+        "epic_guarantee_progress": "Паков подряд без эпического",
+        "epic_guaranteed_now": "В этом паке гарантирован эпический фрагмент.",
+        "legendary_guarantee_progress": "Паков подряд без легендарного",
+        "legendary_guaranteed_now": "В этом паке гарантирован легендарный персонаж.",
+        "guaranteed_drop": "гарантия",
+        "odds_hint": "Таблица показывает шансы обычных слотов без легендарного выпадения и гарантий. Легендарный персонаж проверяется один раз на весь пак и заменяет один случайный слот. Гарантированные эпический и легендарный слоты заменяют обычные.",
+        "pity_hint": "Шанс легендарного персонажа растёт с 0,6% до 5% за десять паков подряд без легендарного и держится на 5%, пока легендарный не выпадет. После выпадения шанс снова 0,6%. Десятый пак подряд без эпического фрагмента гарантированно содержит эпический фрагмент, двадцатый пак подряд без легендарного — легендарного персонажа. Каждый счётчик обнуляется, как только выпадает эпический или легендарный персонаж, случайно или по гарантии. После 4 паков подряд только с обычными фрагментами первый слот следующего — редкий или эпический (22:7).",
+    },
+    "kk": {
+        "legendary_pack_chance": "Келесі пакта аңыз кейіпкердің түсу ықтималдығы",
+        "epic_guarantee_progress": "Эпикалық түспеген қатарлас пактар",
+        "epic_guaranteed_now": "Бұл пакта эпикалық бөлікке кепілдік бар.",
+        "legendary_guarantee_progress": "Аңыз түспеген қатарлас пактар",
+        "legendary_guaranteed_now": "Бұл пакта аңыз кейіпкерге кепілдік бар.",
+        "guaranteed_drop": "кепілдік",
+        "odds_hint": "Кестеде аңыз түсімі мен кепілдіктерсіз слоттардың ықтималдығы берілген. Аңыз кейіпкер бүкіл пак үшін бір рет тексеріліп, бір кездейсоқ слотты алмастырады. Кепілді эпикалық және аңыз слоттар кәдімгі слоттардың орнына түседі.",
+        "pity_hint": "Аңыз кейіпкердің ықтималдығы аңыз түспеген он пак ішінде 0,6%-дан 5%-ға дейін өседі және аңыз түскенше 5% болып қалады. Аңыз түскеннен кейін ықтималдық қайтадан 0,6%. Эпикалық бөлік түспеген қатарынан оныншы пакта эпикалық бөлік, аңыз түспеген қатарынан жиырмасыншы пакта аңыз кейіпкер міндетті түрде түседі. Эпикалық не аңыз кездейсоқ немесе кепілдікпен түссе, сәйкес санауыш нөлденеді. Қатарынан 4 пакта тек кәдімгі бөліктер түссе, келесі пактың бірінші слоты сирек не эпикалық болады (22:7).",
+    },
+    "en": {
+        "legendary_pack_chance": "Legendary character chance in the next pack",
+        "epic_guarantee_progress": "Packs in a row without an epic",
+        "epic_guaranteed_now": "This pack guarantees an epic fragment.",
+        "legendary_guarantee_progress": "Packs in a row without a legendary",
+        "legendary_guaranteed_now": "This pack guarantees a legendary character.",
+        "guaranteed_drop": "guaranteed",
+        "odds_hint": "The table shows ordinary slot odds without a legendary drop or guarantees. A legendary roll is made once per pack and replaces one random slot. Guaranteed epic and legendary slots replace ordinary ones.",
+        "pity_hint": "The legendary chance rises from 0.6% to 5% over ten packs without a legendary and stays at 5% until one drops; then it starts again at 0.6%. The 10th pack in a row without an epic brings an epic fragment, and the 20th pack in a row without a legendary brings a legendary character. Each counter resets as soon as that rarity drops, by chance or by guarantee. After 4 common-only packs, the next pack's first slot is rare or epic (22:7).",
+    },
+}.items():
+    JOURNAL_TEXT[_lang].update(_labels)
+
 for _lang, _labels in {
     "ru": {
         "pack_tap": "Нажми на бустер, чтобы оторвать верхушку",

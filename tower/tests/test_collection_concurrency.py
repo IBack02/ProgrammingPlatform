@@ -1,6 +1,7 @@
 import io
 import uuid
 from unittest import skipUnless
+from unittest.mock import patch
 
 from django.core.management import call_command
 from django.db import connection
@@ -23,7 +24,7 @@ class CollectionConcurrencyTests(WalletFixtures, TransactionTestCase):
         call_command("seed_tower_catalog", stdout=io.StringIO())
 
     def pack(self, key):
-        return open_pack(student=self.student, offer="school", version="school-v4", request_id=key)
+        return open_pack(student=self.student, offer="school", version="school-v5", request_id=key)
 
     def test_identical_request_keeps_one_charge_and_one_random_result(self):
         self.award(amount=100)
@@ -35,13 +36,18 @@ class CollectionConcurrencyTests(WalletFixtures, TransactionTestCase):
         self.assertEqual((Wallet.objects.get().niscoin, PackOpening.objects.count()), (50, 1))
         self.assertEqual(TowerPlayer.objects.get().pack_cycle_position, 1)
 
-    def test_two_different_packs_advance_cycle_without_losing_a_step(self):
+    @patch("tower.services.collection._draw", return_value=("nis-coder", "common"))
+    @patch("tower.services.collection._legendary_slot", return_value=None)
+    def test_two_different_packs_advance_counters_without_losing_a_step(self, gate, draw):
         self.award(amount=100)
-        TowerPlayer.objects.update(pack_cycle_position=9)
+        TowerPlayer.objects.update(pack_cycle_position=3, epic_pity=8, legendary_pity=3)
         results = self.parallel(lambda: self.pack(uuid.uuid4()), lambda: self.pack(uuid.uuid4()))
         self.assertTrue(all(kind == "ok" for kind, result in results))
-        self.assertEqual(sorted(result["legendary_chance_bps"] for kind, result in results), [60, 500])
-        self.assertEqual(TowerPlayer.objects.get().pack_cycle_position, 1)
+        self.assertEqual(sorted(result["legendary_chance_bps"] for kind, result in results), [207, 256])
+        # Exactly one of the two packs is the 10th without an epic, so exactly one gets the guarantee.
+        self.assertEqual(sorted(result["epic_guaranteed"] for kind, result in results), [False, True])
+        player = TowerPlayer.objects.get()
+        self.assertEqual((player.pack_cycle_position, player.epic_pity, player.legendary_pity), (5, 0, 5))
         self.assertEqual((Wallet.objects.get().niscoin, PackOpening.objects.count()), (0, 2))
 
     def test_two_packs_cannot_spend_the_same_coins(self):

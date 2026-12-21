@@ -27,7 +27,7 @@ replaces one uniformly chosen slot; a pack cannot produce multiple legendary slo
 | 9 | 4.51% |
 | 10 | 5.00% |
 
-The next pack starts again at 0.60%. A legendary drop does not reset this cycle.
+The next pack starts again at 0.60%. A legendary drop does not reset this cycle. (Changed in `school-v5`: the chance holds at 5.00% until a legendary drops, then restarts; see [PACK_GUARANTEES.md](PACK_GUARANTEES.md).)
 `TowerPlayer.pack_cycle_position` records 0–9. The chance and cycle before/after are
 saved in `GameOperation.result`. Duplicate requests and failed transactions do not
 advance the cycle. The existing student/wallet row locks serialize concurrent packs.

@@ -110,13 +110,44 @@ def receive_copy(player, hero, operation=None):
 def legendary_chance(config, position):
     """Basis points per pack, independent of rare-slot protection and its outcome."""
     cycle = config.get("legendary_cycle_bps")
-    return cycle[position % len(cycle)] if cycle else None
+    if not cycle:
+        return None
+    if config.get("legendary_pity_after"):
+        # school-v5: the chance climbs to its top step and stays there until a legendary drops.
+        return cycle[min(position, len(cycle) - 1)]
+    return cycle[position % len(cycle)]
 
 
 def _legendary_slot(config, chance):
     if chance is not None and secrets.randbelow(10000) >= 10000 - chance:
         return secrets.randbelow(config["slots"])
     return None
+
+
+def _guarantees(config, player):
+    """Which pity guarantees fall on this pack: the Nth pack in a row without that rarity."""
+    epic_after, legendary_after = config.get("epic_pity_after"), config.get("legendary_pity_after")
+    return (bool(epic_after) and player.epic_pity + 1 >= epic_after,
+            bool(legendary_after) and player.legendary_pity + 1 >= legendary_after)
+
+
+def _plan(config, chance, epic_guaranteed, legendary_guaranteed):
+    """Slots fixed before the ordinary draws: guaranteed legendary last, guaranteed epic in the last free slot."""
+    plan = [None] * config["slots"]
+    if legendary_guaranteed:
+        plan[-1] = "legendary"
+    else:
+        slot = _legendary_slot(config, chance)
+        if slot is not None:
+            plan[slot] = "legendary"
+    free = [index for index, kind in enumerate(plan) if kind is None]
+    if epic_guaranteed and free:
+        plan[free[-1]] = "epic"
+    return plan
+
+
+def _counter(value):
+    return min(value, 32767)
 
 
 @transaction.atomic
@@ -140,29 +171,43 @@ def open_pack(*, student, offer, version, request_id):
     before = player.pack_misses
     guaranteed = before >= config["pity_after"]
     cycle_before = player.pack_cycle_position
+    epic_before, legendary_before = player.epic_pity, player.legendary_pity
+    epic_guaranteed, legendary_guaranteed = _guarantees(config, player)
     chance = legendary_chance(config, cycle_before)
-    legendary_slot = _legendary_slot(config, chance)
+    plan = _plan(config, chance, epic_guaranteed, legendary_guaranteed)
     drops, rare_found = [], False
-    for index in range(config["slots"]):
-        if index == legendary_slot:
-            slug, rarity = secrets.choice(config["heroes"]["legendary"]), "legendary"
+    for index, kind in enumerate(plan):
+        if kind:
+            slug, rarity = secrets.choice(config["heroes"][kind]), kind
         else:
             slug, rarity = _draw(config, guaranteed and index == 0)
         hero = HeroDefinition.objects.get(pk=slug)
         quantity = config.get("legendary_fragments", config["fragments_per_slot"]) if rarity == "legendary" else config["fragments_per_slot"]
         drop = _grant(player, hero, quantity, operation=operation)
         drop["rarity"] = rarity
+        if (kind == "epic" and epic_guaranteed) or (kind == "legendary" and legendary_guaranteed):
+            drop["guaranteed"] = kind
         drops.append(drop)
         rare_found = rare_found or rarity != "common"
+    rarities = {drop["rarity"] for drop in drops}
     player.pack_misses = 0 if rare_found else before + 1
+    player.epic_pity = 0 if "epic" in rarities else _counter(epic_before + 1)
+    player.legendary_pity = 0 if "legendary" in rarities else _counter(legendary_before + 1)
     if chance is not None:
-        player.pack_cycle_position = (cycle_before + 1) % len(config["legendary_cycle_bps"])
-    player.save(update_fields=["pack_misses", "pack_cycle_position"])
+        cycle = len(config["legendary_cycle_bps"])
+        if config.get("legendary_pity_after"):
+            player.pack_cycle_position = 0 if "legendary" in rarities else min(cycle_before + 1, cycle - 1)
+        else:
+            player.pack_cycle_position = (cycle_before + 1) % cycle
+    player.save(update_fields=["pack_misses", "pack_cycle_position", "epic_pity", "legendary_pity"])
     opening = PackOpening.objects.create(player=player, operation_id=operation.pk,
         version=listing.version, cost=price, drops=drops, pity_before=before, pity_after=player.pack_misses)
     return _finish(result, payload, opening_id=opening.pk, drops=drops, pity=player.pack_misses,
         guaranteed=guaranteed, legendary_chance_bps=chance, cycle_before=cycle_before,
-        cycle_after=player.pack_cycle_position)
+        cycle_after=player.pack_cycle_position,
+        epic_guaranteed=epic_guaranteed, legendary_guaranteed=legendary_guaranteed,
+        epic_pity_before=epic_before, epic_pity_after=player.epic_pity,
+        legendary_pity_before=legendary_before, legendary_pity_after=player.legendary_pity)
 
 
 def exchange_fragments(*, student, hero_id, quantity, request_id):

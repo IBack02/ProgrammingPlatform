@@ -1,8 +1,8 @@
 {
   "offer": "school",
-  "version": "school-v4",
+  "version": "school-v5",
   "required_fragments": {"common": 10, "rare": 10, "epic": 6, "legendary": 1},
-  "pack": {"price": 50, "slots": 3, "fragments_per_slot": 2, "weights": {"common": 70, "rare": 22, "epic": 7, "legendary": 0}, "pity_after": 4, "legendary_cycle_bps": [60, 109, 158, 207, 256, 304, 353, 402, 451, 500], "legendary_fragments": 1},
+  "pack": {"price": 50, "slots": 3, "fragments_per_slot": 2, "weights": {"common": 70, "rare": 22, "epic": 7, "legendary": 0}, "pity_after": 4, "legendary_cycle_bps": [60, 109, 158, 207, 256, 304, 353, 402, 451, 500], "legendary_fragments": 1, "epic_pity_after": 10, "legendary_pity_after": 20},
   "cosmetics": [
     {"slug": "cap", "slot": "head", "price": 30, "labels": {"ru": "Кепка", "kk": "Кепка", "en": "Cap"}},
     {"slug": "crown", "slot": "head", "price": 80, "labels": {"ru": "Корона", "kk": "Тәж", "en": "Crown"}},

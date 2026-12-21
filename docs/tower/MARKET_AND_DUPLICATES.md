@@ -1,6 +1,6 @@
 # Биржа, дубликаты и отказ от осколков
 
-Заменяет обмен на осколки из [PACK_OPENING_AND_SHARD_EXCHANGE.md](PACK_OPENING_AND_SHARD_EXCHANGE.md). Пак теперь `school-v4`.
+Заменяет обмен на осколки из [PACK_OPENING_AND_SHARD_EXCHANGE.md](PACK_OPENING_AND_SHARD_EXCHANGE.md). Пак здесь — `school-v4`. Гарантии эпического и легендарного добавлены в `school-v5`: [PACK_GUARANTEES.md](PACK_GUARANTEES.md).
 
 ## Дубликаты
 

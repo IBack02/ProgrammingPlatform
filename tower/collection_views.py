@@ -79,6 +79,11 @@ def journal_context(request):
             "chances": [{"label": rarity["label"], "weight": config["weights"][rarity["id"]], "id": rarity["id"]} for rarity in catalog["rarities"]],
             "remaining": max(0, config["pity_after"] - player.pack_misses),
             "guaranteed": player.pack_misses >= config["pity_after"]}
+        for rarity in ("epic", "legendary"):
+            after = config.get(f"{rarity}_pity_after")
+            if after:
+                misses = getattr(player, f"{rarity}_pity")
+                pack[f"{rarity}_guarantee"] = {"misses": misses, "after": after, "now": misses + 1 >= after}
         chance = legendary_chance(config, player.pack_cycle_position)
         if chance is not None:
             total = sum(config["weights"].values())

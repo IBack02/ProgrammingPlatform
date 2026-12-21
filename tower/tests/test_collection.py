@@ -32,14 +32,14 @@ class CollectionTests(WalletFixtures, TestCase):
         self.addCleanup(gate.stop)
 
     def pack(self, **values):
-        return open_pack(student=self.student, offer="school", version="school-v4", request_id=values.get("request_id", uuid.uuid4()))
+        return open_pack(student=self.student, offer="school", version="school-v5", request_id=values.get("request_id", uuid.uuid4()))
 
     def action(self, action, values, client=None):
         return (client or self.account_client()).post(reverse("tower:student_action_api", args=[action]), json.dumps(values), content_type="application/json")
 
     def test_catalog_seed_is_idempotent_without_player_rewards(self):
         call_command("seed_tower_catalog", stdout=io.StringIO())
-        self.assertEqual((HeroDefinition.objects.count(), PackVersion.objects.count(), CosmeticDefinition.objects.filter(acquisition="purchase").count()), (12, 4, 7))
+        self.assertEqual((HeroDefinition.objects.count(), PackVersion.objects.count(), CosmeticDefinition.objects.filter(acquisition="purchase").count()), (12, 5, 7))
         self.assertFalse(TowerPlayer.objects.exists())
 
     @patch("tower.services.collection._draw", return_value=("nis-coder", "common"))
@@ -207,16 +207,37 @@ class CollectionTests(WalletFixtures, TestCase):
         page = client.get(reverse("tower:home"))
         self.assertContains(page, 'data-collection-state="undiscovered"', count=12)
         self.assertNotContains(page, 'class="collection-card__portrait"')
-        response = client.post(reverse("tower:student_action", args=["pack"]), {"offer": "school", "version": "school-v4", "request_id": uuid.uuid4()})
+        response = client.post(reverse("tower:student_action", args=["pack"]), {"offer": "school", "version": "school-v5", "request_id": uuid.uuid4()})
         self.assertEqual(response.status_code, 302)
         self.assertContains(client.get(response.url), 'id="pack-result"')
         self.assertEqual(self.account_client(self.other_student).get(response.url).status_code, 404)
         for tab in ["collection", "packs", "wallet", "avatar"]:
             self.assertEqual(client.get(reverse("tower:home"), {"tab": tab}).status_code, 200)
 
+    def test_journal_shows_epic_and_legendary_guarantee_progress(self):
+        self.award(amount=50)
+        TowerPlayer.objects.update(epic_pity=3, legendary_pity=19)
+        page = self.account_client().get(reverse("tower:home"), {"tab": "packs"})
+        self.assertContains(page, "Паков подряд без эпического: 3/10")
+        self.assertContains(page, "В этом паке гарантирован легендарный персонаж.")
+        self.assertNotContains(page, "Пак цикла")
+
+    def test_students_cannot_send_odds_guarantees_or_an_old_version(self):
+        self.award(amount=100)
+        TowerPlayer.objects.update(epic_pity=2, legendary_pity=4)
+        payload = {"offer": "school", "version": "school-v5", "request_id": str(uuid.uuid4())}
+        for extra in ({"weights": {"legendary": 100}}, {"guaranteed": True}, {"epic_pity": 9},
+                      {"legendary_pity_after": 1}, {"slots": 30}):
+            self.assertEqual(self.action("pack", {**payload, **extra}).status_code, 400)
+        stale = self.action("pack", {**payload, "version": "school-v4"})
+        self.assertEqual((stale.status_code, stale.json()["error"]), (409, "catalog_changed"))
+        self.assertFalse(PackOpening.objects.exists())
+        player = TowerPlayer.objects.get()
+        self.assertEqual((player.epic_pity, player.legendary_pity, Wallet.objects.get().niscoin), (2, 4, 100))
+
     def test_api_schema_csrf_and_revoked_permissions(self):
         self.award(amount=100)
-        payload = {"offer": "school", "version": "school-v4", "request_id": str(uuid.uuid4())}
+        payload = {"offer": "school", "version": "school-v5", "request_id": str(uuid.uuid4())}
         self.assertEqual(self.action("pack", {**payload, "price": 0}).status_code, 400)
         self.assertEqual(self.action("pack", payload, self.account_client(self.teacher)).status_code, 403)
         csrf_client = self.account_client(csrf=True)

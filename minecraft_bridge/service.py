@@ -244,6 +244,9 @@ def sync_rewards(engine):
         hero_id = response["legendaryReward"]["catalogCharacterId"]
         pk = int(row["participant"].removeprefix("part-"))
         with transaction.atomic():
+            # Lock the student row first, as packs, the market and wallet changes do, so a vault reward
+            # and a pack opening never update the same collection row at once.
+            Student.objects.select_for_update().filter(pk=pk).first()
             player, _ = TowerPlayer.objects.select_for_update().get_or_create(student_id=pk)
             if not PlayerHero.objects.filter(
                 player=player, hero_id=hero_id, assembled_at__isnull=False

@@ -67,7 +67,7 @@ class DuplicateTests(MarketFixtures, TestCase):
         with patch("tower.services.collection._legendary_slot", return_value=0), \
                 patch("tower.services.collection.secrets.choice", return_value="nis-musician"), \
                 patch("tower.services.collection._draw", return_value=("nis-coder", "common")):
-            result = open_pack(student=self.student, offer="school", version="school-v4", request_id=uuid.uuid4())
+            result = open_pack(student=self.student, offer="school", version="school-v5", request_id=uuid.uuid4())
         self.assertEqual(result["drops"][0]["duplicates_completed"], 1)
         self.assertEqual(PlayerHero.objects.get(hero_id="nis-musician").duplicates, 1)
         self.assertFalse(WalletEntry.objects.exclude(currency="niscoin").exists())
@@ -310,7 +310,8 @@ class PackVersionMigrationTests(MarketFixtures, TestCase):
 class ShardRetirementMigrationTests(TransactionTestCase):
     serialized_rollback = True
     before = [("tower", "0014_pack_rewards_and_conversion")]
-    after = [("tower", "0016_remove_shards")]
+    # Current models carry later columns (0017 pity counters), so check the result at the newest state.
+    after = [("tower", "0017_pack_guarantees")]
 
     def wallet_columns(self):
         with connection.cursor() as cursor:
