@@ -130,8 +130,9 @@ class QuickLessonTests(TestCase):
         session.save()
 
     def start(self, **payload):
-        body = {"prompt": "Циклы for в Python для 8 класса", "include": ["theory", "quiz", "coding", "game"],
-                "language": "ru", "programming_language": "python", "class_ids": [self.group.pk]}
+        body = {"prompt": "Циклы for в Python для 8 класса",
+                "counts": {"theory": 1, "quiz": 1, "coding": 2, "game": 1},
+                "language": "ru", "class_ids": [self.group.pk]}
         body.update(payload)
         return self.client.post(self.start_url, data=json.dumps(body), content_type="application/json")
 
@@ -139,7 +140,7 @@ class QuickLessonTests(TestCase):
         values = {
             "teacher": self.teacher, "prompt": "Циклы for", "response_id": "resp_1",
             "model_name": DEFAULT_MODEL, "service_tier": "flex",
-            "options": {"include": ["theory", "quiz", "coding", "game"], "language": "ru",
+            "options": {"counts": {"theory": 1, "quiz": 1, "coding": 2, "game": 1}, "language": "ru",
                         "programming_language": "python", "class_ids": [self.group.pk]},
         }
         values.update(fields)
@@ -159,9 +160,14 @@ class QuickLessonTests(TestCase):
         self.assertEqual(self.client.get(self.start_url).status_code, 405)
         self.assertEqual(self.start(prompt="loops").status_code, 400)
         self.assertEqual(self.start(prompt="x" * 3001).status_code, 400)
-        self.assertEqual(self.start(include=[]).status_code, 400)
-        self.assertEqual(self.start(include=["essay"]).status_code, 400)
-        self.assertEqual(self.start(programming_language="java").status_code, 400)
+        self.assertEqual(self.start(counts={}).status_code, 400)
+        self.assertEqual(self.start(counts=["theory"]).status_code, 400)
+        self.assertEqual(self.start(counts={"theory": 0, "quiz": 0, "coding": 0, "game": 0}).status_code, 400)
+        self.assertEqual(self.start(counts={"essay": 1}).status_code, 400)
+        self.assertEqual(self.start(counts={"theory": 4}).status_code, 400)
+        self.assertEqual(self.start(counts={"coding": -1, "quiz": 1}).status_code, 400)
+        self.assertEqual(self.start(counts={"quiz": True}).status_code, 400)
+        self.assertEqual(self.start(counts={"quiz": "2"}).status_code, 400)
         foreign = ClassGroup.objects.create(name="9B", owner=Teacher.objects.create(full_name="Other", pin_hash="!"))
         self.assertEqual(self.start(class_ids=[foreign.pk]).status_code, 400)
         self.assertFalse(QuickLessonJob.objects.exists())
@@ -176,6 +182,8 @@ class QuickLessonTests(TestCase):
         job = QuickLessonJob.objects.get()
         self.assertEqual((job.response_id, job.model_name, job.service_tier), ("resp_42", DEFAULT_MODEL, "flex"))
         self.assertEqual(job.options["class_ids"], [self.group.pk])
+        self.assertEqual(job.options["counts"], {"theory": 1, "quiz": 1, "coding": 2, "game": 1})
+        self.assertEqual(job.options["programming_language"], "python")
         self.assertEqual(response.json()["job"]["status"], "pending")
         kwargs = api.responses.parse.call_args.kwargs
         self.assertTrue(kwargs["background"])
@@ -183,7 +191,12 @@ class QuickLessonTests(TestCase):
         self.assertEqual(kwargs["reasoning"], {"effort": "low"})
         self.assertIs(kwargs["text_format"], LessonDraft)
         self.assertIn("Russian", kwargs["instructions"])
-        self.assertEqual(json.loads(kwargs["input"])["teacher_request"], "Циклы for в Python для 8 класса")
+        self.assertIn("Python", kwargs["instructions"])
+        self.assertIn("theory 1, quizzes 1, coding_tasks 2, games 1", kwargs["instructions"])
+        self.assertIn("detailed", kwargs["instructions"])
+        request_input = json.loads(kwargs["input"])
+        self.assertEqual(request_input["teacher_request"], "Циклы for в Python для 8 класса")
+        self.assertEqual(request_input["module_counts"], {"theory": 1, "quizzes": 1, "coding_tasks": 2, "games": 1})
 
     @patch("core.quick_lesson._get_openai_client")
     def test_flex_capacity_error_falls_back_to_standard_tier(self, get_client):
@@ -249,7 +262,22 @@ class QuickLessonTests(TestCase):
         self.assertEqual(api.responses.retrieve.call_count, 1)
 
     @patch("core.quick_lesson._get_openai_client")
-    def test_only_requested_sections_are_saved(self, get_client):
+    def test_counts_cap_saved_modules(self, get_client):
+        draft = lesson_draft()
+        draft["theory"] = draft["theory"] * 2
+        draft["quizzes"] = draft["quizzes"] * 2
+        client, _ = openai_client(retrieve=lambda _id: completed(draft))
+        get_client.return_value = client
+        counts = {"theory": 1, "quiz": 2, "coding": 0, "game": 0}
+        job = self.make_job(options={"counts": counts, "language": "en", "programming_language": "python", "class_ids": []})
+        self.sign_in(self.teacher)
+        self.assertEqual(self.poll(job).json()["job"]["module_count"], 3)
+        self.assertEqual(TheoryMaterialModule.objects.count(), 1)
+        self.assertEqual(TheoryQuizModule.objects.count(), 2)
+        self.assertFalse(SessionTask.objects.exists() or GameModule.objects.exists())
+
+    @patch("core.quick_lesson._get_openai_client")
+    def test_jobs_started_before_counts_still_finish(self, get_client):
         client, _ = openai_client(retrieve=lambda _id: completed(lesson_draft()))
         get_client.return_value = client
         job = self.make_job(options={"include": ["quiz"], "language": "en", "programming_language": "python", "class_ids": []})
@@ -300,7 +328,7 @@ class QuickLessonTests(TestCase):
         client, api = openai_client()
         get_client.return_value = client
         job = self.make_job()
-        QuickLessonJob.objects.filter(pk=job.pk).update(created_at=timezone.now() - timedelta(minutes=30))
+        QuickLessonJob.objects.filter(pk=job.pk).update(created_at=timezone.now() - timedelta(minutes=40))
         self.assertEqual(self.poll(job).status_code, 401)
         self.sign_in(Teacher.objects.create(full_name="Other", pin_hash="!", is_active=True))
         self.assertEqual(self.poll(job).status_code, 404)
@@ -317,6 +345,9 @@ class QuickLessonTests(TestCase):
             page = self.client.get(reverse("teacher_dashboard_page"))
         self.assertEqual(page.status_code, 200)
         self.assertContains(page, 'id="quickLessonForm"')
+        for kind, default, maximum in (("theory", 1, 3), ("quiz", 1, 2), ("coding", 2, 5), ("game", 0, 2)):
+            self.assertContains(page, f'data-kind="{kind}" value="{default}" min="0" max="{maximum}"')
+        self.assertNotContains(page, "qlProgramming")
         self.assertContains(page, "Recent lesson")
         self.assertContains(page, 'id="quick-lesson-jobs"')
         self.assertNotContains(page, "chart.js")

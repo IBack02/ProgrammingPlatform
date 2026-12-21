@@ -15,10 +15,20 @@
   .ql-chip{appearance:none;border:1px solid #e2e8f0;background:#f8fafc;border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;cursor:pointer;color:#334155}
   .ql-chip:hover,.ql-chip:focus-visible{border-color:#0ea5e9}
   .ql-fieldset{border:0;margin:0;padding:0;min-width:0}
-  .ui-choice-cards.ql-kinds{grid-template-columns:repeat(4,minmax(0,1fr))}
-  @media (max-width:640px){.ui-choice-cards.ql-kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .ql-kinds label span{font-size:12px;color:#64748b;line-height:1.35}
-  .ql-kinds label:has(input:focus-visible){outline:2px solid #38bdf8;outline-offset:2px}
+  .ql-kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  @media (max-width:640px){.ql-kinds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .ql-kind{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid #dbe2ea;border-radius:12px;background:#fff}
+  .ql-kind[data-active]{border-color:#0284c7;background:#f0f9ff;box-shadow:0 0 0 2px rgba(2,132,199,.15)}
+  .ql-kind-text{display:flex;flex-direction:column;gap:4px}
+  .ql-kind-text b{font-size:14px}
+  .ql-kind-text span,.ql-kind-max{font-size:12px;color:#64748b;line-height:1.35}
+  .ql-stepper{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:4px}
+  .ql-step{appearance:none;width:32px;height:32px;flex:none;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;font:inherit;font-size:18px;font-weight:800;line-height:1;cursor:pointer}
+  .ql-step:hover:not(:disabled){border-color:#0284c7;color:#0284c7}
+  .ql-step:disabled{opacity:.4;cursor:default}
+  .ql-count{width:48px;height:32px;box-sizing:border-box;padding:0 4px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font:inherit;font-size:16px;font-weight:800;text-align:center;-moz-appearance:textfield}
+  .ql-count::-webkit-inner-spin-button,.ql-count::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  .ql-count:focus,.ql-step:focus-visible{outline:2px solid #38bdf8;outline-offset:1px}
   .ql-row{display:flex;flex-wrap:wrap;gap:12px}
   .ql-row label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800;color:#334155}
   .ql-row select{min-width:170px;padding:8px 10px;border-radius:10px;border:1px solid #e5e7eb;background:#fff;font:inherit;font-weight:400}
@@ -56,13 +66,18 @@
   .recent-links{display:flex;gap:12px;font-size:13px;flex-wrap:wrap}
   html[data-theme="dark"] .ql-prompt,
   html[data-theme="dark"] .ql-chip,
+  html[data-theme="dark"] .ql-kind,
+  html[data-theme="dark"] .ql-step,
+  html[data-theme="dark"] .ql-count,
   html[data-theme="dark"] .recent-item,
   html[data-theme="dark"] .status-pill,
   html[data-theme="dark"] .ql-job{background:var(--theme-deep-soft);border-color:var(--theme-surface-soft);color:var(--theme-text)}
   html[data-theme="dark"] .ql-job[data-status="completed"]{border-color:#3f7a52}
   html[data-theme="dark"] .ql-job[data-status="failed"]{border-color:#8a3b3b}
   html[data-theme="dark"] :where(.ql-label,.ql-row label,.ql-classes summary,.ql-job-text){color:var(--theme-text)}
-  html[data-theme="dark"] :where(.ql-kinds label span,.ql-job-prompt,.recent-meta,.ql-dismiss){color:var(--theme-muted)}
+  html[data-theme="dark"] .ql-kind[data-active]{border-color:var(--theme-accent);box-shadow:none}
+  html[data-theme="dark"] .ql-step:hover:not(:disabled){border-color:var(--theme-accent);color:var(--theme-accent)}
+  html[data-theme="dark"] :where(.ql-kind-text span,.ql-kind-max,.ql-job-prompt,.recent-meta,.ql-dismiss){color:var(--theme-muted)}
   html[data-theme="dark"] .btn-primary{background:var(--theme-accent);color:#111}
   html[data-theme="dark"] .ql-message{color:#fca5a5}
 </style>
@@ -81,11 +96,21 @@
 
       <fieldset class="ql-fieldset">
         <legend class="ql-label">{{ T.quick_lesson_include }}</legend>
-        <div class="ui-choice-cards ql-kinds">
-          <label><input type="checkbox" name="include" value="theory" checked><b>{{ T.quick_lesson_kind_theory }}</b><span>{{ T.quick_lesson_kind_theory_hint }}</span></label>
-          <label><input type="checkbox" name="include" value="quiz" checked><b>{{ T.quick_lesson_kind_quiz }}</b><span>{{ T.quick_lesson_kind_quiz_hint }}</span></label>
-          <label><input type="checkbox" name="include" value="coding" checked><b>{{ T.quick_lesson_kind_coding }}</b><span>{{ T.quick_lesson_kind_coding_hint }}</span></label>
-          <label><input type="checkbox" name="include" value="game"><b>{{ T.quick_lesson_kind_game }}</b><span>{{ T.quick_lesson_kind_game_hint }}</span></label>
+        <div class="ql-kinds">
+          {% for kind in quick_kinds %}
+            <div class="ql-kind" data-kind="{{ kind.key }}"{% if kind.default %} data-active{% endif %}>
+              <div class="ql-kind-text">
+                <b id="qlKind-{{ kind.key }}">{{ kind.label }}</b>
+                <span>{{ kind.hint }}</span>
+              </div>
+              <div class="ql-stepper">
+                <button type="button" class="ql-step" data-step="-1" aria-label="{{ T.quick_lesson_count_less }}: {{ kind.label }}"{% if not kind.default %} disabled{% endif %}>−</button>
+                <input type="number" class="ql-count" name="count" data-kind="{{ kind.key }}" value="{{ kind.default }}" min="0" max="{{ kind.max }}" step="1" inputmode="numeric" aria-labelledby="qlKind-{{ kind.key }}" aria-describedby="qlKindMax-{{ kind.key }}">
+                <button type="button" class="ql-step" data-step="1" aria-label="{{ T.quick_lesson_count_more }}: {{ kind.label }}"{% if kind.default >= kind.max %} disabled{% endif %}>+</button>
+              </div>
+              <span class="ql-kind-max" id="qlKindMax-{{ kind.key }}">{{ T.quick_lesson_count_max }} {{ kind.max }}</span>
+            </div>
+          {% endfor %}
         </div>
       </fieldset>
 
@@ -95,12 +120,6 @@
             <option value="ru" {% if ui_lang == 'ru' %}selected{% endif %}>{{ T.russian }}</option>
             <option value="kk" {% if ui_lang == 'kk' %}selected{% endif %}>{{ T.kazakh }}</option>
             <option value="en" {% if ui_lang == 'en' %}selected{% endif %}>{{ T.english }}</option>
-          </select>
-        </label>
-        <label>{{ T.quick_lesson_programming_language }}
-          <select id="qlProgramming">
-            <option value="python" selected>Python</option>
-            <option value="cpp">C++</option>
           </select>
         </label>
       </div>
@@ -203,6 +222,33 @@
     return node;
   };
 
+  const countInputs = [...form.querySelectorAll(".ql-count")];
+  const clampCount = (input) => {
+    const max = Number(input.max);
+    const value = Math.round(Number(input.value));
+    return Number.isFinite(value) ? Math.min(Math.max(value, 0), max) : 0;
+  };
+  const syncKind = (input) => {
+    const card = input.closest(".ql-kind");
+    const value = clampCount(input);
+    card.toggleAttribute("data-active", value > 0);
+    card.querySelector('[data-step="-1"]').disabled = value <= 0;
+    card.querySelector('[data-step="1"]').disabled = value >= Number(input.max);
+  };
+  countInputs.forEach((input) => {
+    const card = input.closest(".ql-kind");
+    card.querySelectorAll(".ql-step").forEach((button) => {
+      button.addEventListener("click", () => {
+        input.value = clampCount(input) + Number(button.dataset.step);
+        input.value = clampCount(input);
+        syncKind(input);
+      });
+    });
+    input.addEventListener("input", () => syncKind(input));
+    input.addEventListener("change", () => { input.value = clampCount(input); syncKind(input); });
+    syncKind(input);
+  });
+
   L.examples.split("|").filter(Boolean).forEach((topic) => {
     const chip = el("button", "ql-chip", topic);
     chip.type = "button";
@@ -297,9 +343,14 @@
     event.preventDefault();
     messageEl.textContent = "";
     const prompt = promptEl.value.trim();
-    const include = [...form.querySelectorAll('input[name="include"]:checked')].map((input) => input.value);
+    const counts = {};
+    countInputs.forEach((input) => {
+      input.value = clampCount(input);
+      syncKind(input);
+      counts[input.dataset.kind] = Number(input.value);
+    });
     if (prompt.length < 10) { messageEl.textContent = L.promptShort; promptEl.focus(); return; }
-    if (!include.length) { messageEl.textContent = L.includeRequired; return; }
+    if (!Object.values(counts).some(Boolean)) { messageEl.textContent = L.includeRequired; countInputs[0].focus(); return; }
 
     submitBtn.disabled = true;
     try {
@@ -309,9 +360,8 @@
         headers: {"Content-Type": "application/json", "Accept": "application/json", "X-CSRFToken": csrfToken()},
         body: JSON.stringify({
           prompt,
-          include,
+          counts,
           language: document.getElementById("qlLanguage").value,
-          programming_language: document.getElementById("qlProgramming").value,
           class_ids: [...form.querySelectorAll('input[name="class_ids"]:checked')].map((input) => Number(input.value)),
         }),
       });

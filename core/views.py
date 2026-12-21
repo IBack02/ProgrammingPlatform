@@ -2705,7 +2705,7 @@ def teacher_login_page(request: HttpRequest):
 @ensure_csrf_cookie
 def teacher_dashboard_page(request: HttpRequest):
     """Light start page: quick lesson builder and recent lessons, no analytics queries."""
-    from .quick_lesson import dashboard_jobs
+    from .quick_lesson import dashboard_jobs, dashboard_kinds
 
     teacher = _get_logged_in_teacher(request)
     labels = UI_TRANSLATIONS[get_ui_lang(request)]
@@ -2719,6 +2719,7 @@ def teacher_dashboard_page(request: HttpRequest):
         "active": "dashboard",
         "recent_sessions": recent_sessions,
         "quick_classes": classes,
+        "quick_kinds": dashboard_kinds(labels),
         "quick_jobs": dashboard_jobs(teacher, labels),
     })
 
